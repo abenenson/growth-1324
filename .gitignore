@@ -1,0 +1,31 @@
+/.lake/
+# The lists that scripts/replay writes
+/replay/
+__pycache__/
+
+# Raw files that a script writes from stored inputs. data/MANIFEST.tsv has their hashes.
+/raw/fold/*FoldPart*.bin
+/raw/walk/*FoldPart*.bin
+/raw/label[0-9]*.bin
+/raw/ones*.bin
+/raw/psi*.bin
+/raw/thin*.bin
+/raw/wide*.bin
+/data/rates-*.bin
+/raw/ticks-*.bin
+/raw/bill-discounts/
+/raw/bill-page/
+/raw/bills/
+/raw/copies/
+/raw/keep-store/
+/raw/lanes/
+/raw/Growth1324/Lower/Data/
+/raw/Growth1324/Upper/Data/Decode/Copies/
+/raw/Growth1324/Upper/Data/Decode/CopyStarts/
+/raw/Growth1324/Upper/Data/Decode/Gauges/
+/raw/Growth1324/Upper/Data/Decode/LabelFlags/
+/raw/Growth1324/Upper/Data/Decode/OutputStarts/
+/raw/Growth1324/Upper/Data/Decode/Outputs/
+/raw/source-exponents/
+/raw/source-points/
+/raw/**/.*.tmp
