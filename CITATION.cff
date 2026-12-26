@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite the paper if you use this formalization."
+type: software
+title: "The growth rate of 1324-avoiding permutations lies between 11 and 12 (Lean formalization)"
+authors:
+  - family-names: Benenson
+    given-names: Adam
+    orcid: "https://orcid.org/0009-0004-9410-929X"
+abstract: >-
+  A Lean 4 proof that the numbers of 1324-avoiding permutations have
+  a growth rate L with 11 < L < 12. The theorem also states that the
+  limit exists, and that the counting series converges for 0 < t < 1/L
+  and diverges for t > 1/L.
+keywords:
+  - permutation patterns
+  - pattern avoidance
+  - 1324-avoiding permutations
+  - Stanley-Wilf limit
+  - enumerative combinatorics
+  - formal verification
+  - Lean 4
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-26"
+repository-code: "https://github.com/abenenson/growth-1324"
+preferred-citation:
+  type: unpublished
+  title: "The growth rate of 1324-avoiding permutations lies between 11 and 12"
+  authors:
+    - family-names: Benenson
+      given-names: Adam
+      orcid: "https://orcid.org/0009-0004-9410-929X"
+  year: 2026
