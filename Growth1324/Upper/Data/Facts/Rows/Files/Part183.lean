@@ -1,0 +1,21 @@
+import Growth1324.Upper.Check.Rows.Windows.PacketFiles
+import Growth1324.Upper.Data.Facts.Rows.Chunks.Part183
+
+/-! Rows 187392 to 188415, window 183 of the windows 0 to 383, for the complete record files. The chunks that the rows were tested
+on are compared with those of the files, and the four facts about each row follow. -/
+
+set_option autoImplicit false
+
+namespace Growth1324.Upper.Data.RowWindows.Facts.Part183
+open Growth1324.Upper.Check.Rows.Windows
+set_option maxRecDepth 100000
+
+/-- The chunks that these rows read are those of the record files. -/
+theorem same_chunks : sameChunks packetFiles (filesOf Rows.Part183.chunks) Rows.Part183.numbers = true := by
+  decide +kernel
+
+/-- **Every row from 187392 to 188415** is served, passes both halves and keeps the index law. -/
+theorem facts : WindowFacts 183 :=
+  window_facts same_chunks (by decide +kernel) Rows.Part183.rows rfl (.inr rfl)
+
+end Growth1324.Upper.Data.RowWindows.Facts.Part183
