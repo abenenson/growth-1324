@@ -248,7 +248,7 @@
 \newcommand{\Title}{The growth rate of 1324-avoiding permutations\\ lies between 11 and 12}
 \newcommand{\ShortTitle}{The growth rate of 1324-avoiding permutations}
 \hypersetup{pdftitle={The growth rate of 1324-avoiding permutations lies between 11 and 12},pdfauthor={Adam Benenson}}
-\author{Adam Benenson\thanks{\raggedright\urlstyle{tt}\href{mailto:adam@adambenenson.com}{adam@adambenenson.com} \textperiodcentered{} Lean~4: \url{https://github.com/abenenson/growth-1324}, v1.0.0.}}
+\author{Adam Benenson\thanks{\raggedright\urlstyle{tt}\href{mailto:adam@adambenenson.com}{adam@adambenenson.com} \textperiodcentered{} Lean~4: \url{https://github.com/abenenson/growth-1324}, v1.1.0.}}
 \date{December 2026}
 % The title block is a little tighter, so that Theorem 1 stands on the first page.
 \makeatletter
@@ -1820,7 +1820,7 @@ The main theorem of the Lean library is Theorem~\ref{thm:growth}, with $L<12$. T
 \emph{How the proof was found.} The plan of the lower bound is due to Gu~\cite{Gu}, and the sources of the other ideas are named in Section~\ref{sec:credit}. The author chose the problem, set the goals and the standard of proof, led the research strategy, and built and directed the multi-agent pipeline in which AI systems worked out most of the arguments, searched for the numbers in the tables and wrote the Lean proof. The rates, prices and coefficients in the tables were found by numerical optimization and rounding. The proof depends only on the inequalities that they satisfy, and Lean checks these.
 
 Elaborators turn the tables into Lean terms. The kernel checks proofs of the properties of those terms that the argument uses. The search and the programs that write the files supply no premise, and no result of compiled code is used as one. Trust in the formal results
-reduces to the formal definitions and the Lean kernel. Lean's own kernel is the only checker that has checked the proof. In version 1.0.0 of the library (\doi{10.5281/zenodo.25680427}), \texttt{docs/verification.md} describes the build and the checks.
+reduces to the formal definitions and the Lean kernel. Lean's own kernel is the only checker that has checked the proof. In version 1.1.0 of the library (\doi{10.5281/zenodo.25680426}, all versions), \texttt{docs/verification.md} describes the build and the checks.
 
 The formal proof follows the plan of the text. Appendix~\ref{sec:formaltable} maps the main steps to their formal counterparts and says where the formal proof goes another way.
 
@@ -1840,7 +1840,7 @@ reduction comes from a reader that makes its choices with a bounded memory, in t
 
 This appendix says what the data contain and what has to be tested, for a reader who wants to check them with their own program. Table~\ref{tab:cert} gives the sizes.
 
-In the release of the formal proof, the file \texttt{data/MANIFEST.tsv} gives the path, the number of bytes and the SHA-256 digest of each part of the tables in \texttt{raw/} and \texttt{data/}. Some numbers, among them the released values of the numbers $\gamma_w$ in Appendix~\ref{sec:certupper}, stand in the Lean source. The file \texttt{docs/data-format.md} describes how to read the inputs for a separate check, and how the generated tables are obtained from the stored ones. It writes $a_0$ and $b_0$ for the numbers $a_\varnothing$ and $\chi$ of this paper. In version 1.0.0 it also writes $\alpha$ for a representative $\mathfrak a$ and $J$ for the matrix $\Pi$.
+In the release of the formal proof, the file \texttt{data/MANIFEST.tsv} gives the path, the number of bytes and the SHA-256 digest of each part of the tables in \texttt{raw/} and \texttt{data/}. Some numbers, among them the released values of the numbers $\gamma_w$ in Appendix~\ref{sec:certupper}, stand in the Lean source. The file \texttt{docs/data-format.md} describes how to read the inputs for a separate check, and how the generated tables are obtained from the stored ones. It writes $a_0$ and $b_0$ for the numbers $a_\varnothing$ and $\chi$ of this paper.
 
 \subsection{The upper bound}\label{sec:certupper}
 
@@ -2532,7 +2532,7 @@ Our lower bound follows Gu's plan. Proposition~\ref{prop:finite} is the first ha
 
 \section{From the text to the formal proof}\label{sec:formaltable}
 
-Table~\ref{tab:verify} maps the main steps to their formal counterparts. Some rows give a special form, an intermediate form or a composition of steps, and the first column says which. The file \texttt{docs/paper-map.md} has more rows, among them the steps from the tested equations to~\eqref{eq:ends}, and names some of the hypotheses. The exact statements are those of the declarations.
+\looseness=-1 Table~\ref{tab:verify} maps the main steps to their formal counterparts. Some rows give a special form, an intermediate form or a composition of steps, and the first column says which. The file \texttt{docs/paper-map.md} has more rows, among them the steps from the tested equations to~\eqref{eq:ends}, and names some of the hypotheses. The exact statements are those of the declarations. The files in the folder \texttt{Tests/Paper} of the library prove Lemmas~\ref{lem:crossing}, \ref{lem:layers}, \ref{lem:super} and~\ref{lem:packing} and Propositions~\ref{prop:criterion}, \ref{prop:upper} and~\ref{prop:finite} in the form of the text, and that our data satisfy \textup{(L1)}--\textup{(L3)}.
 
 The formal proof follows the plan of the text, but some steps go another way.
 \begin{itemize}
@@ -2547,85 +2547,93 @@ avoider can be recovered from two plane forests and two binary words that say ho
 
 \begingroup
 \footnotesize\setlength{\tabcolsep}{5.5pt}\setlength{\LTpost}{0pt}
-\begin{longtable}{@{}P{0.295\linewidth}P{0.43\linewidth}P{0.225\linewidth}@{}}
-\caption{Selected results and the forms used in the formal proof. File names are relative to the folder \texttt{Growth1324} of the library, and the ending \texttt{.lean} is left out. Names of declarations are given without the namespace or with its last part. Theorem~\ref{thm:growth} depends on three axioms only, the usual ones of Lean and Mathlib: propositional extensionality, choice and the soundness of quotients.}\label{tab:verify} \\
+\begin{longtable}{@{}P{0.355\linewidth}P{0.62\linewidth}@{}}
+\caption{Selected results and the forms used in the formal proof. File names are relative to the folder \texttt{Growth1324} of the library, those that begin with \texttt{Tests} to its main folder, and the ending \texttt{.lean} is left out. Names of declarations are given without the namespace or with its last part. Theorem~\ref{thm:growth} depends on three axioms only, the usual ones of Lean and Mathlib: propositional extensionality, choice and the soundness of quotients.}\label{tab:verify} \\
 \toprule
-Result & File & Declaration \\
+Result & {\color{slate}File} and declaration \\
 \midrule
 \endfirsthead
-\multicolumn{3}{@{}l}{\small\textbf{Table~\ref{tab:verify}}, continued} \\
+\multicolumn{2}{@{}l}{\small\textbf{Table~\ref{tab:verify}}, continued} \\
 \addlinespace
 \toprule
-Result & File & Declaration \\
+Result & {\color{slate}File} and declaration \\
 \midrule
 \endhead
 \bottomrule
 \endlastfoot
-Definition of $a_n$ & \texttt{Statement} & \texttt{Avoids}, \texttt{a} \\
-Usual definition of a pattern & \texttt{Statement} & \texttt{Contains}, \texttt{avoids\_iff\_not\_contains} \\
-The values $a_0,\dots,a_5$ & \texttt{Statement} & \texttt{first\_counts} \\
-Theorem~\ref{thm:growth}, the statement & \texttt{Statement} & \texttt{GrowthRate1324} \\
-Theorem~\ref{thm:growth}, the proof & \texttt{GrowthRate} & \texttt{growth\_rate\_1324} \\
-Proposition~\ref{prop:limit}, the limit & \texttt{Shared/Radius} & \texttt{exists\_limit}, \texttt{root\_le\_limit} \\
-Proposition~\ref{prop:limit}, the series & \texttt{Shared/Radius} & \texttt{summable\_of\_lt}, \texttt{not\_summable\_of\_gt} \\
-Lemma~\ref{lem:crossing} for Section~\ref{sec:upper}, one direction: a crossing gives $1324$ & \texttt{Upper/Layers/MaskRecovery} & \texttt{pair\_law} \\
-Lemma~\ref{lem:crossing} for Section~\ref{sec:lower}, one direction: $1324$ gives a crossing & \texttt{Lower/Staircase/Staircase} & \texttt{safe\_merge} \\
+Definition of $a_n$ & {\color{slate}\texttt{Statement}}\quad \texttt{Avoids}, \texttt{a} \\
+Usual definition of a pattern & {\color{slate}\texttt{Statement}}\quad \texttt{Contains}, \texttt{avoids\_iff\_not\_contains} \\
+The values $a_0,\dots,a_5$ & {\color{slate}\texttt{Statement}}\quad \texttt{first\_counts} \\
+Theorem~\ref{thm:growth}, the statement & {\color{slate}\texttt{Statement}}\quad \texttt{GrowthRate1324} \\
+Theorem~\ref{thm:growth}, the proof & {\color{slate}\texttt{GrowthRate}}\quad \texttt{growth\_rate\_1324} \\
+Proposition~\ref{prop:limit}, the limit & {\color{slate}\texttt{Shared/Radius}}\quad \texttt{exists\_limit}, \texttt{root\_le\_limit} \\
+Proposition~\ref{prop:limit}, the series & {\color{slate}\texttt{Shared/Radius}}\quad \texttt{summable\_of\_lt}, \texttt{not\_summable\_of\_gt} \\
+Lemma~\ref{lem:crossing} & {\color{slate}\texttt{Tests/Paper/Crossing}}\quad \texttt{column\_contains\_\allowbreak iff\_crossing} \\
+Lemma~\ref{lem:crossing} for Section~\ref{sec:upper}, one direction: a crossing gives $1324$ & {\color{slate}\texttt{Upper/Layers/MaskRecovery}}\quad \texttt{pair\_law} \\
+Lemma~\ref{lem:crossing} for Section~\ref{sec:lower}, one direction: $1324$ gives a crossing & {\color{slate}\texttt{Lower/Staircase/Staircase}}\quad \texttt{safe\_merge} \\
 \addlinespace
-\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:upper}}} \\*
-\eqref{eq:indec}, the summands & \texttt{Upper/Layers/\allowbreak IndecomposableSums} & \texttt{factors}, \texttt{factor\_inj} \\
-\eqref{eq:indec}, finite sums & \texttt{Upper/Layers/LayerGrowth} & \texttt{words\_le} \\
-Lemma~\ref{lem:layers}, for some chain of layers & \texttt{Upper/Layers/\allowbreak MaskRecovery} & \texttt{coverage}, \texttt{encoding} \\
-\eqref{eq:layers}, with the bound $x/\alpha$ & \texttt{Upper/Layers/\allowbreak MaskRecovery} & \texttt{weight\_bound} \\
-Lemma~\ref{lem:super}, and the bounds in Proposition~\ref{prop:criterion}, with the tests as hypotheses in place of~\eqref{eq:super} & \texttt{Upper/Layers/LayerGrowth} & \texttt{count\_weighted}, \texttt{growth} \\
-Proposition~\ref{prop:criterion}, with the tests as hypotheses: \eqref{eq:super} for finite sums & \texttt{Upper/Layers/\allowbreak Supersolution} & \texttt{Walk.Input}, \texttt{supersolution} \\
-The same for the infinite sum, multiplied by $\alpha^{|F|}$ and with the term $G=\varnothing$, which is~\eqref{eq:reader} & \texttt{Upper/Prices/Letters/\allowbreak LowerEstimate} & \texttt{fillings} \\
-Lemma~\ref{lem:survive} & \texttt{Upper/Interleavings/\allowbreak Survival} & \texttt{exactRun} \\
-Lemma~\ref{lem:prices} & \texttt{Upper/Survival/RootStep} & \texttt{telescope}, \texttt{longFactor} \\
-Lemma~\ref{lem:letters}, the tests & \texttt{Upper/Prices/Letters/\allowbreak LetterRows} & \texttt{rows} \\
-Lemma~\ref{lem:letters}, allowed interleavings & \texttt{Upper/Prices/Letters/\allowbreak NextLetter} & \texttt{lower} \\
-Lemma~\ref{lem:survival} & \texttt{Upper/Survival/RootStep} & \texttt{simultaneous}, \texttt{outer} \\
-Lemma~\ref{lem:maximum}, over the rational numbers & \texttt{Upper/Reader/StoppedPaths/\allowbreak MaximumPrinciple} & \texttt{comparison} \\
-Lemma~\ref{lem:maximum}, for real numbers & \texttt{Upper/Reader/StoppedPaths/\allowbreak ReserveComparison} & \texttt{compareReal}, \texttt{dominates} \\
-Lemma~\ref{lem:matrix}, for the norm~\eqref{eq:norm} & \texttt{Upper/Rounding/Dual/\allowbreak ErrorLift} & \texttt{block} \\
-Proposition~\ref{prop:upper}, if the tests hold & \texttt{Upper/Check/Packet/\allowbreak PacketBound} & \texttt{GlobalCheck.growth} \\
-The equations, tested in our data & \texttt{Upper/Data/Facts/Rows/Files/\allowbreak Table} & \texttt{upto384} \\
-\eqref{eq:ends}, $L<12$ and $L\le\frac{11999}{1000}$ under hypotheses on stored data & \texttt{Upper/Check/Receipts/\allowbreak Receipts} & \texttt{GaugeMask.endpoint} \\
-$L<12$, without a hypothesis & \texttt{Upper/Bound} & \texttt{bound\_applied} \\
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:upper}}} \\*
+\eqref{eq:indec}, the summands & {\color{slate}\texttt{Upper/Layers/IndecomposableSums}}\quad \texttt{factors}, \texttt{factor\_inj} \\
+\eqref{eq:indec}, finite sums & {\color{slate}\texttt{Upper/Layers/LayerGrowth}}\quad \texttt{words\_le} \\
+Lemma~\ref{lem:layers} & {\color{slate}\texttt{Tests/Paper/Layers}}\quad \texttt{printed\_layers} \\
+Lemma~\ref{lem:layers}, for some chain of layers & {\color{slate}\texttt{Upper/Layers/MaskRecovery}}\quad \texttt{coverage}, \texttt{encoding} \\
+\eqref{eq:layers}, with the bound $x/\alpha$ & {\color{slate}\texttt{Upper/Layers/MaskRecovery}}\quad \texttt{weight\_bound} \\
+Lemma~\ref{lem:super} & {\color{slate}\texttt{Tests/Paper/Supersolution}}\quad \texttt{lemma6} \\
+Proposition~\ref{prop:criterion} & {\color{slate}\texttt{Tests/Paper/UpperCriterion}}\quad \texttt{proposition4} \\
+Lemma~\ref{lem:super}, and the bounds in Proposition~\ref{prop:criterion}, with the tests as hypotheses in place of~\eqref{eq:super} & {\color{slate}\texttt{Upper/Layers/LayerGrowth}}\quad \texttt{count\_weighted}, \texttt{growth} \\
+Proposition~\ref{prop:criterion}, with the tests as hypotheses: \eqref{eq:super} for finite sums & {\color{slate}\texttt{Upper/Layers/Supersolution}}\quad \texttt{Walk.Input}, \texttt{supersolution} \\
+The same for the infinite sum, multiplied by $\alpha^{|F|}$ and with the term $G=\varnothing$, which is~\eqref{eq:reader} & {\color{slate}\texttt{Upper/Prices/Letters/LowerEstimate}}\quad \texttt{fillings} \\
+Lemma~\ref{lem:survive} & {\color{slate}\texttt{Upper/Interleavings/Survival}}\quad \texttt{exactRun} \\
+Lemma~\ref{lem:prices} & {\color{slate}\texttt{Upper/Survival/RootStep}}\quad \texttt{telescope}, \texttt{longFactor} \\
+Lemma~\ref{lem:letters}, the tests & {\color{slate}\texttt{Upper/Prices/Letters/LetterRows}}\quad \texttt{rows} \\
+Lemma~\ref{lem:letters}, allowed interleavings & {\color{slate}\texttt{Upper/Prices/Letters/NextLetter}}\quad \texttt{lower} \\
+Lemma~\ref{lem:survival} & {\color{slate}\texttt{Upper/Survival/RootStep}}\quad \texttt{simultaneous}, \texttt{outer} \\
+Lemma~\ref{lem:maximum}, over the rational numbers & {\color{slate}\texttt{Upper/Reader/StoppedPaths/MaximumPrinciple}}\quad \texttt{comparison} \\
+Lemma~\ref{lem:maximum}, for real numbers & {\color{slate}\texttt{Upper/Reader/StoppedPaths/ReserveComparison}}\quad \texttt{compareReal}, \texttt{dominates} \\
+Lemma~\ref{lem:matrix}, for the norm~\eqref{eq:norm} & {\color{slate}\texttt{Upper/Rounding/Dual/ErrorLift}}\quad \texttt{block} \\
+Proposition~\ref{prop:upper} & {\color{slate}\texttt{Tests/Paper/UpperData}}\quad \texttt{proposition13} \\
+Proposition~\ref{prop:upper}, if the tests hold & {\color{slate}\texttt{Upper/Check/Packet/PacketBound}}\quad \texttt{GlobalCheck.growth} \\
+The equations, tested in our data & {\color{slate}\texttt{Upper/Data/Facts/Rows/Files/Table}}\quad \texttt{upto384} \\
+\eqref{eq:ends}, $L<12$ and $L\le\frac{11999}{1000}$ under hypotheses on stored data & {\color{slate}\texttt{Upper/Check/Receipts/Receipts}}\quad \texttt{GaugeMask.endpoint} \\
+$L<12$, without a hypothesis & {\color{slate}\texttt{Upper/Bound}}\quad \texttt{bound\_applied} \\
 \addlinespace
-\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:lower}}} \\*
-Lemma~\ref{lem:packing}, first cell fixed & \texttt{Lower/Staircase/\allowbreak BoundedWeight} & \texttt{uniform\_bound} \\
-The rate $r^=_{\leaf,0}$ in our data & \texttt{Lower/Finite/Rates/AllRates} & \texttt{common\_leaf} \\
-$\rho\le\rho^+$ and $M_{a,b}\le M^+_{a,b}$ & \texttt{Lower/Law/PairMass} & \texttt{before\_le}, \texttt{terminal\_le} \\
-$B(T,U)=B(U^*,T^*)$ &\texttt{Lower/Staircase/HalfTurn} & \texttt{mirror\_count} \\
-Identity~\eqref{eq:marked} & \texttt{Lower/Finite/Jumps/\allowbreak WordMatching} & \texttt{match\_joint} \\
-Identity~\eqref{eq:blocks} & \texttt{Lower/Finite/Blocks/\allowbreak ReversedBlocks} & \texttt{full\_blocks} \\
-Inequality~\eqref{eq:pair} & \texttt{Lower/Finite/Prices/\allowbreak AllRowsPaid} & \texttt{paid\_rows\_closed} \\
-Lemma~\ref{lem:delete} & \texttt{Lower/Finite/Copies/Gaps/\allowbreak OneInsertion} & \texttt{paired\_step} \\
-Lemma~\ref{lem:price}, paid labels & \texttt{Lower/Finite/Copies/Scaled/\allowbreak ProvedStep} & \texttt{prices\_checked} \\
-Lemma~\ref{lem:price}, all blocks & \texttt{Lower/Finite/Blocks/\allowbreak RepresentativePrices} & \texttt{pays} \\
-Lemma~\ref{lem:drop} & \texttt{Lower/Finite/Blocks/EmptyRepresentative} & \texttt{both\_paid} \\
-Lemma~\ref{lem:couple} & \texttt{Lower/Finite/Matching/\allowbreak Transport/CentredPayoff} & \texttt{rounded\_payoff} \\
-(L3), the finite tests & \texttt{Lower/Finite/Sites/Walks/\allowbreak AllSites} & \texttt{tests\_of\_supply} \\
-\eqref{eq:renewal}, for every forest & \texttt{Lower/Finite/Sites/\allowbreak SharedNetwork} & \texttt{SiteProof.tests} \\
-Lemma~\ref{lem:sites} & \texttt{Lower/Finite/Renewal/\allowbreak EightySites} & \texttt{renewal} \\
-\eqref{eq:stationarymean}, with any margin in place of $w$ & \texttt{Lower/Finite/Matching/\allowbreak RandomDelay} & \texttt{Words.padded\_error} \\
-Proposition~\ref{prop:finite}, with the tests as hypotheses & \texttt{Lower/FiniteHalf} & \texttt{Finite80.mass} \\
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:lower}}} \\*
+Lemma~\ref{lem:packing} & {\color{slate}\texttt{Tests/Paper/Packing}}\quad \texttt{packing} \\
+Lemma~\ref{lem:packing}, first cell fixed & {\color{slate}\texttt{Lower/Staircase/BoundedWeight}}\quad \texttt{uniform\_bound} \\
+The rate $r^=_{\leaf,0}$ in our data & {\color{slate}\texttt{Lower/Finite/Rates/AllRates}}\quad \texttt{common\_leaf} \\
+$\rho\le\rho^+$ and $M_{a,b}\le M^+_{a,b}$ & {\color{slate}\texttt{Lower/Law/PairMass}}\quad \texttt{before\_le}, \texttt{terminal\_le} \\
+$B(T,U)=B(U^*,T^*)$ & {\color{slate}\texttt{Lower/Staircase/HalfTurn}}\quad \texttt{mirror\_count} \\
+Identity~\eqref{eq:marked} & {\color{slate}\texttt{Lower/Finite/Jumps/WordMatching}}\quad \texttt{match\_joint} \\
+Identity~\eqref{eq:blocks} & {\color{slate}\texttt{Lower/Finite/Blocks/ReversedBlocks}}\quad \texttt{full\_blocks} \\
+Inequality~\eqref{eq:pair} & {\color{slate}\texttt{Lower/Finite/Prices/AllRowsPaid}}\quad \texttt{paid\_rows\_closed} \\
+Lemma~\ref{lem:delete} & {\color{slate}\texttt{Lower/Finite/Copies/Gaps/OneInsertion}}\quad \texttt{paired\_step} \\
+Lemma~\ref{lem:price}, paid labels & {\color{slate}\texttt{Lower/Finite/Copies/Scaled/ProvedStep}}\quad \texttt{prices\_checked} \\
+Lemma~\ref{lem:price}, all blocks & {\color{slate}\texttt{Lower/Finite/Blocks/RepresentativePrices}}\quad \texttt{pays} \\
+Lemma~\ref{lem:drop} & {\color{slate}\texttt{Lower/Finite/Blocks/EmptyRepresentative}}\quad \texttt{both\_paid} \\
+Lemma~\ref{lem:couple} & {\color{slate}\texttt{Lower/Finite/Matching/Transport/CentredPayoff}}\quad \texttt{rounded\_payoff} \\
+(L3), the finite tests & {\color{slate}\texttt{Lower/Finite/Sites/Walks/AllSites}}\quad \texttt{tests\_of\_supply} \\
+\eqref{eq:renewal}, for every forest & {\color{slate}\texttt{Lower/Finite/Sites/SharedNetwork}}\quad \texttt{SiteProof.tests} \\
+Lemma~\ref{lem:sites} & {\color{slate}\texttt{Lower/Finite/Renewal/EightySites}}\quad \texttt{renewal} \\
+\eqref{eq:stationarymean}, with any margin in place of $w$ & {\color{slate}\texttt{Lower/Finite/Matching/RandomDelay}}\quad \texttt{Words.padded\_error} \\
+Our data satisfy (L1)--(L3) & {\color{slate}\texttt{Tests/Paper/Data}}\quad \texttt{storedData} \\
+Proposition~\ref{prop:finite} & {\color{slate}\texttt{Tests/Paper/FirstHalf}}\quad \texttt{proposition14} \\
+Proposition~\ref{prop:finite}, with the tests as hypotheses & {\color{slate}\texttt{Lower/FiniteHalf}}\quad \texttt{Finite80.mass} \\
 \addlinespace
-\multicolumn{3}{@{}l}{\emph{Section~\ref{sec:second}}} \\*
-Proposition~\ref{prop:slope}, the conditions on the curve except the strict inequality & \texttt{Lower/MarkedPairs/\allowbreak OneSidedSeries} & \texttt{Curve} \\
-Proposition~\ref{prop:slope} & \texttt{Lower/Analytic/Reference/\allowbreak ChildPriceSeries} & \texttt{Eight.heavy} \\
-Proposition~\ref{prop:slope}, at the turn &\texttt{Lower/Analytic/Slope/Test/\allowbreak SlopeTest} & \texttt{heavy\_of\_slope} \\
-Lemma~\ref{lem:turn}, the turn & \texttt{Lower/Analytic/Turn/Graph/\allowbreak FrozenCrossing} & \texttt{actual}, \texttt{Witness.facts} \\
-Lemma~\ref{lem:turn}, the first turn & \texttt{Lower/Analytic/Turn/Graph/\allowbreak FirstCrossing} & \texttt{firstCrossing} \\
-Lemma~\ref{lem:turn}, the series & \texttt{Lower/Analytic/Series/\allowbreak ForestSeries} & \texttt{Regular.physical}, \texttt{Regular.endpoint} \\
-Lemma~\ref{lem:flat}, given the case $\mathbf X=1$ & \texttt{Lower/Analytic/Series/\allowbreak ZeroMarker} & \texttt{observed\_sum}, \texttt{flat\_observed} \\
-Proposition~\ref{prop:analytic}, positive slope for the stored rates & \texttt{Lower/AnalyticHalf} & \texttt{slope\_rising} \\
-Proposition~\ref{prop:analytic}, from the slope & \texttt{Lower/FiniteHalf} & \texttt{crossing} \\
-\eqref{eq:ends}, $L\ge\frac{11000001}{1000000}$ & \texttt{Lower/Bound} & \texttt{lower\_end} \\
+\multicolumn{2}{@{}l}{\emph{Section~\ref{sec:second}}} \\*
+Proposition~\ref{prop:slope}, the conditions on the curve except the strict inequality & {\color{slate}\texttt{Lower/MarkedPairs/OneSidedSeries}}\quad \texttt{Curve} \\
+Proposition~\ref{prop:slope} & {\color{slate}\texttt{Lower/Analytic/Reference/ChildPriceSeries}}\quad \texttt{Eight.heavy} \\
+Proposition~\ref{prop:slope}, at the turn & {\color{slate}\texttt{Lower/Analytic/Slope/Test/SlopeTest}}\quad \texttt{heavy\_of\_slope} \\
+Lemma~\ref{lem:turn}, the turn & {\color{slate}\texttt{Lower/Analytic/Turn/Graph/FrozenCrossing}}\quad \texttt{actual}, \texttt{Witness.facts} \\
+Lemma~\ref{lem:turn}, the first turn & {\color{slate}\texttt{Lower/Analytic/Turn/Graph/FirstCrossing}}\quad \texttt{firstCrossing} \\
+Lemma~\ref{lem:turn}, the series & {\color{slate}\texttt{Lower/Analytic/Series/ForestSeries}}\quad \texttt{Regular.physical}, \texttt{Regular.endpoint} \\
+Lemma~\ref{lem:flat}, given the case $\mathbf X=1$ & {\color{slate}\texttt{Lower/Analytic/Series/ZeroMarker}}\quad \texttt{observed\_sum}, \texttt{flat\_observed} \\
+Proposition~\ref{prop:analytic}, positive slope for the stored rates & {\color{slate}\texttt{Lower/AnalyticHalf}}\quad \texttt{slope\_rising} \\
+Proposition~\ref{prop:analytic}, from the slope & {\color{slate}\texttt{Lower/FiniteHalf}}\quad \texttt{crossing} \\
+\eqref{eq:ends}, $L\ge\frac{11000001}{1000000}$ & {\color{slate}\texttt{Lower/Bound}}\quad \texttt{lower\_end} \\
 \end{longtable}
 \endgroup
 
-\begin{thebibliography}{99}\markboth{References}{}\small\setlength{\itemsep}{0pt plus 0.2em}\setlength{\parsep}{0.4pt}\setlength{\parskip}{1.5pt}\interlinepenalty=10000
+\begin{thebibliography}{99}\markboth{References}{}\small\setlength{\itemsep}{0pt plus 0.2em}\setlength{\parsep}{0.4pt}\setlength{\parskip}{0pt}\interlinepenalty=10000
 \bibitem{AERWZ} M. H. Albert, M. Elder, A. Rechnitzer, P. Westcott and M. Zabrocki. On the Stanley--Wilf limit of 4231-avoiding permutations and a conjecture of Arratia. \emph{Adv. in Appl. Math.} 36 (2006), 96--105. \doi{10.1016/j.aam.2005.05.007}.
 \bibitem{Arr} R. Arratia. On the Stanley--Wilf conjecture for the number of permutations avoiding a given pattern. \emph{Electron. J. Combin.} 6
 (1999), \#N1. \doi{10.37236/1477}.
