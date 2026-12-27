@@ -238,7 +238,8 @@ def make_lanes(tables, check, jobs):
 
 
 def run(function, tasks, jobs):
-    """Yield the results in order. After a refusal no further task starts."""
+    """Yield results in order. With one process, no further task starts after a refusal.
+    With several processes, all tasks are submitted up front and some may still run."""
     if jobs == 1:
         for status, result in map(function, tasks):
             if status:

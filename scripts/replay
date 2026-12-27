@@ -11,8 +11,9 @@ declare nothing. A module that passed is written to a list with the hashes of it
 this commit in this folder. If it is there already, the script does not start.
 
 Each failure, each stop and each withdrawal also gets a line in the list, with the time and the reason. These lines stay, and
-the last line of a run gives their number. --continue goes on with a list only if every line still fits the compiled files,
-every run in it says how it ended, and nothing has happened but a limit of this script or a stop from outside. After anything
+the last line of a run gives their number. --continue checks the module records against the compiled files.
+It checks the format of informational notes but does not verify their contents. Every run must say how it ended.
+An interrupted run may continue only after a limit of this script or a stop from outside. After anything
 else the list is refused for good. Then keep it under another name and begin a new one.
 
 Nobody may build or commit during a run. At the end, also after a stop, the script compares all compiled files and the commit
@@ -238,7 +239,7 @@ def check(name, limits, same, full, stop, record):
 
 def history(path, text, first):
     """The lines of a list that is there already, the number of those about failures, stops and withdrawn checks, and whether a run
-    says that every module has passed. Each run in it has to end with a line that allows to go on, and nothing may be damaged."""
+    says that every module has passed. Check how each run ended and the format of informational notes."""
     if not text:
         raise Refused(f"{path} is empty, so it has no beginning. {KEEP}")
     *lines, rest = text.split("\n")

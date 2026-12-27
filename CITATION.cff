@@ -20,8 +20,8 @@ keywords:
   - formal verification
   - Lean 4
 license: Apache-2.0
-version: "1.0.0"
-date-released: "2026-12-26"
+version: "1.1.0"
+date-released: "2026-12-28"
 repository-code: "https://github.com/abenenson/growth-1324"
 doi: "10.5281/zenodo.25680426"
 preferred-citation:

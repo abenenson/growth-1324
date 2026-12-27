@@ -2,6 +2,12 @@
 
 Small cases that must be accepted and inputs that must be refused. The folders `Upper` and `Lower` follow the folders of the library. `Support` holds what several tests share. Nothing in `Growth1324` imports a test.
 
+## Statements from the paper
+
+[The last eight rows of the map](../docs/paper-map.md) point to seven statements and the proof of the lower data conditions in `Paper`. To build them all, use `lake build --wfail Tests`.
+
+Propositions 4 and 14 take the tests of the data as hypotheses. `CheckUpperCriterion` and `FirstHalfAudit` walk the dependencies of these proofs to reject uses of the stored conclusions. `CheckUpperFixture` and `FirstHalfNegative` check that the audit catches an endpoint hidden behind an opaque declaration. Proposition 13 and the lower data proof use the stored facts separately.
+
 ## Refusals inside a proof
 
 Most refused inputs stand in files that compile. Such a test proves that a check returns `false` on a damaged input, or that a proposition about it does not hold.

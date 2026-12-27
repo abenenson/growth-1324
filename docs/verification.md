@@ -1,49 +1,5 @@
 # How the library is checked
 
-## State of this version
-
-There are two complete builds of the library, each from an empty folder on the official compiled Mathlib. The first build had all checks. Of the files listed below two were different there: `lakefile.toml`, in memory limits and comments, and `Tests/Statement.lean`, which did not have the theorem `growth_rate_ends`. The second build has the library of this version. Its compiled files are the same byte for byte. The only files that differ are those in which Lake writes down how it built, such as traces, setup files and the arguments of the linker.
-
-The theorem `growth_rate_ends` was added after both builds. It gives [both ends](paper-map.md#the-number-11999) of the interval in the paper. No other test has changed.
-
-An attempt between the two builds stopped in one module at a memory limit that the settings then gave to Lean. The kernel gave no verdict on the proof at that place, and it had rejected no proof. This version no longer sets that limit.
-
-| Check | Ran on |
-| --- | --- |
-| Generated files, 2,234, compared with `data/MANIFEST.tsv` | both builds, with the same files |
-| Build of the library, with warnings as errors | both builds, with the same compiled files |
-| Kernel check with `leanchecker`, 4,801 modules | the first build |
-| `Verify` | the first build |
-| Tests | the first build, without the theorem `growth_rate_ends`. `Tests/Statement.lean` with this theorem was compiled later, by itself, with warnings as errors, against the compiled files of the first build |
-| Refusals | the first build |
-| `scripts/check.sh`, all seven steps, with the results from before | the first build |
-
-Both builds used our own scheduler, with one call of `lake build` for each module. For the kernel check it started one call of `leanchecker` for each module with declarations, and wrote the list of the replay itself. The commands in the [README](../README.md#check-it) start the same two programs. There Lake chooses the order of the modules, and `scripts/replay` starts the checker and writes the list. On this page, "our run" means the first of the two builds with its checks.
-
-Lean's own kernel is the only checker that has checked this proof. The replay uses the same kernel, so it is no second, independent checker.
-
-The files of this version are fixed by the Git ids below. Git computes an id from the contents alone, so a clone with the same ids has the same files. One command prints them:
-
-```sh
-git ls-tree HEAD .gitignore Growth1324 Growth1324.lean Tests Verify.lean data lake-manifest.json lakefile.toml lean-toolchain raw scripts
-```
-
-```text
-100644 blob e95d0d44a37c4b230082157bb15de49c404d7098	.gitignore
-100644 blob c587ef30c0fe25567711b30f9610790db683504a	Growth1324.lean
-040000 tree c1c2019be1c8bf54093602a09405f58c0bbebd86	Growth1324
-040000 tree 0794d5099b15652e1cfd86fea044486ebbb75391	Tests
-100644 blob c8e97eb0e20a201b5a34cff987b3063b8f87313d	Verify.lean
-040000 tree 660ba7e8dddb4602acf2c6c61cdb4e47ad6e1d26	data
-100644 blob e13c3e2aab78c408c92dd9937b5c434c1aa1bb3d	lake-manifest.json
-100644 blob be1ba5e836cc12289a129b75d9c3f399c7bfe2d5	lakefile.toml
-100644 blob 00f848359b1cdaf7c12cd6b7acc5b4364752e154	lean-toolchain
-040000 tree b1b2a95b601749ca80a276c3abb29fcbca410d9c	raw
-040000 tree fdc28c97591bdc4d3b7759a9881750c557e01a5c	scripts
-```
-
-The byte files that a script writes are not in Git. [`data/MANIFEST.tsv`](../data/MANIFEST.tsv) has their hashes, and step 4 compares them.
-
 ## What a check needs
 
 | Step of `scripts/check.sh` | What it needs |
@@ -56,15 +12,14 @@ The byte files that a script writes are not in Git. [`data/MANIFEST.tsv`](../dat
 - **Lean:** the version in [`lean-toolchain`](../lean-toolchain), with Lake and `leanchecker`, which come with it. `lake exe cache get` downloads the compiled files of Mathlib.
 - **Git:** if Git on your machine rewrites GitHub addresses, run `export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1` in the same shell first. The command `git config --get-regexp insteadof` shows such a rule. With one, Lake writes the stored address of each package again at every call and prints a message. `scripts/replay` takes this extra output for a failure, and calls side by side can stop with `could not lock config file`. Such a stop says nothing about the proof.
 - **Clone:** for a full check from the beginning take a separate clean clone of the commit, with an empty `.lake/build` and no list in `replay/`. Save the logs outside the clone.
-- **Disk:** step 4 writes 2,234 files with 2,032,096,424 bytes, without the overhead of the file system. The clone, Lean, Mathlib, the compiled files and the logs need more space. After a full check the compiled files of the library, `Verify` and the tests have about 10.4 GB. The largest use of the disk during a check was not measured.
+- **Disk:** step 4 writes 2,234 files with 2,032,096,424 bytes, without the overhead of the file system. The clone, Lean, Mathlib, the compiled files and the logs need more space. After the first full check the build output for the library, `Verify` and the tests occupied about 10.4 GB, including build records. The largest use of the disk during a check was not measured.
 - **Memory:** the test `Tests/Upper/Keys/Partition` needs about 7 GiB by itself, so 8 GB of memory are hardly enough for a full check. In our run each module of the library was built and replayed with a limit of 4 GiB, except one, `Growth1324/Lower/Data/Facts/Slope/Part686`, which had 8 GiB. `scripts/check.sh` does not limit how many modules Lake builds at a time. The build sets a limit of its own for [two modules](organization.md#libraries-in-the-lakefile) only.
-- **Time:** step 7 checks 4,801 modules, one after the other unless `scripts/replay --jobs N` has run before. In our run the replays added up to 32 hours, measured with up to ten at a time. With one process step 7 can therefore take more than a day.
+- **Time:** step 7 checks 4,801 modules, one after the other unless `scripts/replay --jobs N` has run before. In our run the recorded seconds for the replays added up to about 32 hours, measured with up to ten at a time. With one process step 7 can therefore take more than a day.
 
-Our run had up to ten modules at a time, on a Linux machine with 16 processor cores and 64 GB of memory. The times are those of our scheduler. The commands in the README have not been run as a whole on this version.
+Our run had up to ten modules at a time. The times are those of our scheduler. The commands on this page have not been run as a whole on this version.
 
 | Part of the run | Time | Limit of memory for one module |
 | --- | --- | --- |
-| `scripts/generate`, with one process | about 10 minutes | |
 | Build of the library | 3 h 7 min | 4 GiB, for one module 8 GiB |
 | `leanchecker` for the library | 3 h 24 min | 4 GiB, for one module 8 GiB |
 | `Verify`, the tests and the refusals | about 5 minutes | at most 8 GiB |
@@ -92,6 +47,17 @@ Begin with an empty `.lake/build`. The first line switches the artifact cache of
 ## `scripts/check.sh`
 
 It stops at the first failure. Steps 1 to 3 need Python 3.12 or later and no Lean. `--quick` runs only these three, and its last line says so. They read the files as text and compile nothing. So they do not find every `sorry`, for example none inside an interpolated string. The build in step 5 and `Verify.lean` decide whether every proof is complete.
+
+The full check also runs the tests. Use a separate clean clone with an empty build folder, and change nothing in it during the run. With `--jobs 4`, `scripts/replay` checks four modules at a time.
+
+```sh
+export LAKE_ARTIFACT_CACHE=false
+lake exe cache get
+python3 -I -B scripts/generate
+lake build --wfail Growth1324 Verify Tests SerialTests LargeTests LabelTests CloseTests
+python3 -I -B scripts/replay --jobs 4
+bash scripts/check.sh
+```
 
 The full check is about one commit, so it needs a Git clone. At the start and at the end no file may differ from the commit, and `HEAD` has to be the same. The last line names the commit. `--quick` does not look at this.
 
@@ -174,14 +140,12 @@ bash scripts/check.sh
 
 **Count.** At the end, the modules that have passed and these four must be exactly the modules of the library, by name and by number.
 
-**Controls with the real checker.** `leanchecker` itself was tried on two small modules of its own, without the script and outside this library. One had a false theorem, which had been put into the compiled file without a check by the kernel. The checker refused it with the error of the kernel, which names the theorem, in a plain file and in one with the module system. The other module had no fault and passed. With two damaged files the checker crashed without a diagnosis. For the script a crash is a failure.
+**Controls with a stand-in.** In earlier tests of the scripts without Lean, the module checks refused three faults before reaching the stand-in for the checker. The stand-in reported the fourth as an error.
 
-**Controls with a stand-in.** The script was tested without Lean, with a stand-in for the checker. Four faults, and each was refused:
-
-- a name that does not exist,
-- a module with a damaged compiled file, which the stand-in reports as an error,
-- a list with one module missing,
-- a declaration planted in an overview.
+- an import of a module that does not exist,
+- a module omitted from `data/modules.tsv`,
+- a declaration planted in an overview,
+- a damaged compiled file.
 
 It also refuses a checker that fails, crashes, writes nothing, warns, names another module, takes too long or needs too much memory. In the trials a compiled file was exchanged during a run and put back afterwards. The script found this, the run failed, and its list was refused for good. The same happened with a commit and with a new file, also when the run was stopped before the change was undone. The script does not start with a file that differs from the commit or with a list that is there already.
 
@@ -207,3 +171,57 @@ For the main theorem the check also lists the opaque constants that it reaches. 
 **Planted faults.** Before each of these checks looks at the library, it has to report faults that were made for this purpose, such as a proof by `sorryAx`, a use of an unsafe declaration, a missing declaration, a copy without its original and a declaration in an overview.
 
 The main theorem is proved from a conditional one, `growth_rate_1324_of_bounds`, which has the two bounds as hypotheses. `Verify.lean` checks the type and the axioms of this one too.
+
+## Record of our own checks
+
+### Checks for version 1.1.0
+
+The library under `Growth1324/`, its root module, `Verify.lean`, the toolchain and the dependency manifest are unchanged from v1.0.0. The new files under `Tests/Paper/` are consumers of the library. The [paper map](paper-map.md) lists the statements they check.
+
+We ran steps 1–3 with `bash scripts/check.sh --quick`, including the new rows in the map. We ran the three commands of step 4 separately with the generated files already present. All 2,780 files agreed with the manifest, including the 2,234 generated files.
+
+Against the compiled library of the second build below, we compiled all 21 files under `Tests/Paper/` in dependency order and compiled `Verify.lean` again. Each call used `lake --wfail env` with the compiled library on the search path and `lean -j1 -DwarningAsError=true`. We then compiled the 21 files again with `-DautoImplicit=false` in a fresh output directory. In a separate copy with the second build’s library and the generated files, we ran `lake build --wfail +MODULE` for each of the 21 modules in dependency order. All passed without rebuilding the library. This included both dependency checks and both checks that a hidden use of a numerical endpoint is refused. The local run did not repeat the full Lake build, the six file refusals or the kernel replay of the library.
+
+### Earlier checks of the library
+
+Two complete builds started from empty folders with the official compiled Mathlib. The first included the checks in the table below. The second used revised memory limits and comments in `lakefile.toml`. Its compiled library files were identical byte for byte to those of the first build. The build records, such as traces and linker arguments, differed.
+
+The theorem `growth_rate_ends` was added after both builds. It gives [both ends](paper-map.md#the-number-11999) of the interval in the paper. The table below describes the tests before the addition of `Tests/Paper/`.
+
+An attempt between the two builds stopped in one module at a memory limit that the settings then gave to Lean. The kernel gave no verdict on the proof at that place, and it had rejected no proof. This version no longer sets that limit.
+
+| Check | Ran on |
+| --- | --- |
+| Generated files, 2,234, compared with `data/MANIFEST.tsv` | both builds, with the same files |
+| Build of the library, with warnings as errors | both builds, with the same compiled files |
+| Kernel check with `leanchecker`, 4,801 modules | the first build |
+| `Verify` | the first build |
+| Tests | the first build, without the theorem `growth_rate_ends` |
+| Refusals | the first build |
+| `scripts/check.sh`, all seven steps, with the results from before | the first build |
+
+Both builds used our own scheduler, with one call of `lake build` for each module. For the kernel check it started one call of `leanchecker` for each module with declarations, and wrote the list of the replay itself. The [commands on this page](#scriptschecksh) start the same two programs. There Lake chooses the order of the modules, and `scripts/replay` starts the checker and writes the list. On this page, "our run" means the first of the two builds with its checks.
+
+Lean's own kernel is the only checker that has checked this proof. The replay uses the same kernel, so it is no second, independent checker.
+
+The files of this version are fixed by the Git ids below. Git computes an id from the contents alone, so a clone with the same ids has the same files. One command prints them:
+
+```sh
+git ls-tree HEAD .gitignore Growth1324 Growth1324.lean Tests Verify.lean data lake-manifest.json lakefile.toml lean-toolchain raw scripts
+```
+
+```text
+100644 blob e95d0d44a37c4b230082157bb15de49c404d7098	.gitignore
+100644 blob c587ef30c0fe25567711b30f9610790db683504a	Growth1324.lean
+040000 tree c1c2019be1c8bf54093602a09405f58c0bbebd86	Growth1324
+040000 tree 3088dcd52ca310aeb224126958d282199f2dae0a	Tests
+100644 blob c8e97eb0e20a201b5a34cff987b3063b8f87313d	Verify.lean
+040000 tree 660ba7e8dddb4602acf2c6c61cdb4e47ad6e1d26	data
+100644 blob e13c3e2aab78c408c92dd9937b5c434c1aa1bb3d	lake-manifest.json
+100644 blob b4fa2aa39500b032de015d8090daa15cfbb1e8a4	lakefile.toml
+100644 blob 00f848359b1cdaf7c12cd6b7acc5b4364752e154	lean-toolchain
+040000 tree b1b2a95b601749ca80a276c3abb29fcbca410d9c	raw
+040000 tree d800c2b8f588fe5f43579b30fd22dde49a58c368	scripts
+```
+
+The byte files that a script writes are not in Git. [`data/MANIFEST.tsv`](../data/MANIFEST.tsv) has their hashes, and step 4 compares them.
