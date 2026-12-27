@@ -260,8 +260,9 @@ def paper_map(source):
     bad, count, names = [], 0, {}
 
     def have(place):
-        """The declarations of a file, which is given relative to Growth1324/."""
-        m = "Growth1324." + place.replace("/", ".")
+        """Library files are relative to Growth1324/. Paper tests use their full path."""
+        prefix = "" if place.startswith("Tests/Paper/") else "Growth1324."
+        m = prefix + place.replace("/", ".")
         if m in source and m not in names:
             names[m] = declared(source[m].code)
         elif m not in source:
@@ -339,7 +340,8 @@ def modules():
     bad += [f"Statement imports {i}" for i, _ in source["Growth1324.Statement"].imports if not i.startswith("Mathlib.")]
     if sorted(verify_list("overviews")) != sorted((m, "true" if source[m].keyword else "false") for m in OVERVIEWS):
         bad.append("Verify.lean does not list the four overviews with the form of their import lines")
-    wrong, results = paper_map(source)
+    paper_tests = {m: Source(p) for m, p in outside.items() if m.startswith('Tests.Paper.')}
+    wrong, results = paper_map({**source, **paper_tests})
     bad += wrong
     bad += [f"import Growth1324 does not reach {m}" for m in sorted(set(files) - reach(["Growth1324"]))]
     used = reach(RESULTS) | OVERVIEWS

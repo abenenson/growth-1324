@@ -1,6 +1,6 @@
 # From the paper to Lean
 
-This table points to the formal steps used for the main theorem. Some supply only the part of a paper result that the proof needs. Files are relative to `Growth1324/`. A declaration is given without its namespace, or with the last part of it.
+This table points to the formal steps used for the main theorem. Some supply only the part of a paper result that the proof needs. Files are relative to `Growth1324/` unless the path starts with `Tests/`. A declaration is given without its namespace, or with the last part of it.
 
 The main theorem `growth_rate_1324` has no premise. `Upper/Bound` and `Lower/Bound` supply the stored data and the proof that they pass the tests. The declarations in between keep their mathematical hypotheses, for example L < 11.000001 in `Finite80.mass`. The last column names only some of these hypotheses.
 
@@ -61,6 +61,15 @@ The main theorem `growth_rate_1324` has no premise. `Upper/Bound` and `Lower/Bou
 | The analytic half, the positive slope | `Lower/AnalyticHalf` | `slope_rising` | premise: the law has the stored rates. With `heavy_of_slope` it gives all that the lower bound uses |
 | The analytic half, from the slope | `Lower/FiniteHalf` | `crossing` | premise: the slope is positive. Then not all finite sums of the M⁺ at sizes with positive total are at most 4 |
 | L ≥ 11000001/1000000 | `Lower/Bound` | `lower_end` | |
+| **Statements checked separately in Tests/Paper** | | | |
+| Lemma 3 | `Tests/Paper/Crossing` | `column_contains_iff_crossing` | |
+| Proposition 4 | `Tests/Paper/UpperCriterion` | `proposition4` | Assumes (U1)–(U3) |
+| Lemma 5 | `Tests/Paper/Layers` | `printed_layers` | |
+| Lemma 6 | `Tests/Paper/Supersolution` | `lemma6` | |
+| Proposition 13 | `Tests/Paper/UpperData` | `proposition13` | Proves (U1)–(U3) and the upper bound |
+| Proposition 14 | `Tests/Paper/FirstHalf` | `proposition14` | Assumes (L1)–(L3) and L < 11.000001 |
+| Lemma 15 | `Tests/Paper/Packing` | `packing` | Cells are stored as permutations |
+| Lower data | `Tests/Paper/Data` | `storedData` | Proves (L1)–(L3) |
 
 ## The number 11.999
 

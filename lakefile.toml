@@ -968,6 +968,7 @@ globs = [
   "Tests.Lower.Samples.+",
   "Tests.Lower.Sites.Replay",
   "Tests.Lower.Walks.Rules",
+  "Tests.Paper.+",
   "Tests.Statement",
   "Tests.Support.Lower.FiveCaps",
   "Tests.Support.Lower.HalfFromInterval",
