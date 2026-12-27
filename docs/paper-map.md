@@ -39,7 +39,7 @@ The main theorem `growth_rate_1324` has no premise. `Upper/Bound` and `Lower/Bou
 | L < 12 | `Upper/Bound` | `bound_applied` | no premise. It joins the five rows above |
 | **Lower bound** | | | |
 | Bounded weight per cell | `Lower/Staircase/BoundedWeight` | `uniform_bound` | the first cell is fixed and has no weight. This gives the extra factor Lᵐ, where m is its size |
-| The identity `f(T,U) = f(U*,T*)` | `Lower/Staircase/HalfTurn` | `mirror_count` | |
+| The identity `B(T,U) = B(U*,T*)` | `Lower/Staircase/HalfTurn` | `mirror_count` | for two cells of given sizes. `B_half_turn` in `Tests/Paper/PairSums` states it for B |
 | Chains with marked jumps | `Lower/Finite/Jumps/WordMatching` | `match_joint` | the reversed matching equals the joint sum at a small root, for a whole left code and a normal right code |
 | Cutting the chains into blocks | `Lower/Finite/Blocks/ReversedBlocks` | `full_blocks` | at a small root, for a whole left code and a normal right code |
 | Finite cutoffs for the joining cell | `Lower/JoiningCell/TransferBound` | `joint_connector` | each strict lower bound for the joint sum also holds for the sums over all sufficiently large finite sets of joining sizes |
@@ -49,10 +49,12 @@ The main theorem `growth_rate_1324` has no premise. `Upper/Bound` and `Lower/Bou
 | Prices for all blocks, every block | `Lower/Finite/Blocks/RepresentativePrices` | `pays` | |
 | Discarding marks | `Lower/Finite/Blocks/EmptyRepresentative` | `both_paid` | |
 | The joint choice | `Lower/Finite/Matching/Transport/CentredPayoff` | `rounded_payoff` | |
-| The renewal inequality, the finite tests | `Lower/Finite/Sites/Walks/AllSites` | `tests_of_supply` | |
-| The renewal inequality, for every forest | `Lower/Finite/Sites/SharedNetwork` | `SiteProof.tests` | |
+| The renewal inequality, the finite tests | `Lower/Finite/Sites/Walks/AllSites` | `tests_of_supply` | premise: a supply of runs whose kept sums are those of the stored table. `Lower/Bound` supplies it |
+| The renewal inequality, for every forest | `Lower/Finite/Sites/SharedNetwork` | `SiteProof.tests` | premise: the proofs for the sites. `Lower/FiniteHalf` supplies them for data that pass the tests |
 | One centre for each gap of a forest | `Lower/Finite/Renewal/EightySites` | `renewal` | |
 | The finite half, for data that pass the tests | `Lower/FiniteHalf` | `Finite80.mass` | premises: the record `Finite80` and L < 11.000001. Then every finite sum of final masses at fixed sizes with positive total size is at most four. `Lower/Bound` supplies the stored data |
+| A positive slope is enough, the curve in (S1) | `Lower/MarkedPairs/OneSidedSeries` | `Curve` | a record with the function, its end and the points below the end. It asks only that no value at these points exceeds the value at the end |
+| A positive slope is enough, for any such curve | `Lower/Analytic/Reference/ChildPriceSeries` | `Eight.heavy` | premises: a `Curve` whose values at the points are strictly below the value at the end, (S2) and (S3). Then not all finite sums of the M⁺ at sizes with positive total are at most 4 |
 | A positive slope is enough, with its use at the turn | `Lower/Analytic/Slope/Test/SlopeTest` | `heavy_of_slope` | stated for the law at the first turn of the curve, with the conclusion that some finite sum of the M⁺ exceeds 4 |
 | The curve and its first turn, the turn | `Lower/Analytic/Turn/Graph/FrozenCrossing` | `actual`, `Witness.facts` | |
 | The curve and its first turn, the first turn | `Lower/Analytic/Turn/Graph/FirstCrossing` | `firstCrossing` | |
@@ -61,15 +63,8 @@ The main theorem `growth_rate_1324` has no premise. `Upper/Bound` and `Lower/Bou
 | The analytic half, the positive slope | `Lower/AnalyticHalf` | `slope_rising` | premise: the law has the stored rates. With `heavy_of_slope` it gives all that the lower bound uses |
 | The analytic half, from the slope | `Lower/FiniteHalf` | `crossing` | premise: the slope is positive. Then not all finite sums of the M⁺ at sizes with positive total are at most 4 |
 | L ≥ 11000001/1000000 | `Lower/Bound` | `lower_end` | |
-| **Statements checked separately in Tests/Paper** | | | |
-| Lemma 3 | `Tests/Paper/Crossing` | `column_contains_iff_crossing` | |
-| Proposition 4 | `Tests/Paper/UpperCriterion` | `proposition4` | Assumes (U1)–(U3) |
-| Lemma 5 | `Tests/Paper/Layers` | `printed_layers` | |
-| Lemma 6 | `Tests/Paper/Supersolution` | `lemma6` | |
-| Proposition 13 | `Tests/Paper/UpperData` | `proposition13` | Proves (U1)–(U3) and the upper bound |
-| Proposition 14 | `Tests/Paper/FirstHalf` | `proposition14` | Assumes (L1)–(L3) and L < 11.000001 |
-| Lemma 15 | `Tests/Paper/Packing` | `packing` | Cells are stored as permutations |
-| Lower data | `Tests/Paper/Data` | `storedData` | Proves (L1)–(L3) |
+
+The [table in `Tests/README.md`](../Tests/README.md#statements-from-the-paper) leads from the numbers of the paper to the theorems in `Tests/Paper`.
 
 ## The number 11.999
 

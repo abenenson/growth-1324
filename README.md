@@ -52,7 +52,11 @@ The upper bound cuts a permutation into pieces that are described by plane fores
 3. [`Lower.lean`](Growth1324/Lower.lean) explains the lower bound. Each allowed interleaving of two forests gets a weight. If L were less than 11.000001, the total at any two given sizes, not both zero, would be at most four. A generating function shows that for some sizes it exceeds four. [`Lower/Bound.lean`](Growth1324/Lower/Bound.lean) proves L ≥ 11.000001.
 4. [`GrowthRate.lean`](Growth1324/GrowthRate.lean) puts both bounds together.
 
-The [paper map](docs/paper-map.md) leads from the results of the paper to their Lean names. The folder [`Tests/Paper`](Tests/README.md#statements-from-the-paper) proves seven of its statements in the form in which they are printed. For readers of the source there are the [rules for files and names](docs/organization.md) and the [description of the tables](docs/data-format.md).
+The [paper map](docs/paper-map.md) leads from the results of the paper to their Lean names.
+
+Every numbered theorem, proposition and lemma of the paper, and every numbered formula that makes a claim, is proved in Lean in the form in which it is printed. The table in [`Tests/README.md`](Tests/README.md#statements-from-the-paper) leads from each of these numbers to its theorem. Steps of the written proofs that have no number are not listed there, and some of them go another way in Lean.
+
+For readers of the source there are the [rules for files and names](docs/organization.md) and the [description of the tables](docs/data-format.md).
 
 ## Check it
 

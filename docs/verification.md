@@ -176,11 +176,13 @@ The main theorem is proved from a conditional one, `growth_rate_1324_of_bounds`,
 
 ### Checks for version 1.1.0
 
-The library under `Growth1324/`, its root module, `Verify.lean`, the toolchain and the dependency manifest are unchanged from v1.0.0. The new files under `Tests/Paper/` are consumers of the library. The [paper map](paper-map.md) lists the statements they check.
+The library under `Growth1324/`, its root module, `Verify.lean`, the toolchain and the dependency manifest are unchanged from v1.0.0. The new files under `Tests/Paper/` are consumers of the library. The [table of the tests](../Tests/README.md#statements-from-the-paper) lists the statements they check.
 
-We ran steps 1–3 with `bash scripts/check.sh --quick`, including the new rows in the map. We ran the three commands of step 4 separately with the generated files already present. All 2,780 files agreed with the manifest, including the 2,234 generated files.
+We made no full build of this commit on our own machine. We built `Verify` and all tests with `lake build --wfail` against the compiled library, in an output folder that held no compiled tests at the start. Four files in `Tests/Paper/` were added after this build, first `VertexCharges`, `AllowedInterleavings` and `RoundingLaw`, then `ReaderInterleavings`. We built them in the same folder and ran the build of all targets again after each of the two steps. The sources of the other tests and the hashes of their compiled files stayed the same. Before the first build and after the last one we compared the hashes of all compiled library files that Lean loads with those of the second build below. They were the same. `leanchecker` checked every module under `Tests/Paper/`, with [one call for each module](#scriptsreplay).
 
-Against the compiled library of the second build below, we compiled all 21 files under `Tests/Paper/` in dependency order and compiled `Verify.lean` again. Each call used `lake --wfail env` with the compiled library on the search path and `lean -j1 -DwarningAsError=true`. We then compiled the 21 files again with `-DautoImplicit=false` in a fresh output directory. In a separate copy with the second build’s library and the generated files, we ran `lake build --wfail +MODULE` for each of the 21 modules in dependency order. All passed without rebuilding the library. This included both dependency checks and both checks that a hidden use of a numerical endpoint is refused. The local run did not repeat the full Lake build, the six file refusals or the kernel replay of the library.
+We ran steps 1–3 with `bash scripts/check.sh --quick`, and we compared the generated files with the manifest as in step 4. We did not repeat the six file refusals of step 6 or the replay of the library in step 7.
+
+The [workflow on GitHub](../.github/workflows/lean.yml) checks each pushed commit from the beginning, with the official compiled Mathlib and without compiled files from an earlier run. It builds the library, `Verify` and all tests, compares the refusals, and replays the library with `leanchecker`. It does not replay the tests. It divides the work into many jobs, so it does not run the commands on this page in their order. GitHub shows the result beside the commit.
 
 ### Earlier checks of the library
 
@@ -214,7 +216,7 @@ git ls-tree HEAD .gitignore Growth1324 Growth1324.lean Tests Verify.lean data la
 100644 blob e95d0d44a37c4b230082157bb15de49c404d7098	.gitignore
 100644 blob c587ef30c0fe25567711b30f9610790db683504a	Growth1324.lean
 040000 tree c1c2019be1c8bf54093602a09405f58c0bbebd86	Growth1324
-040000 tree 3088dcd52ca310aeb224126958d282199f2dae0a	Tests
+040000 tree 03628c581dbdf9d2e6a116183e923d4758691aa5	Tests
 100644 blob c8e97eb0e20a201b5a34cff987b3063b8f87313d	Verify.lean
 040000 tree 660ba7e8dddb4602acf2c6c61cdb4e47ad6e1d26	data
 100644 blob e13c3e2aab78c408c92dd9937b5c434c1aa1bb3d	lake-manifest.json
