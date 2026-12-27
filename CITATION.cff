@@ -23,6 +23,7 @@ license: Apache-2.0
 version: "1.0.0"
 date-released: "2026-12-26"
 repository-code: "https://github.com/abenenson/growth-1324"
+doi: "10.5281/zenodo.25680426"
 preferred-citation:
   type: unpublished
   title: "The growth rate of 1324-avoiding permutations lies between 11 and 12"
@@ -31,3 +32,4 @@ preferred-citation:
       given-names: Adam
       orcid: "https://orcid.org/0009-0004-9410-929X"
   year: 2026
+  doi: "10.5281/zenodo.25663351"

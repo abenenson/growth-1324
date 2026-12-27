@@ -6,6 +6,8 @@
 
 [Paper (PDF)](paper/growth-1324.pdf) · [TeX source](paper/growth-1324.tex) · [How the library is checked](docs/verification.md) · [Citation](CITATION.cff) · [Apache 2.0](LICENSE)
 
+The current paper is in [paper/](paper/) and on [Zenodo](https://doi.org/10.5281/zenodo.25663351). The PDF attached to release v1.0.0 is the earlier version. The [software archive](https://doi.org/10.5281/zenodo.25680426) has a separate DOI.
+
 This is the Lean 4 proof that belongs to the paper of the same title by Adam Benenson. In these files "the paper" always means that one.
 
 The library and its tables were built from an empty folder on the official compiled Mathlib, and then the kernel checked again every module that declares anything. Since then only memory limits and comments of `lakefile.toml` have changed in the library. The library of this version was then built from an empty folder as well, and its compiled files are the same byte for byte. The tests ran on the first build. One theorem was added to `Tests/Statement.lean` later, and this file was compiled by itself. [How the library is checked](docs/verification.md) says what ran on which build and gives the Git ids of the files.
