@@ -64,7 +64,6 @@
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
 \fancyhead[L]{\footnotesize\color{slate}\textsc{\ShortTitle}}
-\fancyhead[R]{\footnotesize\color{slate}\leftmark}% names the section in the appendices, empty before them
 \fancyfoot[C]{\footnotesize\color{slate}\thepage}
 \fancypagestyle{plain}{%
   \fancyhf{}%
@@ -274,7 +273,7 @@
 
 \begin{abstract}
 A permutation avoids the pattern $1324$ if no four of its entries, read from left to right, have the same relative order as $1,3,2,4$. We prove that the growth rate $L=\lim a_n^{1/n}$ of the number $a_n$ of such permutations of length $n$ satisfies $11<L<12$.
-The strongest journal bounds known to us are $10.271012\le L\le13.5$, and a public report from December 2026 states $10.758\le L\le12.489962$. Both proofs use chains of plane forests, where one rule decides how neighbours may interleave, and end in a finite computation.
+The strongest journal bounds known to us are $10.271012\le L\le13.5$, and a December 2026 report proves $10.758\le L\le12.489962$ in Lean~4. Our two proofs use chains of plane forests, where one rule decides how neighbours may interleave, and end in finite computations.
 The upper bound cuts permutations into chains and bounds the weight of all chains that can follow a forest, by comparison with the probability that a random reader never breaks the rule. Following a plan of Gu, the lower bound builds permutations from chains, with random marks on both sides of a forest, chosen jointly while each side keeps its law. The theorem is proved in Lean~4.
 \end{abstract}
 
@@ -479,7 +478,7 @@ in the child forest of the first root or in the later trees, and by induction th
 The reflection $(x,y)\mapsto(-y,-x)$ maps $1324$ to itself and exchanges $213$ with $132$. It also exchanges the reading from left to right with
 the reading from top to bottom, and the two points of an increasing pair with each other. So a permutation that avoids $132$ is a
 plane forest as well, but its increasing pairs are the pairs (descendant, ancestor). The numbering above shows that a permutation that avoids $213$ is read in postorder from top to bottom, and the reflection carries both statements over to $132$. Together we have
-\begingroup\abovedisplayshortskip=\abovedisplayskip
+\begingroup\abovedisplayshortskip=\abovedisplayskip\belowdisplayshortskip=\belowdisplayskip
 \[
 \begin{array}{lcc}
  & \text{from left to right} & \text{from top to bottom}\\
@@ -534,7 +533,7 @@ One pair of forests will accompany us through both proofs. Let $T$ consist of a 
 
 \section{The upper bound}\label{sec:upper}
 
-This section proves $L\le11999/1000$. We begin with the random reader, all conditions on our data and the tests that establish them. The proof that the bound follows from these conditions comes next, and the last two subsections explain the tests. Table~\ref{tab:verify} leads from each numbered statement of this section to its place in the Lean library.
+This section proves $L\le11999/1000$. We begin with the random reader, all conditions on our data and the tests that establish them. The proof that the bound follows from these conditions comes next, and the last two subsections explain the tests. Table~\ref{tab:verify} leads from each lemma and proposition of this section to its place in the Lean library.
 
 \subsection{The reader and the conditions}\label{sec:reader}
 
@@ -568,7 +567,7 @@ ends with its closing bracket. The state is kept from one gap to the next, and s
 descendants of $u$ have been passed. The reader \emph{fails} if it closes a bracket that some vertex keeps frozen, and otherwise it \emph{survives}. The text may begin with a closing bracket, and this should not count as a failure. So we imagine an unlimited supply of open brackets at the start, which are not visible. This only enlarges the event of survival, and we need an upper bound for its probability.
 
 Whether the reader fails depends on its state and on the \emph{reserve}, which is the
-number of open brackets that are not frozen. The reserve can be arbitrarily large, so we only keep a \emph{record} $r\in\{0,\dots,7\}$ of it. A record below $7$ is the exact number, and the record $7$ means that we have stopped counting. The rules are as follows.
+number of open brackets that are not frozen. The reserve can be arbitrarily large, so we only keep a \emph{record} $r\in\{0,\dots,7\}$ of it. A record below $7$ is the exact number, and the record $7$ means that we have stopped counting. The record starts again at $0$ in each child forest, so there the recorded run can still fail. The rules are as follows.
 \begin{itemize}
 \item An opening bracket changes $r$ to $\min(r+1,7)$.
 \item A closing bracket changes $r$ to $r-1$ if $1\le r\le6$ and leaves $r=7$ unchanged. If $r=0$, the recorded run fails.
@@ -597,7 +596,7 @@ For a state $s\ne\varnothing$ let $C(s)$ be the forest whose word arises from $s
  y\,H(w)\,H(C(s^+))\,\swt(s^+)&\le c_0\,q(s)\,H(C(s))\,\swt(s) &&\text{if $s$ has ten opening brackets,}\label{eq:drop}
 \end{align}
 where $w$ arises from $s$ by deleting the first bracket and adding an opening bracket at the end.
-\item \emph{Survival.} At every site $i$
+\item \emph{Survival.} At every site $i$ and for every short word $e$
 \begin{align}
  S_C(0,i)&\le D_w(i) &&\text{if $w$ is the code of $C$ and $|C|\le9$,}\label{eq:short}\\
  (E_p\Gamma X_e)(0,i)&\le D_w(i) &&\text{if $w=\langle p\rangle\,\texttt{[}\,e$ is a code with ten opening brackets,}\label{eq:long}\\
@@ -944,7 +943,7 @@ last six. So the numbers $a_{r,k}$ and $t_\ell$ are just the coefficients of $U$
  \norm a^2=\norm{Ma}_2^2+\sum_{r,k}\bigl(\mu_{r,k}(a_{r,k}-a_{r-1,k})\bigr)^2,\qquad a_{-1,k}=0,
 \end{equation}
 with numbers $\mu_{r,k}>0$ and a matrix $M$ that has $14$ rows and $160$ columns in the finer form and $12$ rows and $80$ columns in the coarser one. Let $\nu_{r,k}\ge1/\mu_{r,k}$, let $Z$ be any
-matrix of the same size as $M$, and for a vector $\rho$ put $\tilde\rho=\rho-M^{\mathsf T}Z\rho$. Appendix~\ref{sec:norm} shows by the Cauchy--Schwarz inequality that~\eqref{eq:dual} holds if
+matrix of the same size as $M$, and for a vector $\rho$ put $\tilde\rho=\rho-M^{\mathsf T}Z\rho$. Appendix~\ref{sec:norm} shows by the Cauchy--Schwarz inequality that, since $\sigma\ge0$, \eqref{eq:dual} holds if
 \begin{equation}\label{eq:energy}
  \norm{Z\rho_z}_2^2+\sum_{r,k}\Bigl(\nu_{r,k}\sum_{r'\ge r}(\tilde\rho_z)_{r',k}\Bigr)^2\le\sigma(z)^2\qquad\text{for every }z.
 \end{equation}
@@ -968,7 +967,7 @@ with its equation. So Proposition~\ref{prop:criterion} applies.
 
 \section{The lower bound, first half}\label{sec:lower}
 
-Put $g=11000001/1000000$ and $z=1/g$. We prove $L\ge g$ in two halves and follow the plan of Gu~\cite{Gu}. This section defines a weight for plane forests and the sums $M^+_{a,b}$ over pairs of forests, and shows that these sums are at most four if $L<g$. Section~\ref{sec:second} shows for the same weight that one of them is larger. Table~\ref{tab:verify} leads from each numbered statement of this section to its place in the Lean library.
+Put $g=11000001/1000000$ and $z=1/g$. We prove $L\ge g$ in two halves and follow the plan of Gu~\cite{Gu}. This section defines a weight for plane forests and the sums $M^+_{a,b}$ over pairs of forests, and shows that these sums are at most four if $L<g$. Section~\ref{sec:second} shows for the same weight that one of them is larger. Table~\ref{tab:verify} leads from each lemma and proposition of this section to its place in the Lean library.
 
 \subsection{The law and the conditions}\label{sec:law}
 
@@ -1070,8 +1069,8 @@ Give a chain with $n$ vertices the weight $z^n$, and let $Lz<1$. For any finite 
 \end{lemma}
 
 \begin{proof}
-Fix the sizes $n_1,\dots,n_m$ and let $n$ be their sum. The sizes determine where the cells are, so the
-permutation determines the forests and the interleavings. Hence there are at most $a_n\le L^n$ chains with these sizes, compare~\cite[Proposition~2.4]{Gu}. Sum
+Fix the sizes $n_1,\dots,n_m$ and let $n$ be their sum. The sizes give the positions of each column and the values of each row, also if cells are empty. So the
+permutation determines the chain. Hence there are at most $a_n\le L^n$ chains with these sizes, compare~\cite[Proposition~2.4]{Gu}. Sum
 $(Lz)^{n_1+\dots+n_m}$ over the permitted sizes.
 \end{proof}
 
@@ -1146,7 +1145,7 @@ the others. Summing over these numbers replaces the factor $z\,\mathcal G$ of ea
 \end{figure}
 
 \emph{Trails and marks.} A \emph{trail} in $F$ is a sequence of closed intervals with $j_s\le i_{s+1}$ and $0<j_1<j_2<\cdots$. Its members are called \emph{jumps}. The remaining roots give a trail in $F$ and a trail in $F'$, and we have to record how the two belong together. In the order of $F$ these roots form a word in three letters, $\mathsf A$ for a move in $F$ alone,
-$\mathsf B$ for a move in $F'$ alone, and $\mathsf C$ for a move in both. Put a mark on each $\mathsf C$ and on each adjacent pair $\mathsf{BA}$. It also marks one jump in $F$ and one in $F'$, for $\mathsf C$ the two jumps of this root, and for $\mathsf{BA}$ the jump of the second root in $F$ and that of the first one in $F'$. If there are $l$ marks, the $s$-th marked jump of $F$ belongs to the $(l+1-s)$-th marked jump of $F'$. In Figure~\ref{fig:chain}, for example, the trail in $F$ has the jumps of the first, second and fourth root, and the last two are marked. The trail in $F'$ has the jumps of the fifth, third and second root, and again the last two are marked.
+$\mathsf B$ for a move in $F'$ alone, and $\mathsf C$ for a move in both. In a stretch of the word without a $\mathsf C$ and without an adjacent pair $\mathsf{BA}$ all letters $\mathsf A$ stand before all letters $\mathsf B$, so there the two trails determine the order of the roots. Therefore put a mark on each $\mathsf C$ and on each adjacent pair $\mathsf{BA}$. Each mark selects one jump in $F$ and one in $F'$, for $\mathsf C$ the two jumps of this root, and for $\mathsf{BA}$ the jump of the second root in $F$ and that of the first one in $F'$. If there are $l$ marks, the $s$-th marked jump of $F$ belongs to the $(l+1-s)$-th marked jump of $F'$. In Figure~\ref{fig:chain}, for example, the trail in $F$ has the jumps of the first, second and fourth root, and the last two are marked. The trail in $F'$ has the jumps of the fifth, third and second root, and again the last two are marked.
 
 Conversely, fix a trail in $F$ and a trail in $F'$ with $l$ marked jumps each. Match the marked jumps in opposite order, and choose $\mathsf C$ or $\mathsf{BA}$ for each match. In each stretch between two marks, and at the two ends, all letters $\mathsf A$ must stand before all letters $\mathsf B$, since otherwise there would be another pair $\mathsf{BA}$. With this order no other pair arises, because a mark begins with $\mathsf B$ or $\mathsf C$ and ends with $\mathsf A$ or $\mathsf C$. A root that does not move on one side has there the gap of the root before it in the order of this side, or gap $0$ if there is none. So the two trails, their marked jumps and the kinds of the marks determine the two intervals of each remaining root.
 
@@ -1501,7 +1500,7 @@ The implied constant depends on $t$, $a$ and $b$, but not on $m$. Dividing by $m
 \section{The lower bound, second half}\label{sec:second}
 
 This section shows that $M^+_{a,b}>4$ for some $(a,b)\ne(0,0)$. The proof follows the second half of Gu's proof~\cite[Corollary~5.3 and Proposition~6.3]{Gu}, with other weights and another statistic. Proposition~\ref{prop:slope} and its proof do not involve $L$, which enters only when the two halves are joined. The law with its many labels is too complicated for a direct calculation. So
-we compare it with a simpler \emph{reference weight} and collect the difference of the two in a series. We first state what this series has to satisfy. Table~\ref{tab:verify} leads from each numbered statement of this section to its place in the Lean library.
+we compare it with a simpler \emph{reference weight} and collect the difference of the two in a series. We first state what this series has to satisfy. Table~\ref{tab:verify} leads from each lemma and proposition of this section to its place in the Lean library.
 
 \subsection{A series that rises where the curve turns}\label{sec:analytic}
 
@@ -1667,16 +1666,16 @@ So $m_0=1$. For functions $\mathbf X$ and $M$ on forests let
 \]
 and let $W_{\mathbf X}(M)$ be the part of this sum that comes from the empty interleaving and from interleavings whose last vertex belongs to $T$. For $\mathbf X=1$ we write $A$ and $W$. We look for an equation for $A(m_s)$.
 
-We remove the last vertex of an interleaving, as in~\cite[Lemma~3.1]{Gu} and, for arches, in~\cite[arXiv v3, Proposition~3.4]{BBEP}. If this vertex belongs to $U$, it is the root of the last tree of $U$, and conversely a new root can take any final group of trees of $U$ as its children. So we get a sum over the final groups of $U$, and for the function $m_s$ this sum telescopes. If the last vertex belongs to $T$, we cut at the last root of $T$. Then $U$ is cut into two forests, and the sum becomes a product. This cut and the factors for the roots of $U$ come from Gu. The child prices look at the first trees of a list, so the three special lists need corrections, and we have to follow six functions $M$ of $U$ instead of one. The resulting equations can be solved step by step. At the end two unknown numbers are left, $a=A(m_s)$, which depends on $s$, and $A(1)$, which does not. They satisfy one equation. For $s>0$ and with $\mathsf k_s=t\mathsf x(1+s)/s$ it is
+We remove the last vertex of an interleaving, as in~\cite[Lemma~3.1]{Gu} and, for arches, in~\cite[arXiv v3, Proposition~3.4]{BBEP}. If this vertex belongs to $U$, it is the root of the last tree of $U$, and conversely a new root can take any final group of trees of $U$ as its children. So we get a sum over the final groups of $U$, and for the function $m_s$ this sum telescopes. If the last vertex belongs to $T$, we cut at the last root of $T$. Then $U$ is cut into two forests, and the sum becomes a product. This cut and the factors for the roots of $U$ come from Gu. The child prices look at the first trees of a list, so the three special lists need corrections, and we have to follow six functions $M$ of $U$ instead of one. The resulting equations can be solved step by step. At the end two unknown numbers are left, $a=A(m_s)$, which depends on $s$, and $A(1)$, which does not. They satisfy one equation. For $0<s<1$ and $0<t<\frac1{10}$, and with $\mathsf k_s=t\mathsf x(1+s)/s$, it is
 \begin{equation}\label{eq:kernel}
  \mathcal K(s,t,a)+\mathsf k_s\,\bigl(a-A(1)\bigr)=0\qquad\text{for }a=A(m_s),
 \end{equation}
-where $\mathcal K$ is an explicit function of three variables. This function is also defined at $s=0$, where we do not use the equation, and $\mathcal K(0,0,a)=1-a$. Appendix~\ref{sec:equations} derives~\eqref{eq:kernel} and gives $\mathcal K$.
+where $\mathcal K$ is an explicit function of three variables. The equation also holds for $t=\theta(y)$ and $0<s\le y\le y_0$, with $\theta$ and $y_0$ from Lemma~\ref{lem:turn} below. The function $\mathcal K$ is also defined at $s=0$, where we do not use the equation, and $\mathcal K(0,0,a)=1-a$. Appendix~\ref{sec:equations} derives~\eqref{eq:kernel} and gives $\mathcal K$.
 
 \subsection{The curve and its first turn}\label{sec:curve}
 
-Let $\mathcal F(s,t)=A(m_s)=\sum_{T,U}t^n\omega(T,U)\,m_s(U)$. This is a power series in $s$ and $t$ with nonnegative coefficients. We first see where it converges. All prices are at most $1$, and $\varpi_\circ(H)\le\mathsf x$. So for $|s|\le1$ and $T=\varnothing$ the sum over all $U$ with $k$ roots is at most
-$(2t\chi(t))^k$, where $\chi(t)$ is the generating function of plane forests. For $t=\frac15$ we have $\chi(t)<1.39$ and $2t\chi(t)<1$. Hence the series for $T=\varnothing$ converges for $|s|\le1$ and $0\le t\le\frac15$, and since $B(T,U)\le2^n$, the whole series $\mathcal F$ converges for $|s|\le1$ and $|t|\le\frac1{10}$.
+Let $\mathcal F(s,t)=A(m_s)=\sum_{T,U}t^n\omega(T,U)\,m_s(U)$. This is a power series in $s$ and $t$ with nonnegative coefficients. We first see where it converges. All prices are at most $1$, and $\varpi_\circ(H)\le\mathsf x$. So for $|s|\le1$, $0\le t\le\frac15$ and $T=\varnothing$ the absolute sum over all $U$ with $k$ roots is at most
+$(2t\chi(t))^k$, where $\chi(t)$ is the generating function of plane forests. For $t=\frac15$ we have $\chi(t)<1.39$ and $2t\chi(t)<1$. Since $B(T,U)\le2^n$, the absolute sum of $\mathcal F$ for $|s|\le1$ and $|t|\le\frac1{10}$ is at most $\chi(2|t|)$ times the sum of these bounds at $2|t|$. So $\mathcal F$ converges.
 
 The function $\theta$ for Proposition~\ref{prop:slope} comes from the points at which the
 derivative of~\eqref{eq:kernel} with respect to $a$ vanishes. This is the method of Bousquet-M\'elou and Jehanne~\cite{BMJ}, and Gu uses it for dominoes in the proof of~\cite[Proposition~3.2]{Gu}. The points satisfy the equations
@@ -1749,11 +1748,11 @@ where the constants have their values for $t=\tau$. The two derivatives act on t
 \begin{equation}\label{eq:slope}
  D=D^{\mathrm{ex}}+\sum_{i=0}^4\sum_G\Bigl(D^=_{G,i}\,\log\frac{r^=_{G,i}}\beta+D^>_{G,i}\,\log\frac{r^>_{G,i}}\beta\Bigr),
 \end{equation}
-where $G$ runs over the nonempty labels. The number $D^{\mathrm{ex}}$ comes from the explicit part of $P$, which contains the logarithm of one rate, and Appendix~\ref{sec:marked} gives all formulas for it. The coefficients $D^=_{G,i}$ and $D^>_{G,i}$ are the derivatives, in the same sense, of the numbers $\frac1{\mathsf k_y}\mathcal L_y(W_{\varpi^*N})$ with
+where $G$ runs over the nonempty labels. Like $D$, the numbers $D^{\mathrm{ex}}$, $D^=_{G,i}$ and $D^>_{G,i}$ are left derivatives at $y_0$ along the curve, again with the limit as the value at $y_0$. For $D^{\mathrm{ex}}$ the function is $\frac1{\mathsf k_y}\mathcal L_y(P^{\mathrm{ex}})$, where $P^{\mathrm{ex}}$ is the explicit part of $P$ in Appendix~\ref{sec:marked}, with the logarithm of one rate. For $D^=_{G,i}$ and $D^>_{G,i}$ it is $\frac1{\mathsf k_y}\mathcal L_y(W_{\varpi^*N})$ with
 \[
  N=N^=_{G,i}\qquad\text{and}\qquad N=N^\ge_{G,i}-N^=_{G,i}-\sum_{\widehat G}N^\ge_{\widehat G,i},
 \]
-where $\widehat G$ is as in~\eqref{eq:events}. They do not depend on the rates. The slope test encloses $D$, with the terms regrouped as in Appendix~\ref{sec:certanalytic}, in a rational interval whose lower end is positive. So (S3) holds, and the claim follows.
+where $\widehat G$ is as in~\eqref{eq:events}. All three are computed like $D$, as $\partial_s+Y'(y_0)\,\partial_a$ with the constants fixed, and the last two do not depend on the rates. The slope test encloses $D$, with the terms regrouped as in Appendix~\ref{sec:certanalytic}, in a rational interval whose lower end is positive. So (S3) holds, and the claim follows.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:growth}]
@@ -1835,7 +1834,6 @@ reduction comes from a reader that makes its choices with a bounded memory, in t
 \end{enumerate}
 
 \appendix
-\renewcommand{\sectionmark}[1]{\markboth{Appendix~\thesection. #1}{}}
 \section{The data and a guide for a separate check}\label{sec:data}
 
 This appendix says what the data contain and what has to be tested, for a reader who wants to check them with their own program. Table~\ref{tab:cert} gives the sizes.
@@ -1948,7 +1946,7 @@ divisors do not vanish at $y_0$.
 \[
  0.00101<D<0.00104 .
 \]
-These two decimals round outwards the interval that is computed in the formal proof. They are not stated there as a separate theorem, and only the positivity of the interval is needed.
+Table~\ref{tab:verify} points to the Lean proof of both inequalities.
 
 \section{The tests for the upper bound in detail}\label{sec:exact}
 
@@ -1966,11 +1964,11 @@ The numbers are $97269$ and $422929$, so there are $520198$ configurations in al
 
 \subsection{From the norm to the matrix test}\label{sec:norm}
 
-We show that~\eqref{eq:energy} implies~\eqref{eq:dual} for the norm~\eqref{eq:norm}. For every vector $\rho$ the definition $\tilde\rho=\rho-M^{\mathsf T}Z\rho$ gives $\rho\cdot a=(Z\rho)\cdot(Ma)+\tilde\rho\cdot a$. In the last product write each $a_{r',k}$ as the sum of the differences $a_{r,k}-a_{r-1,k}$ over $r\le r'$. This gives
+Let $\sigma\ge0$, as in Lemma~\ref{lem:matrix}. We show that~\eqref{eq:energy} then implies~\eqref{eq:dual} for the norm~\eqref{eq:norm}. For every vector $\rho$ the definition $\tilde\rho=\rho-M^{\mathsf T}Z\rho$ gives $\rho\cdot a=(Z\rho)\cdot(Ma)+\tilde\rho\cdot a$. In the last product write each $a_{r',k}$ as the sum of the differences $a_{r,k}-a_{r-1,k}$ over $r\le r'$. This gives
 \[
  \rho\cdot a=(Z\rho)\cdot(Ma)+\sum_{r,k}\Bigl(\sum_{r'\ge r}\tilde\rho_{r',k}\Bigr)(a_{r,k}-a_{r-1,k}).
 \]
-Since $\nu_{r,k}\mu_{r,k}\ge1$, the absolute value of the term with the indices $r,k$ is at most that of $\nu_{r,k}\sum_{r'\ge r}\tilde\rho_{r',k}$ times $\mu_{r,k}\,|a_{r,k}-a_{r-1,k}|$. So by the Cauchy--Schwarz inequality $\rho\cdot a$ is at most $\norm a$ times the square root of the left side of~\eqref{eq:energy}. For $\rho=\rho_z$ this is~\eqref{eq:dual}.
+Since $\nu_{r,k}\mu_{r,k}\ge1$, the absolute value of the term with the indices $r,k$ is at most that of $\nu_{r,k}\sum_{r'\ge r}\tilde\rho_{r',k}$ times $\mu_{r,k}\,|a_{r,k}-a_{r-1,k}|$. So by the Cauchy--Schwarz inequality $\rho\cdot a$ is at most $\norm a$ times the square root of the left side of~\eqref{eq:energy}. For $\rho=\rho_z$ this root is at most $\sigma(z)$ if~\eqref{eq:energy} holds, since $\sigma(z)\ge0$, and we get~\eqref{eq:dual}.
 
 \subsection{Stored coefficients and the passage between the two forms}\label{sec:passage}
 
@@ -2190,7 +2188,7 @@ In a pair $(T,U)$ the forest $T$ is read in preorder and $U$ in postorder. The w
 Now $M$ is one of the six functions $\mathbf 1_{U=\varnothing}$, $\mathbf 1_{U=\leaf}$, $m_s$, $S_1$, $S_2$, $S_3$, and we treat $A_{\mathbf X}$ and $W_{\mathbf X}$ as vectors with
 six coordinates. For a forest $F$ we write $A_F$ and $W_F$ if $\mathbf X(T)$ is $1$ for $T=F$ and $0$ otherwise. We write $A_{\mathbf X}(1)$ for $A_{\mathbf X}(m_0)$.
 
-\emph{Convergence.} We only use functions $\mathbf X$ with $|\mathbf X(T)|\le\mathsf c\,(1+|T|)$ for some constant $\mathsf c$. For fixed $s\ge0$ all these sums converge absolutely if $|t|$ is small enough, because $B(T,U)\le2^n$, all prices are at most $1$ and $m_s(U)\le(1+s)^{|U|}$. Near the origin, and on the curve of Section~\ref{sec:curve}, that is, for $t=\theta(y)$ and $0<s\le y<y_0$, they converge absolutely for every $\mathbf X$ of this kind. At the end of the curve, for $t=\tau$ and $0<s\le y_0$, we use the equations only for functions $\mathbf X$ that are bounded in absolute value by a constant times $1+k(T)$, where $k(T)$ is the number of roots of $T$. Section~\ref{sec:curve} and Appendix~\ref{sec:zeros} show the convergence in these cases. The equations for the statistic $\mu^*$ of Section~\ref{sec:slope} are used for $y<y_0$, and then we take a limit in~\eqref{eq:response}.
+\emph{Convergence.} We only use functions $\mathbf X$ with $|\mathbf X(T)|\le\mathsf c\,(1+|T|)$ for some constant $\mathsf c$. We use the equations of this appendix for $0<s<1$ and $0<t<\frac1{10}$, and on the curve of Section~\ref{sec:curve}, that is, for $t=\theta(y)$ and $0<s\le y<y_0$. There all these sums converge absolutely for every $\mathbf X$ of this kind. At the end of the curve, for $t=\tau$ and $0<s\le y_0$, we use the equations only for functions $\mathbf X$ that are bounded in absolute value by a constant times $1+k(T)$, where $k(T)$ is the number of roots of $T$. If $\mathbf X(T)$ is $1$ for $T=\varnothing$ and $0$ otherwise, we also use~\eqref{eq:red} for $0<s<1$ and $0<t\le\frac15$. Section~\ref{sec:curve} and Appendix~\ref{sec:zeros} show the convergence in these cases. The equations for the statistic $\mu^*$ of Section~\ref{sec:slope} are used for $y<y_0$, and then we take a limit in~\eqref{eq:response}.
 
 \emph{The last vertex belongs to $U$.} Then it is the root of the last tree $\tree H$ of $U=U'\,\tree H$. If we remove it, $U$ becomes $U'H$. Conversely the new root can take any final group of trees as its children, and Lemma~\ref{lem:crossing} gives no condition, since no vertex of
 $T$ comes later. So
@@ -2285,7 +2283,7 @@ To find the numbers $v$, put $E=A_\varnothing(1)$, and let $\mathsf w$ and $Z_\v
 \begin{equation}\label{eq:determinant}
  (1-t\mathsf w)(1-t\mathsf x\mathsf e)-t^2\mathsf e(\mathsf x\mathsf w+Z_\varnothing)=1-t\mathsf w-t\mathsf e(\mathsf x+tZ_\varnothing)>0.40,
 \end{equation}
-where $\mathsf e$ is $E$ or $a$. For the estimate we use $t\le0.18$ and $0\le\mathsf e\le2.6$. The single equations have the coefficient $1-t\mathsf x\mathsf e$. If we solve a system by dividing by $1-t\mathsf x\mathsf e$ first, then the second divisor is $1-v$ with $v=t\mathsf w+t^2\mathsf e(\mathsf x\mathsf w+Z_\varnothing)/(1-t\mathsf x\mathsf e)$. Here $v\ge0$, since $\mathsf x\mathsf w+Z_\varnothing$ is a coordinate of $\mathbf u$, and $v<1$, since the determinant is positive. This proves the claim on $\mathcal R$.
+where $\mathsf e$ is $E$ or $a$. For the estimate we use $t\le0.18$ and $0\le\mathsf e\le2.6$. For $0<s<1$ and $0<t<\frac1{10}$ the beginning of Section~\ref{sec:curve} gives $\mathsf e\le\chi(2t)/(1-4t\chi(2t))<3.14$, so there the determinant is larger than $1-0.139-0.314\,\mathsf x>0.63$. The single equations have the coefficient $1-t\mathsf x\mathsf e$, which is positive in both cases. If we solve a system by dividing by $1-t\mathsf x\mathsf e$ first, then the second divisor is $1-v$ with $v=t\mathsf w+t^2\mathsf e(\mathsf x\mathsf w+Z_\varnothing)/(1-t\mathsf x\mathsf e)$. Here $v\ge0$, since $\mathsf x\mathsf w+Z_\varnothing$ is a coordinate of $\mathbf u$, and $v<1$, since the determinant is positive. This proves the claim on $\mathcal R$.
 
 From the claim and from
 \[
@@ -2365,19 +2363,21 @@ we obtain $P=P^{\mathrm{ex}}+W_{\varpi^*\kappa^*}$, where the explicit part is
  P^{\mathrm{ex}}=c\,W^\varpi+t\bigl(A\circledast(Z'-Z''-\mathsf l(\mathsf x)\,W^\varpi)+C'-C''\bigr).
 \]
 
-\emph{The linear function $\mathcal L_y$.} In this direction the kernel $\mathcal K$ changes for two reasons, because of $P$ and because of the change of $a=A(m_s)$. Fix $s=y$ and $t=\theta(y)$ with $0<y<y_0$. First keep $a=Y(y)$ fixed as well, together with the vectors $Z$ and $C$, whose changes are already contained in $P$. Add $qP$ with a small number $q$ to the right side of~\eqref{eq:child}, and let $\mathcal L_y(P)$ be the derivative of $\mathcal K$ with respect to $q$ at $q=0$. The derivatives $\delta A$, $\delta W$ and $\delta W^\varpi$ of the three vectors are the solution of the linear equations
+\emph{The linear function $\mathcal L_y$.} In this direction the kernel $\mathcal K$ changes for two reasons, because of $P$ and because of the change of $a=A(m_s)$. We begin with $P$. Fix $s=y$ and $t=\theta(y)$ with $0<y<y_0$. For a vector $P$ with six coordinates let $\delta A$, $\delta W$ and $\delta W^\varpi$ be the solution of the linear equations
 \[
  \delta W=t(\delta A\circledast W^\varpi+A\circledast\delta W^\varpi),\qquad\delta W^\varpi=P+t\bigl(\delta A\circledast(\mathsf xW^\varpi+Z)+\mathsf x\,A\circledast\delta W^\varpi\bigr),
 \]
-together with $\delta A(m_s)=0$ and $\delta A(M)=\delta W(M)+\delta A(\mathsf RM)$ for the other five functions $M$, and
+together with $\delta A(m_s)=0$ and $\delta A(M)=\delta W(M)+\delta A(\mathsf RM)$ for the other five functions $M$, and put
 \[
  \mathcal L_y(P)=\mathsf j_s(\delta W).
 \]
-Here the coordinate $A(\mathbf 1_{U=\varnothing})$ is determined by $A(\mathbf 1_{U=\varnothing})=W(\mathbf 1_{U=\varnothing})$ and no longer by symmetry, so it changes with $q$ although $a$ is fixed. For $M=\mathbf 1_{U=\varnothing}$ the equations are a system for $u=\delta A(M)$ and $v=\delta W^\varpi(M)$. With $E$, $\mathsf w$ and $Z_\varnothing$ as in Appendix~\ref{sec:turnproof} it reads
+There is exactly one solution. For $M=\mathbf 1_{U=\varnothing}$ the equations are a system for $u=\delta A(M)$ and $v=\delta W^\varpi(M)$. With $E$, $\mathsf w$ and $Z_\varnothing$ as in Appendix~\ref{sec:turnproof} it reads
 \[
  (1-t\mathsf w)\,u-tE\,v=0,\qquad-t(\mathsf x\mathsf w+Z_\varnothing)\,u+(1-t\mathsf xE)\,v=P(\mathbf 1_{U=\varnothing}).
 \]
 The determinant is that of~\eqref{eq:determinant} with $\mathsf e=E$, so it is positive. The other coordinates then follow in the order of Appendix~\ref{sec:equations}. So $\mathcal L_y(P)$ is a linear function of the six coordinates of $P$ with explicit coefficients.
+
+To interpret $\mathcal L_y(P)$, add $qP$ with a small number $q$ to the right side of~\eqref{eq:child}, and keep $a=Y(y)$ fixed, together with the vectors $Z$ and $C$, whose changes are already contained in $P$. The coordinate $A(\mathbf 1_{U=\varnothing})$ is now determined by $A(\mathbf 1_{U=\varnothing})=W(\mathbf 1_{U=\varnothing})$ and no longer by symmetry, so it can change with $q$ although $a$ is fixed. Write $W_q$ for the resulting vector $W$, and put $\mathcal K_q=\mathsf j_s(W_q)-\mathsf h_s\,a$, so that $\mathcal K_0=\mathcal K$. The linear equations above are the derivatives of the resulting equations at $q=0$. Since they have exactly one solution, the implicit function theorem shows that $A$, $W$ and $W^\varpi$ depend smoothly on $q$ near $0$, and $\mathcal L_y(P)$ is the derivative of $\mathcal K_q$ at $q=0$.
 
 Now let $a$ change, too, with the derivative $\dot A(m_s)$. The vectors $\dot A$ and $\dot W$ also satisfy~\eqref{eq:red}, and they agree at $\mathbf 1_{U=\varnothing}$. So the derivative of~\eqref{eq:kernel} is
 \[
@@ -2420,13 +2420,13 @@ As in the derivation of~\eqref{eq:blue}, these rules give equations for the vect
 \]
 For the function $\mathbf 1^=_\varnothing$ only $T=\varnothing$ counts, and $\varpi^*(\varnothing)=1$. So $W_{\varpi^*\mathbf 1^=_\varnothing}=W_{\mathbf 1^=_\varnothing}=\mathbf d$. All other functions $\mathbf X$ that we use here vanish at $T=\varnothing$. For them the factor $\varpi^*$ is treated as in~\eqref{eq:child}, and $W_{\varpi^*\mathbf X}$ equals $\mathsf x\,W_{\mathbf X}$ plus $t$ times a sum in which one of the forests is small. For $\mathbf X^\ge_G$ the only unknown part of this sum is $A_{\mathbf X^\ge_G}\circledast Z$.
 
-\emph{The order of the steps.} Every proper nonempty prefix of the list of trees of $G$ occurs as a forest $E_j$ of $G$, and we obtain a suffix by promotion. If we promote the first tree $\tree{H'}$ alone, we get $H'$. So all the smaller forests in~\eqref{eq:exact} and~\eqref{eq:promoted} are labels, and we can compute all vectors by induction on $|G|$. For each size we take first the exact functions, then the functions $\mathbf 1^\ge_G$ and finally the functions $N^\ge_{G,i}$. For the exact functions $\mathbf X^=_G$ the vector $W$ is known from smaller forests, and~\eqref{eq:red} gives $A$. For $\mathbf X^\ge_G$ the unknown vectors $A'=A_{\mathbf X^\ge_G}$ and $W'=W_{\mathbf X^\ge_G}$ satisfy
+\emph{The order of the steps.} Every proper nonempty prefix of the list of trees of $G$ occurs as a forest $E_j$ of $G$, and we obtain a suffix by promotion. If we promote the first tree $\tree{H'}$ alone, we get $H'$. So all the smaller forests in~\eqref{eq:exact} and~\eqref{eq:promoted} are labels, and we can compute all vectors by induction on $|G|$. The functions $N^=_{\varnothing,i}$ come first, in the order $i=0,\dots,4$. Then for each size we take the exact functions, after them the functions $\mathbf 1^\ge_G$ and finally the functions $N^\ge_{G,i}$, because for these the term with $G_1=G$ in~\eqref{eq:promoted} contains $\mathbf 1^\ge_G$. For the exact functions $\mathbf X^=_G$ the vector $W$ is known from smaller forests, and~\eqref{eq:red} gives $A$. For $\mathbf X^\ge_G$ the unknown vectors $A'=A_{\mathbf X^\ge_G}$ and $W'=W_{\mathbf X^\ge_G}$ satisfy
 \begin{equation}\label{eq:transfer}
  W'=B_G+t\,A'\circledast W^\varpi+\varepsilon\,t\,A_\varnothing\circledast(\mathsf xW'+t\,A'\circledast Z),
 \end{equation}
 where $B_G$ is known, $\varepsilon=1$ for the functions $\mathbf 1^\ge_G$ and $\varepsilon=0$ for $N^\ge_{G,i}$. The difference comes from the term with $G_1=G$ and $G_2=\varnothing$ in~\eqref{eq:promoted}, which contributes $t\,A_{\mathbf X^=_\varnothing}\circledast W_{\varpi^*\mathbf 1^\ge_G}$. For $\mathbf 1^\ge_G$ the first factor is $A_\varnothing$, and the second one contains the unknown vectors. For $N^\ge_{G,i}$ the vectors of $\mathbf 1^\ge_G$ are known by then, so the whole term belongs to $B_G$.
 
-Solve~\eqref{eq:transfer} for $W'$ in the same order of the coordinates as in Appendix~\ref{sec:equations}. In the region of Appendix~\ref{sec:turnproof} the coefficients and determinants are those of that proof with $\mathsf e=0$ for $\varepsilon=0$, and with $\mathsf e=1$ or $\mathsf e=A_\varnothing(m_s)\le(1-1.5\,t\chi(t))^{-1}<1.61$ for $\varepsilon=1$. So they are positive. Insert the result into~\eqref{eq:red}. This gives
+Solve~\eqref{eq:transfer} for $W'$ in the same order of the coordinates as in Appendix~\ref{sec:equations}. We use~\eqref{eq:transfer} and~\eqref{eq:divisor} only for $t=\theta(y)$ and $0<s\le y\le y_0$, that is, in the region of Appendix~\ref{sec:turnproof}. The coefficients and determinants are those of that proof with $\mathsf e=0$ for $\varepsilon=0$, and with $\mathsf e=1$ or $\mathsf e=A_\varnothing(m_s)\le(1-1.5\,t\chi(t))^{-1}<1.61$ for $\varepsilon=1$. So they are positive. Insert the result into~\eqref{eq:red}. This gives
 \begin{equation}\label{eq:divisor}
  \mathsf d_\varepsilon(s)\,A'(m_s)=\mathsf b_G(s)-\mathsf k_s\,A'(1)
 \end{equation}
@@ -2482,7 +2482,7 @@ $n\le 50$ and estimated $L=11.600\pm0.003$ by numerical extrapolation. That esti
 interval of Theorem~\ref{thm:growth} and far from both ends.
 
 \paragraph{Cells and forests.}
-Bevan~\cite{Bev} interleaved alternating trees in a subclass of the avoiders. Bevan, Brignall, Elvey Price and Pantone~\cite{BBEP} showed that every avoider can be cut into a staircase of pieces, which they called cells, and they called a pair of neighbouring cells a domino. They gave the rule for interleavings in terms of arches and counted the dominoes with a functional equation~\cite[arXiv v3, Section~3]{BBEP}. Gu~\cite[Lemmas~2.1--2.2 and Proposition~2.4]{Gu} describes the pieces by plane forests, gives the crossing rule in this form and shows how to recover the forests and the interleavings from the permutation and the sizes of the cells. Section~\ref{sec:prelim} proves what we use of this. For the upper bound we cut the avoiders similarly, into layers that begin at the leftmost point.
+Bevan~\cite{Bev} interleaved alternating trees in a subclass of the avoiders. Bevan, Brignall, Elvey Price and Pantone~\cite{BBEP} showed that every avoider can be cut into a staircase of pieces, which they called cells, and they called a pair of neighbouring cells a domino. They gave the rule for interleavings in terms of arches and counted the dominoes with a functional equation~\cite[arXiv v3, Section~3]{BBEP}. Gu~\cite[Lemmas~2.1--2.2 and Proposition~2.4]{Gu} describes the pieces by plane forests, gives the crossing rule in this form and shows how to recover the forests and the interleavings from the permutation and the sizes of the cells. Section~\ref{sec:prelim} gives the crossing rule and the staircase. For the recovery see the proof of Lemma~\ref{lem:packing} and, for the upper bound, Section~\ref{sec:layers}. There we cut similarly, into layers that begin at the leftmost point.
 
 \begin{table}[ht]
 \centering
@@ -2532,23 +2532,25 @@ Our lower bound follows Gu's plan. Proposition~\ref{prop:finite} is the first ha
 
 \section{From the text to the formal proof}\label{sec:formaltable}
 
-\looseness=-1 Table~\ref{tab:verify} maps the main steps to their formal counterparts. Some rows give a special form, an intermediate form or a composition of steps, and the first column says which. The file \texttt{docs/paper-map.md} has more rows, among them the steps from the tested equations to~\eqref{eq:ends}, and names some of the hypotheses. The exact statements are those of the declarations. The files in the folder \texttt{Tests/Paper} of the library prove Lemmas~\ref{lem:crossing}, \ref{lem:layers}, \ref{lem:super} and~\ref{lem:packing} and Propositions~\ref{prop:criterion}, \ref{prop:upper} and~\ref{prop:finite} in the form of the text, and that our data satisfy \textup{(L1)}--\textup{(L3)}.
+Every numbered theorem, proposition and lemma of the paper, and every numbered formula that makes a claim, is proved in Lean in the form in which it is printed. The table in \texttt{Tests/README.md} leads from each of these numbers to its theorem. Steps of the written proofs that have no number are not listed there, and some of them go another way in Lean.
 
-The formal proof follows the plan of the text, but some steps go another way.
+Table~\ref{tab:verify} maps the main steps to their formal counterparts. The theorems in the folder \texttt{Tests/Paper} have the printed form. They are derived from the library, and Theorem~\ref{thm:growth} does not depend on them. Some of the other rows give a special form, an intermediate form or a composition of steps, and the first column flags these variants. The file \texttt{docs/paper-map.md} has more rows, among them the steps from the tested equations to~\eqref{eq:ends}, and names some of the hypotheses. The exact statements are those of the declarations.
+
+The formal proof of Theorem~\ref{thm:growth} follows the plan of the text, but some steps go another way.
 \begin{itemize}
 \item \emph{The limit.} The formal proof does not use~\cite{MT}. It bounds $a_n$ by an exponential directly, because an
 avoider can be recovered from two plane forests and two binary words that say how they are mixed from left to right and from bottom to top, compare~\cite{CJS} and~\cite[Section~4]{BBEP}.
 \item \emph{The crossing rule.} The equivalence in Lemma~\ref{lem:crossing} is due to Gu~\cite{Gu}. Each half of the formal proof contains only the direction that it uses, for its own cells.
 \item \emph{The joining cell.} The formal proof does not use words in three letters. It obtains~\eqref{eq:marked} from two recursions, one that removes the first jump of the trail in $F$ and one that removes the last jump of the trail in $F'$.
 \item \emph{Deletion.} For Lemma~\ref{lem:delete} the formal proof replaces the two maps of Appendix~\ref{sec:delete} by recursions, one for the numbers $\mathcal G$ and one for the trails.
-\item \emph{Many units.} In Section~\ref{sec:units} the formal proof uses a margin $\varepsilon m$ in place of $m^{2/3}$.
+\item \emph{Many units.} In Section~\ref{sec:units} the formal proof uses a margin $\varepsilon m$ in place of $m^{2/3}$. Formula~\eqref{eq:plan} is proved there as a consequence of Proposition~\ref{prop:finite}, not as a step towards it.
 \item \emph{Mirror images.} In Section~\ref{sec:lower} the formal proof stores a pair $(T,U)$ as $(T,U^*)$. The interleaving reflects the second entry back, and the weight reflects both entries, so the rates belong to $T^*$ and $U$ as in~\eqref{eq:mass}. In Section~\ref{sec:upper} the prices are taken at the mirror image of the stored forest.
 \end{itemize}
 
 \begingroup
 \footnotesize\setlength{\tabcolsep}{5.5pt}\setlength{\LTpost}{0pt}
 \begin{longtable}{@{}P{0.355\linewidth}P{0.62\linewidth}@{}}
-\caption{Selected results and the forms used in the formal proof. File names are relative to the folder \texttt{Growth1324} of the library, those that begin with \texttt{Tests} to its main folder, and the ending \texttt{.lean} is left out. Names of declarations are given without the namespace or with its last part. Theorem~\ref{thm:growth} depends on three axioms only, the usual ones of Lean and Mathlib: propositional extensionality, choice and the soundness of quotients.}\label{tab:verify} \\
+\caption{The main steps and their declarations in Lean. File names are relative to the folder \texttt{Growth1324} of the library, those that begin with \texttt{Tests} to its main folder, and the ending \texttt{.lean} is left out. Names of declarations are given without the namespace or with its last part. Theorem~\ref{thm:growth} depends on three axioms only, the usual ones of Lean and Mathlib: propositional extensionality, choice and the soundness of quotients.}\label{tab:verify} \\
 \toprule
 Result & {\color{slate}File} and declaration \\
 \midrule
@@ -2566,8 +2568,7 @@ Usual definition of a pattern & {\color{slate}\texttt{Statement}}\quad \texttt{C
 The values $a_0,\dots,a_5$ & {\color{slate}\texttt{Statement}}\quad \texttt{first\_counts} \\
 Theorem~\ref{thm:growth}, the statement & {\color{slate}\texttt{Statement}}\quad \texttt{GrowthRate1324} \\
 Theorem~\ref{thm:growth}, the proof & {\color{slate}\texttt{GrowthRate}}\quad \texttt{growth\_rate\_1324} \\
-Proposition~\ref{prop:limit}, the limit & {\color{slate}\texttt{Shared/Radius}}\quad \texttt{exists\_limit}, \texttt{root\_le\_limit} \\
-Proposition~\ref{prop:limit}, the series & {\color{slate}\texttt{Shared/Radius}}\quad \texttt{summable\_of\_lt}, \texttt{not\_summable\_of\_gt} \\
+Proposition~\ref{prop:limit} & {\color{slate}\texttt{Tests/Paper/LimitAndRadius}}\quad \texttt{proposition2} \\
 Lemma~\ref{lem:crossing} & {\color{slate}\texttt{Tests/Paper/Crossing}}\quad \texttt{column\_contains\_\allowbreak iff\_crossing} \\
 Lemma~\ref{lem:crossing} for Section~\ref{sec:upper}, one direction: a crossing gives $1324$ & {\color{slate}\texttt{Upper/Layers/MaskRecovery}}\quad \texttt{pair\_law} \\
 Lemma~\ref{lem:crossing} for Section~\ref{sec:lower}, one direction: $1324$ gives a crossing & {\color{slate}\texttt{Lower/Staircase/Staircase}}\quad \texttt{safe\_merge} \\
@@ -2583,57 +2584,52 @@ Proposition~\ref{prop:criterion} & {\color{slate}\texttt{Tests/Paper/UpperCriter
 Lemma~\ref{lem:super}, and the bounds in Proposition~\ref{prop:criterion}, with the tests as hypotheses in place of~\eqref{eq:super} & {\color{slate}\texttt{Upper/Layers/LayerGrowth}}\quad \texttt{count\_weighted}, \texttt{growth} \\
 Proposition~\ref{prop:criterion}, with the tests as hypotheses: \eqref{eq:super} for finite sums & {\color{slate}\texttt{Upper/Layers/Supersolution}}\quad \texttt{Walk.Input}, \texttt{supersolution} \\
 The same for the infinite sum, multiplied by $\alpha^{|F|}$ and with the term $G=\varnothing$, which is~\eqref{eq:reader} & {\color{slate}\texttt{Upper/Prices/Letters/LowerEstimate}}\quad \texttt{fillings} \\
-Lemma~\ref{lem:survive} & {\color{slate}\texttt{Upper/Interleavings/Survival}}\quad \texttt{exactRun} \\
-Lemma~\ref{lem:prices} & {\color{slate}\texttt{Upper/Survival/RootStep}}\quad \texttt{telescope}, \texttt{longFactor} \\
-Lemma~\ref{lem:letters}, the tests & {\color{slate}\texttt{Upper/Prices/Letters/LetterRows}}\quad \texttt{rows} \\
-Lemma~\ref{lem:letters}, allowed interleavings & {\color{slate}\texttt{Upper/Prices/Letters/NextLetter}}\quad \texttt{lower} \\
-Lemma~\ref{lem:survival} & {\color{slate}\texttt{Upper/Survival/RootStep}}\quad \texttt{simultaneous}, \texttt{outer} \\
-Lemma~\ref{lem:maximum}, over the rational numbers & {\color{slate}\texttt{Upper/Reader/StoppedPaths/MaximumPrinciple}}\quad \texttt{comparison} \\
-Lemma~\ref{lem:maximum}, for real numbers & {\color{slate}\texttt{Upper/Reader/StoppedPaths/ReserveComparison}}\quad \texttt{compareReal}, \texttt{dominates} \\
-Lemma~\ref{lem:matrix}, for the norm~\eqref{eq:norm} & {\color{slate}\texttt{Upper/Rounding/Dual/ErrorLift}}\quad \texttt{block} \\
+Lemma~\ref{lem:survive} & {\color{slate}\texttt{Tests/Paper/HistorySurvival}}\quad \texttt{lemma7} \\
+Lemma~\ref{lem:prices} & {\color{slate}\texttt{Tests/Paper/VertexPrices}}\quad \texttt{lemma8} \\
+Lemma~\ref{lem:letters} & {\color{slate}\texttt{Tests/Paper/HistoryBound}}\quad \texttt{lemma9} \\
+Lemma~\ref{lem:survival} & {\color{slate}\texttt{Tests/Paper/Survival}}\quad \texttt{lemma10} \\
+Lemma~\ref{lem:maximum} & {\color{slate}\texttt{Tests/Paper/GapMaximum}}\quad \texttt{lemma11} \\
+Lemma~\ref{lem:matrix} & {\color{slate}\texttt{Tests/Paper/AddedPairs}}\quad \texttt{lemma12} \\
 Proposition~\ref{prop:upper} & {\color{slate}\texttt{Tests/Paper/UpperData}}\quad \texttt{proposition13} \\
 Proposition~\ref{prop:upper}, if the tests hold & {\color{slate}\texttt{Upper/Check/Packet/PacketBound}}\quad \texttt{GlobalCheck.growth} \\
 The equations, tested in our data & {\color{slate}\texttt{Upper/Data/Facts/Rows/Files/Table}}\quad \texttt{upto384} \\
-\eqref{eq:ends}, $L<12$ and $L\le\frac{11999}{1000}$ under hypotheses on stored data & {\color{slate}\texttt{Upper/Check/Receipts/Receipts}}\quad \texttt{GaugeMask.endpoint} \\
+\eqref{eq:ends}, $L<12$ and $L\le\frac{11999}{1000}$ under hypotheses & {\color{slate}\texttt{Upper/Check/Receipts/Receipts}}\quad \texttt{GaugeMask.endpoint} \\
 $L<12$, without a hypothesis & {\color{slate}\texttt{Upper/Bound}}\quad \texttt{bound\_applied} \\
 \addlinespace
 \multicolumn{2}{@{}l}{\emph{Section~\ref{sec:lower}}} \\*
-Lemma~\ref{lem:packing} & {\color{slate}\texttt{Tests/Paper/Packing}}\quad \texttt{packing} \\
+Lemma~\ref{lem:packing} & {\color{slate}\texttt{Tests/Paper/PackingForests}}\quad \texttt{packing\_forests} \\
 Lemma~\ref{lem:packing}, first cell fixed & {\color{slate}\texttt{Lower/Staircase/BoundedWeight}}\quad \texttt{uniform\_bound} \\
 The rate $r^=_{\leaf,0}$ in our data & {\color{slate}\texttt{Lower/Finite/Rates/AllRates}}\quad \texttt{common\_leaf} \\
-$\rho\le\rho^+$ and $M_{a,b}\le M^+_{a,b}$ & {\color{slate}\texttt{Lower/Law/PairMass}}\quad \texttt{before\_le}, \texttt{terminal\_le} \\
-$B(T,U)=B(U^*,T^*)$ & {\color{slate}\texttt{Lower/Staircase/HalfTurn}}\quad \texttt{mirror\_count} \\
-Identity~\eqref{eq:marked} & {\color{slate}\texttt{Lower/Finite/Jumps/WordMatching}}\quad \texttt{match\_joint} \\
-Identity~\eqref{eq:blocks} & {\color{slate}\texttt{Lower/Finite/Blocks/ReversedBlocks}}\quad \texttt{full\_blocks} \\
-Inequality~\eqref{eq:pair} & {\color{slate}\texttt{Lower/Finite/Prices/AllRowsPaid}}\quad \texttt{paid\_rows\_closed} \\
-Lemma~\ref{lem:delete} & {\color{slate}\texttt{Lower/Finite/Copies/Gaps/OneInsertion}}\quad \texttt{paired\_step} \\
-Lemma~\ref{lem:price}, paid labels & {\color{slate}\texttt{Lower/Finite/Copies/Scaled/ProvedStep}}\quad \texttt{prices\_checked} \\
-Lemma~\ref{lem:price}, all blocks & {\color{slate}\texttt{Lower/Finite/Blocks/RepresentativePrices}}\quad \texttt{pays} \\
-Lemma~\ref{lem:drop} & {\color{slate}\texttt{Lower/Finite/Blocks/EmptyRepresentative}}\quad \texttt{both\_paid} \\
-Lemma~\ref{lem:couple} & {\color{slate}\texttt{Lower/Finite/Matching/Transport/CentredPayoff}}\quad \texttt{rounded\_payoff} \\
-(L3), the finite tests & {\color{slate}\texttt{Lower/Finite/Sites/Walks/AllSites}}\quad \texttt{tests\_of\_supply} \\
-\eqref{eq:renewal}, for every forest & {\color{slate}\texttt{Lower/Finite/Sites/SharedNetwork}}\quad \texttt{SiteProof.tests} \\
-Lemma~\ref{lem:sites} & {\color{slate}\texttt{Lower/Finite/Renewal/EightySites}}\quad \texttt{renewal} \\
+$\rho\le\rho^+$ and $M_{a,b}\le M^+_{a,b}$ & {\color{slate}\texttt{Tests/Paper/PairSums}}\quad $\rhoup$\texttt{\_le\_rhoPlus}, \texttt{M\_le\_Mplus} \\
+$B(T,U)=B(U^*,T^*)$ & {\color{slate}\texttt{Tests/Paper/PairSums}}\quad \texttt{B\_half\_turn} \\
+Identity~\eqref{eq:marked}, as used for Theorem~\ref{thm:growth} & {\color{slate}\texttt{Lower/Finite/Jumps/WordMatching}}\quad \texttt{match\_joint} \\
+Identity~\eqref{eq:blocks}, as used for Theorem~\ref{thm:growth} & {\color{slate}\texttt{Lower/Finite/Blocks/ReversedBlocks}}\quad \texttt{full\_blocks} \\
+Inequality~\eqref{eq:pair} in our data & {\color{slate}\texttt{Lower/Finite/Prices/AllRowsPaid}}\quad \texttt{paid\_rows\_closed} \\
+Lemma~\ref{lem:delete} & {\color{slate}\texttt{Tests/Paper/BlockPrices}}\quad \texttt{lemma16} \\
+Lemma~\ref{lem:price} & {\color{slate}\texttt{Tests/Paper/BlockPrices}}\quad \texttt{lemma17} \\
+Lemma~\ref{lem:drop} & {\color{slate}\texttt{Tests/Paper/DropSum}}\quad \texttt{drop} \\
+Lemma~\ref{lem:couple} & {\color{slate}\texttt{Tests/Paper/JointGain}}\quad \texttt{lemma19} \\
+(L3), the finite tests, under hypotheses & {\color{slate}\texttt{Lower/Finite/Sites/Walks/AllSites}}\quad \texttt{tests\_of\_supply} \\
+\eqref{eq:renewal} & {\color{slate}\texttt{Tests/Paper/Renewal}}\quad \texttt{renewal\_bound} \\
+Lemma~\ref{lem:sites} & {\color{slate}\texttt{Tests/Paper/Credit}}\quad \texttt{exists\_site} \\
 \eqref{eq:stationarymean}, with any margin in place of $w$ & {\color{slate}\texttt{Lower/Finite/Matching/RandomDelay}}\quad \texttt{Words.padded\_error} \\
 Our data satisfy (L1)--(L3) & {\color{slate}\texttt{Tests/Paper/Data}}\quad \texttt{storedData} \\
 Proposition~\ref{prop:finite} & {\color{slate}\texttt{Tests/Paper/FirstHalf}}\quad \texttt{proposition14} \\
 Proposition~\ref{prop:finite}, with the tests as hypotheses & {\color{slate}\texttt{Lower/FiniteHalf}}\quad \texttt{Finite80.mass} \\
 \addlinespace
 \multicolumn{2}{@{}l}{\emph{Section~\ref{sec:second}}} \\*
-Proposition~\ref{prop:slope}, the conditions on the curve except the strict inequality & {\color{slate}\texttt{Lower/MarkedPairs/OneSidedSeries}}\quad \texttt{Curve} \\
-Proposition~\ref{prop:slope} & {\color{slate}\texttt{Lower/Analytic/Reference/ChildPriceSeries}}\quad \texttt{Eight.heavy} \\
+Proposition~\ref{prop:slope} & {\color{slate}\texttt{Tests/Paper/PositiveSlope}}\quad \texttt{proposition21} \\
 Proposition~\ref{prop:slope}, at the turn & {\color{slate}\texttt{Lower/Analytic/Slope/Test/SlopeTest}}\quad \texttt{heavy\_of\_slope} \\
-Lemma~\ref{lem:turn}, the turn & {\color{slate}\texttt{Lower/Analytic/Turn/Graph/FrozenCrossing}}\quad \texttt{actual}, \texttt{Witness.facts} \\
-Lemma~\ref{lem:turn}, the first turn & {\color{slate}\texttt{Lower/Analytic/Turn/Graph/FirstCrossing}}\quad \texttt{firstCrossing} \\
-Lemma~\ref{lem:turn}, the series & {\color{slate}\texttt{Lower/Analytic/Series/ForestSeries}}\quad \texttt{Regular.physical}, \texttt{Regular.endpoint} \\
-Lemma~\ref{lem:flat}, given the case $\mathbf X=1$ & {\color{slate}\texttt{Lower/Analytic/Series/ZeroMarker}}\quad \texttt{observed\_sum}, \texttt{flat\_observed} \\
+Lemma~\ref{lem:turn} & {\color{slate}\texttt{Tests/Paper/TurningCurve}}\quad \texttt{lemma22} \\
+Lemma~\ref{lem:flat} & {\color{slate}\texttt{Tests/Paper/FlatConstants}}\quad \texttt{lemma23} \\
+$0.00101<D<0.00104$ in Appendix~\ref{sec:certanalytic} & {\color{slate}\texttt{Tests/Paper/SlopeFormula}}\quad \texttt{slope\_range} \\
+Proposition~\ref{prop:analytic} & {\color{slate}\texttt{Tests/Paper/SecondHalf}}\quad \texttt{proposition24} \\
 Proposition~\ref{prop:analytic}, positive slope for the stored rates & {\color{slate}\texttt{Lower/AnalyticHalf}}\quad \texttt{slope\_rising} \\
-Proposition~\ref{prop:analytic}, from the slope & {\color{slate}\texttt{Lower/FiniteHalf}}\quad \texttt{crossing} \\
 \eqref{eq:ends}, $L\ge\frac{11000001}{1000000}$ & {\color{slate}\texttt{Lower/Bound}}\quad \texttt{lower\_end} \\
 \end{longtable}
 \endgroup
 
-\begin{thebibliography}{99}\markboth{References}{}\small\setlength{\itemsep}{0pt plus 0.2em}\setlength{\parsep}{0.4pt}\setlength{\parskip}{0pt}\interlinepenalty=10000
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt plus 0.2em}\setlength{\parsep}{0.4pt}\setlength{\parskip}{0pt}\interlinepenalty=10000
 \bibitem{AERWZ} M. H. Albert, M. Elder, A. Rechnitzer, P. Westcott and M. Zabrocki. On the Stanley--Wilf limit of 4231-avoiding permutations and a conjecture of Arratia. \emph{Adv. in Appl. Math.} 36 (2006), 96--105. \doi{10.1016/j.aam.2005.05.007}.
 \bibitem{Arr} R. Arratia. On the Stanley--Wilf conjecture for the number of permutations avoiding a given pattern. \emph{Electron. J. Combin.} 6
 (1999), \#N1. \doi{10.37236/1477}.
