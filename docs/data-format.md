@@ -282,7 +282,7 @@ The table `maps` in `raw/maps` has signed numbers of 64 bits, little-endian with
 | ν, 160 or 80 numbers | 37,656 | 41,096 |
 | Z, of the same shape as M | 37,816 | 41,176 |
 
-Four parts are not tied to one tier. The seven coefficients of ω start at 32,112. The 48 extra solutions, with 56 coefficients each, start at 32,119. The matrix J has two pieces, 10 rows of 10 at 42,136 and ten diagonal entries at 42,236. The [next section](#a-checker-of-your-own-for-the-upper-bound) has the order of the numbers in each part, and the parts for the reserve 7.
+Four parts are not tied to one tier. The seven coefficients of ω start at 32,112. The 48 extra solutions, with 56 coefficients each, start at 32,119. The matrix Π has two pieces, 10 rows of 10 at 42,136 and ten diagonal entries at 42,236. The [next section](#a-checker-of-your-own-for-the-upper-bound) has the order of the numbers in each part, and the parts for the reserve 7.
 
 ## A checker of your own for the upper bound
 
@@ -333,9 +333,9 @@ These parts belong to the vectors ζ and to the reserve 7:
 
 | Part | Starts at | Form |
 | --- | --- | --- |
-| J₀, the first ten rows of J | 42,136 | 10 rows of 10 |
-| J₁, the diagonal of the last ten rows of J | 42,236 | 10 numbers |
-| Ĵ | 42,256 | 10 rows of 10 |
+| Π₀, the first ten rows of Π | 42,136 | 10 rows of 10 |
+| Π₁, the diagonal of the last ten rows of Π | 42,236 | 10 numbers |
+| Π̂ | 42,256 | 10 rows of 10 |
 | R | 34,807 | 20 rows of 20 |
 | v | 35,207 | seven coefficients |
 | B | 35,214 | six columns, one after the other, for the features 20 to 25 of D_w. Each has seven coefficients. So coefficient t of column j is number 35,214 + 7j + t, with j and t from zero |
@@ -365,7 +365,7 @@ over all sites, and round it up to a multiple of 2^−40. With this λ the first
 The tests of an equation leave some room for γ, γ′ and the coefficients. The files of `decode-records` follow from this choice. Let u = 2^−40.
 
 - **γ:** take the components of Ma and the numbers μ_{r,k}(a_{r,k} − a_{r−1,k}). Round the absolute value of each one up to a multiple of u. Then compute the length of the vector of these rounded numbers and round it up to a multiple of u.
-- **γ′:** the same with the 20 components of Jc′.
+- **γ′:** the same with the 20 components of Πc′.
 - **Coefficients of a bound:** round feature 0 up and add 2u. Round the other features below 20 to the nearest multiple of u, and a half up. Round the features 20 to 25 up. In the coarse tier the features 10 to 19 are zero.
 - **Coefficients of a copy:** keep the features 1 to 9 and set the features 10 to 19 to zero. Add γ′ω, and round feature 0 and the features 20 to 25 up. Here nothing more is added.
 
@@ -399,7 +399,7 @@ The numbers of a line are separated by one blank.
 | Input | Lines | Content |
 | --- | --- | --- |
 | `settings.json` | | the power of the discounts and the budget of the seed. The script does not read the other entries |
-| `w2400.cert` | 62,402 | line 2: five caps for each label, one for each depth, in the order of the labels. Lines 3 to 2,402: the sources, each with its forest, its budget B_α and the two coordinates of p_α. The script takes no number from the other lines |
+| `w2400.cert` | 62,402 | line 2: five caps for each label, one for each depth, in the order of the labels. Lines 3 to 2,402: the sources, each with its forest, its budget B_𝔞 and the two coordinates of p_𝔞. The script takes no number from the other lines |
 | `labels.order.txt` | 60,000 | the labels |
 | `labels.rates.txt` | 60,000 | label and ten rates, two for each of five depths: the exact rate, then the rate for strict promotion. The line of the empty label has the base rate |
 | `labels.copies.txt` | 60,000 | label, number of its source, factor, budget, and 1 if the label has bills, otherwise 0. The budget of a copy is the budget of its source times the factor, rounded down |
@@ -477,7 +477,7 @@ These are the numbers ê:
 
 A program can also find such numbers without a generated table. They need not be the same, because every choice that passes the tests of the paper is good. Here is one way that works for these data, in the letters of the paper.
 
-1. The rates and the numbers d_α are exact. Compute lower bounds for a₀ and b₀, and everything else, as multiples of 10^−28. Round lower bounds down, and round up what is subtracted. Do not use the numbers a and b from above here. At site 1 the difference a₀ − β is only about 1.25 · 10^−16, and a/10^16 is equal to β. So step 5 would give a negative number.
+1. The rates and the numbers d_𝔞 are exact. Compute lower bounds for a₀ and b₀, and everything else, as multiples of 10^−28. Round lower bounds down, and round up what is subtracted. Do not use the numbers a and b from above here. At site 1 the difference a₀ − β is only about 1.25 · 10^−16, and a/10^16 is equal to β. So step 5 would give a negative number.
 2. Start with zero for all ê and for ê_\*.
 3. Compute the numbers V of each label and case from left to right, and test all inequalities of the paper. If they hold, the numbers ê are good.
 4. If one of them fails, take new numbers. For age 0 take V_d/r − 1. For the ages 1 to 4 take (a₀ + b₀ê)/r − 1, with the new ê of the age before. Round down, and replace a number below 0 by 0 and a number above 1 by 1.
