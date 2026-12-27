@@ -1,6 +1,8 @@
 import Tests.Paper.Definitions
 import Tests.Paper.Supersolution
 
+/-! # Section 3.1, Proposition 4, the upper bound from the conditions -/
+
 open PaperUpper
 
 /-- Proposition 4 derives the infinite and finite bounds and the growth estimate from (U1)–(U3). -/

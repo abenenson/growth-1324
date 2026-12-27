@@ -3,7 +3,7 @@ import Growth1324.Shared.Traversal
 import Growth1324.Upper.Interleavings.ReadingOrder
 import Growth1324.Upper.Layers.MaskRecovery
 
-/-! # The crossing rule for a single column -/
+/-! # Section 2.3, Lemma 3, the crossing rule for a single column -/
 
 namespace Tests.Paper
 

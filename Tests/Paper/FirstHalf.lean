@@ -1,6 +1,8 @@
 import Tests.Paper.DataDefinitions
 import Growth1324.Lower.Finite.Runs.KeptLowerBounds
 
+/-! # Section 4.1, Proposition 14, the first half of the lower bound -/
+
 namespace PaperLower
 open Domino Domino.Motif Domino.Checker.Direct.Cuts
 noncomputable section
@@ -24,7 +26,7 @@ noncomputable section
 
 /-! ### From the representative inequalities to every pair of paid rows -/
 
-private theorem rate_z : Cuts.rate Join.grid = z := by
+theorem rate_z : Cuts.rate Join.grid = z := by
   rw [rate_frac]
   norm_num [z, g]
 
@@ -63,7 +65,7 @@ private theorem seed_budget : LowerTop.prices.budget none = B (origin none) := b
   rw [row_budget, tick, Assembly.budgetOf, Assembly.markOf, Int.cast_natCast,
     B, origin, Assembly.sourceOf]
 
-private theorem row_score (i j : Option PaidRow) :
+theorem row_score (i j : Option PaidRow) :
     LowerTop.prices.score i j = px (origin i) * px (origin j) +
       py (origin i) * py (origin j) := by
   have raw : LowerTop.prices.score i j =
@@ -100,7 +102,7 @@ private theorem row_route (h : L2) (j : Option PaidRow) :
     exact ⟨_, route, down.trans (mul_le_mul_of_nonneg_left fac
       (h.2.1 (origin (some j))).2.1.le)⟩
 
-private theorem prices_checked (h : L2) :
+theorem prices_checked (h : L2) :
     LowerTop.prices.Checked (Cuts.rate Join.grid) (den Join.grid root8) := by
   intro i j
   obtain ⟨s,hs,bi⟩ := row_route h i
@@ -624,13 +626,13 @@ private theorem renewal (h₁ : L1) (h₂ : L2) {a : Fin 80} {d : Rep → ℚ} {
   rw [Driver.h, sub_nonneg, le_div_iff₀ ((D d f).Z_pos _), one_mul] at nn
   exact nn
 
-private def coord (j : Option PaidRow) := X (origin j)
+def coord (j : Option PaidRow) := X (origin j)
 
-private theorem score_range (h₂ : L2) (j : Option PaidRow) :
+theorem score_range (h₂ : L2) (j : Option PaidRow) :
     coord j ∈ Transport.scores :=
   (h₂.2.1 _).2.2
 
-private theorem tests (h₁ : L1) (h₂ : L2) (h₃ : L3) (f : Forest) :
+theorem tests (h₁ : L1) (h₂ : L2) (h₃ : L3) (f : Forest) :
     (law.network root_ok (LowerTop.assignment.rows _ _) coord (score_range h₂) f).Tests := by
   intro j a
   obtain ⟨d,h,pay,initial,sign,tail,step,terminal⟩ := h₃ a
@@ -663,7 +665,7 @@ private theorem tests (h₁ : L1) (h₂ : L2) (h₃ : L3) (f : Forest) :
 
 /-! ### The two fixed levels, with the second forest reflected -/
 
-private theorem rate_product (F : Forest) : Real.exp (law.finalLog F) = rhoPlus F := by
+theorem rate_product (F : Forest) : Real.exp (law.finalLog F) = rhoPlus F := by
   have prod (i : ℕ) (hi : i ≤ nodes F) :
       law.prefixZ F i = ∏ j ∈ Icc 1 i, law.rateAt F j := by
     induction i with
@@ -674,14 +676,14 @@ private theorem rate_product (F : Forest) : Real.exp (law.finalLog F) = rhoPlus 
   rw [← law.prefixZ_end, Real.exp_log (law.prefixZ_pos _ _)]
   exact prod _ le_rfl
 
-private def reflect : Pair ↪ Pair where
+def reflect : Pair ↪ Pair where
   toFun p := (p.1,p.2.mirror)
   inj' := by
     rintro ⟨x,y⟩ ⟨u,v⟩ e
     have eq := congrArg (fun r : Pair => (r.1,r.2.mirror)) e
     simpa only [Forest.mirror_mirror] using eq
 
-private theorem at_levels (a b : ℕ) :
+theorem at_levels (a b : ℕ) :
     Mplus a b = ∑ p ∈ ((level a ×ˢ level b).map reflect),
       law.finalMass (Cuts.rate Join.grid) p := by
   rw [Mplus, sum_map, sum_product, mul_sum]

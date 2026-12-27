@@ -1,6 +1,8 @@
 import Tests.Paper.Definitions
 import Growth1324.Upper.Layers.LayerCodes
 
+/-! # Section 3.2, Lemma 6, a function with 1 + T_x f ≤ f bounds the growth -/
+
 open PaperUpper
 
 /-- Lemma 6 holds for all parameters and normalized positive prices satisfying the hypotheses

@@ -2,7 +2,9 @@ import Tests.Paper.DataPlans
 import Growth1324.Lower.Check.RunSupply
 import Growth1324.Lower.Finite.Sites.Walks.AllSites
 
-/-! # Rational witnesses from the stored site columns -/
+/-! # Section 4.1, the stored data satisfy the conditions (L1), (L2) and (L3)
+
+The rational witnesses come from the stored site columns. -/
 
 namespace PaperLower
 open Domino Domino.Motif Domino.Motif.Bind

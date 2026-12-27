@@ -2,6 +2,8 @@ import Growth1324.Shared.Radius
 import Growth1324.Upper.Check.Production.Join.PacketTables
 import Growth1324.Upper.Check.Packet.PacketBound
 
+/-! # Section 3.1, the data of the upper bound and the conditions (U1), (U2) and (U3) -/
+
 namespace PaperUpper
 noncomputable section
 

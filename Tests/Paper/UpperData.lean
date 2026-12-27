@@ -1,3 +1,5 @@
+import Tests.Paper.ExactSurvival
+import Tests.Paper.TreeSurvival
 import Tests.Paper.UpperCriterion
 import Growth1324.Upper.Check.Production.Join.PacketChecks
 import Growth1324.Upper.Check.Production.Fields.WindowRows
@@ -9,7 +11,9 @@ import Growth1324.Upper.Check.Keys.Production.Fields.OnePacket
 import Growth1324.Upper.Check.Production.Fields.PaymentColumns
 import Growth1324.Upper.Data.Facts.Rows.Files.Table
 
-/-! The data of Proposition 13. Integer row, price and contour checks
+/-! # Section 3.6, Proposition 13, the data of the upper bound
+
+Integer row, price and contour checks
 give the three printed premises before the upper criterion is applied. -/
 
 namespace PaperUpper
@@ -364,8 +368,27 @@ theorem proposition13 : U1 ∧ U2 ∧ U3 ∧ Domino.stanleyWilf1324 ≤ 11999/10
   have bound := (proposition4 h₁ h₂ h₃).2.2
   exact bound.trans_eq (by norm_num [x])
 
+/-- (2), (eq:sandwich), for the data of the paper and without a hypothesis. For every plane forest F,
+α^|F| (1 + (T_x f)(F)) ≤ S_F(7,∅) ≤ V(F), and the sum (T_x f)(F) converges. The first pair of
+inequalities is for the record in {0,…,7}, and the second pair is for the exact rule of survival,
+where the sum for the probability converges too. -/
+theorem eq_sandwich_data (F : StanleyWilf.Forest) :
+    Summable (summand α x H F) ∧ Summable (fun es : Partition.Run F ↦ exactTerm es) ∧
+      ((α : ℝ)^RootCut.vertices F * (1 + ∑' G : Output, summand α x H F G) ≤
+          ReturnLaw.survive pkt.e b α F 7 (pkt.e Contour.start) ∧
+        ReturnLaw.survive pkt.e b α F 7 (pkt.e Contour.start) ≤ V H F) ∧
+      (α : ℝ)^RootCut.vertices F * (1 + ∑' G : Output, summand α x H F G) ≤ exactSurvival F ∧
+      exactSurvival F ≤ V H F := by
+  obtain ⟨h₁,h₂,h₃,_⟩ := proposition13
+  obtain ⟨sm,record⟩ := eq_sandwich h₁ h₂ h₃ F
+  obtain ⟨_,converges,exact_rule⟩ := eq_sandwich_exact h₁ h₂ h₃ F
+  exact ⟨sm,converges,record,exact_rule⟩
+
 /-- info: 'PaperUpper.proposition13' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms proposition13
+/-- info: 'PaperUpper.eq_sandwich_data' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms eq_sandwich_data
 
 end PaperUpper

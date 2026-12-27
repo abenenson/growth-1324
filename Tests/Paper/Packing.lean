@@ -1,5 +1,7 @@
 import Growth1324.Lower.Staircase.BoundedWeight
 
+/-! # Section 4.2, Lemma 15, chains with cells of permitted sizes -/
+
 namespace Growth1324.Paper
 
 open Domino

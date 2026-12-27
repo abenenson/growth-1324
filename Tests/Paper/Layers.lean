@@ -1,5 +1,7 @@
 import Growth1324.Upper.Layers.MaskRecovery
 
+/-! # Section 3.2, Lemma 5, the layers of an avoider -/
+
 noncomputable section
 
 namespace Tests.Paper.Layers

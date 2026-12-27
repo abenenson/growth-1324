@@ -3,6 +3,8 @@ import Growth1324.Lower.Finite.Copies.Stored.AllCopies
 import Growth1324.Lower.Finite.Renewal.EightySites
 import Growth1324.Shared.Radius
 
+/-! # Section 4.1, the data of the lower bound and the conditions (L1), (L2) and (L3) -/
+
 namespace PaperLower
 open Domino Domino.Motif Domino.Motif.Bind
 open Domino.Checker.Direct Domino.Checker.Direct.Cuts
