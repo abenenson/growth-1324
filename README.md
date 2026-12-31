@@ -94,6 +94,8 @@ We also exported the full library and ran the six checkers that come with Lean 4
 
 [Full verification commands and results](docs/verification.md)
 
+DigiCert and FreeTSA timestamped a list of SHA-256 digests of the release files on 31 December 2026. The list, the signatures and the commands that check them are in [timestamps](timestamps/README.md).
+
 ## Earlier versions
 
 [Version 1.1.0](https://github.com/abenenson/growth-1324/tree/v1.1.0) has the first proof of $11 \lt L \lt 12$, with its tables. Version 2 replaces the proofs of both bounds.
