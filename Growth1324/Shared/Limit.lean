@@ -66,12 +66,4 @@ theorem one_lt_growth : 1 < stanleyWilf1324 := by
   rw [root,avCount_2]
   exact Real.one_lt_rpow (by norm_num) (by positivity)
 
-/-- The ordinary rate controls each count without a prefactor. -/
-theorem avCount_le_pow (n : ℕ) : (avCount n : ℝ) ≤ stanleyWilf1324 ^ n := by
-  by_cases hn : n = 0
-  · simp [hn,avCount_0]
-  have h := pow_le_pow_left₀ (show 0 ≤ root n from Real.rpow_nonneg (by positivity) _)
-    (root_le_growth n) n
-  rwa [root,one_div,Real.rpow_inv_natCast_pow (by positivity) hn] at h
-
 end Domino

@@ -20,7 +20,6 @@ structure Plot (π : Equiv.Perm (Fin n)) (c : Fin n → Bool) (f g : Forest) : P
   blue : Tracks f (pick c) ((pick (c ∘ π.symm)).map π.symm)
   red : Tracks g (reds c) ((reds (c ∘ π.symm)).map π.symm)
 
-
 theorem range_order (n : ℕ) : (finRange n).Pairwise (· < ·) := by
   rw [pairwise_iff_getElem]
   intro i j hi hj lt
@@ -64,16 +63,7 @@ theorem Colored.plot (h : Colored π c) : ∃ f g, Plot π c f g := by
       (show v.Pairwise (fun x y ↦ π y < π x) from pv) (reds_value π c) (hv.perm.symm.trans hr)
     exact eq ▸ hv
 
-
 namespace Plot
-
-theorem reflect (h : Plot π c f g) : Plot π.symm (c ∘ π.symm) f.mirror g.mirror := by
-  have e : (c ∘ π.symm) ∘ π = c := by ext; simp
-  refine ⟨h.good.reflect,?_,?_⟩
-  · rw [Equiv.symm_symm,e]
-    simpa [Function.comp_def] using h.blue.reflect.map π
-  · rw [Equiv.symm_symm,e]
-    simpa [Function.comp_def] using h.red.reflect.map π
 
 private theorem split_length (c : Fin n → Bool) (u : List (Fin n)) :
     (u.filter c).length + (u.filter (!c ·)).length = u.length := by

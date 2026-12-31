@@ -22,13 +22,4 @@ theorem roots_eq : (fun n : ℕ ↦ (a n : ℝ) ^ (1 / (n : ℝ))) = StanleyWilf
   funext n
   rw [a_eq_count,StanleyWilf.root]
 
-/-- If the StanleyWilf roots converge to M ≤ K and every positive-index root is ≤ M, then every limit of the public roots is ≤ K. -/
-theorem limit_le_of_exists {K : ℝ}
-    (h : ∃ M : ℝ, Tendsto StanleyWilf.root atTop (𝓝 M) ∧
-      (∀ n : ℕ, 0 < n → StanleyWilf.root n ≤ M) ∧ M ≤ K)
-    {L : ℝ} (lim : Tendsto (fun n : ℕ ↦ (a n : ℝ) ^ (1 / (n : ℝ))) atTop (𝓝 L)) : L ≤ K := by
-  obtain ⟨M,hM,_,le⟩ := h
-  rw [roots_eq] at lim
-  rwa [tendsto_nhds_unique lim hM]
-
 end Growth1324
