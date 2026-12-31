@@ -20,3 +20,14 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 # the library. The ones after it take the modules that need other options or that read a stored table.
 [[lean_lib]]
 name = "Growth1324"
+
+# The two stored tables. If one changes, Lake builds the module that reads it again, and everything that follows from it.
+[[input_file]]
+name = "upperTable"
+path = "data/upper-table.json"
+text = true
+
+[[lean_lib]]
+name = "UpperTable"
+globs = ["Growth1324.Upper.Table.Given"]
+needs = ["upperTable"]
