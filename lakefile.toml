@@ -48,3 +48,11 @@ moreLeanArgs = ["-DElab.async=false"]
 name = "LowerChecks"
 globs = ["Growth1324.Lower.ForestTable.Checks.+"]
 moreLeanArgs = ["-DElab.async=false"]
+
+# The statement of the main theorem over Mathlib alone, without a proof, for `lake comparator`. No other module imports it.
+[[lean_lib]]
+name = "Challenge"
+
+# The same statement, proved with the main theorem of the library.
+[[lean_lib]]
+name = "Solution"
