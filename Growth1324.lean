@@ -1,3 +1,4 @@
+import Growth1324.Bounds
 import Growth1324.Forest.StationaryLower
 import Growth1324.Shared
 

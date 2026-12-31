@@ -1,5 +1,6 @@
 module	kind	imports	condition
 Growth1324	overview	plain	
+Growth1324.Bounds	proof	plain	
 Growth1324.Forest.Bundle	proof	plain	
 Growth1324.Forest.Bundle.Crossing	proof	plain	
 Growth1324.Forest.Bundle.Expansion	proof	plain	
