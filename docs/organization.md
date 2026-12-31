@@ -6,36 +6,53 @@ CITATION.cff         how to cite the library
 LICENSE              Apache 2.0
 Growth1324.lean      the one import, without declarations
 Growth1324/          the library
-Verify.lean          the theorem written out, its type, and what every declaration depends on
-Tests/               small cases and refused inputs. The library imports none of them
-data/                the list of modules, the manifest of the byte files, some byte files and ten text files
-raw/                 the other byte files
-scripts/             check.sh and its parts, generate and replay
-docs/                paper-map.md, organization.md, verification.md and data-format.md
+Verify.lean          the final theorems written out, their types, and what every declaration depends on
+Challenge.lean       the main theorem over Mathlib alone, without a proof
+Solution.lean        the same statement, proved with the library. comparator.json names both for `lake comparator`
+Tests/               uses of the final theorems, small cases and refused inputs. The library imports none of them
+data/                the list of modules and the two stored tables
+scripts/             check.sh and its parts
+docs/                paper-map.md, organization.md and verification.md
 paper/               the paper, growth-1324.pdf, and its source, growth-1324.tex
-.github/             the workflow that checks the repository on GitHub
+timestamps/          signed evidence of when the release files existed
+.github/             the workflow that runs scripts/check.sh on GitHub
 ```
+
+## The library
+
+| Files | Contents |
+| --- | --- |
+| `Statement` | the permutations that avoid 1324, their number `a n`, and the statement with 11 and 12. It imports only Mathlib |
+| `Bounds` | the statement of the main theorem, and what follows from the two bounds |
+| `GrowthRate` | the main theorem `strong_growth_rate_1324` and its consequence `growth_rate_1324` |
+| `Shared` | the limit of `a n ^ (1 / n)`, and the radius of convergence |
+| `Forest` | plane forests as rows of brackets, tracks in a strip, the growth rate `Forest.Strip.L`, and the entropy formula |
+| `Upper` | the upper bound. [`Upper.lean`](../Growth1324/Upper.lean) explains its folders |
+| `Lower` | the lower bound. [`Lower.lean`](../Growth1324/Lower.lean) explains its folders, and `Lower/ForestTable` has the stored certificate with its tests |
+
+## The two stored tables
+
+| File | Bytes | Read by | Contents |
+| --- | --- | --- | --- |
+| `data/upper-table.json` | 15,477 | `Upper.Table.Given` | three numbers, for each of 512 states a probability, a number and a price, and the bound 1197/100 |
+| `data/lower-table.txt` | 2,387,571 | `Lower.ForestTable.Data` | integers. The comment in `Lower/ForestTable/Reader.lean` describes their order |
+
+Commands in Lean read these files while the library is compiled and hand the numbers to the kernel as definitions. No proof relies on these commands. What the proofs use about the numbers are theorems, and the kernel proves them by a calculation of its own.
+
+The table of the lower bound has 411 coordinates. One injective list names them, and the same list is used for the inputs, for the outputs, and for the theorem that extends a vector by zero to all other shapes. The table also has the rows and the integer inequalities that are tested.
 
 ## Rules
 
-`scripts/check.sh --quick` tests rules 1 and 3 to 6. Of rule 7 it tests the form of the import lines and that each file has the form recorded in the module list. It cannot tell which files are new, and it does not look for a `public` that is missing.
+`scripts/check.sh --quick` tests these rules. Of rule 7 it tests the form of the import lines and that each file has the form recorded in the module list.
 
-1. `Statement` imports only Mathlib. `Upper` and `Lower` never import each other.
-2. `Shared` holds what both bounds use, together with what those files and the final theorem need. The one exception is `Shared.RawNat`, a reader of byte files that only `Upper` uses. For the public count and its sequence of roots, `Shared.Bridges` gives the equalities with the `StanleyWilf` versions and `Shared.Radius` those with the `Domino` versions.
+1. `Statement` imports only Mathlib. `Upper` and `Lower` never import each other. Both use `Forest`, and `Forest` imports neither of them.
+2. `Shared` holds what belongs to neither bound. For the public count and its sequence of roots, `Shared.Bridges` gives the equalities with the `StanleyWilf` versions and `Shared.Radius` those with the `Domino` versions.
 3. Nothing in the library imports `Tests`.
-4. A folder shows at most twelve names. Numbered parts do not count. They sit in a folder of their own, beside at most one `Table.lean`. There are two exceptions: `Lower/Finite` has sixteen folders, and `Lower/Data/Facts` has fifteen.
-5. No module with declarations has a name that is a prefix of another module's name.
-6. `import Growth1324` loads every module of the library.
-7. **New files use the module system:** they start with `module`, and their imports are `public import`. An import that only brings commands is `meta import`. A file with the keyword cannot import one without it. The files without it are `GrowthRate`, most of `Upper`, and the overviews `Upper` and `Growth1324`. The module list names each one, and `allowNonModules` in the lakefile lets them import Mathlib without a warning.
-
-Tables are grouped by what reads them. The fine and the coarse tier have parallel folders with different numbers of parts.
-
-## Names
-
-- A table that is cut into parts is a folder `X` with `Part000`, `Part001`, … and, if something joins them, `Table.lean`. The joining file is never `X.lean`, because `X` would be a prefix of `X.Part000`. See [verification.md](verification.md).
-- **The files under `Data/Facts` hold theorems about the stored numbers, grouped by test.** Some of them also define the numbers that they check, for example the intervals for the slope and the blocks of sources. The other `Data` folders hold the numbers themselves.
-- The 80 values of s' in the lower bound have the numbers 0 to 79. Number i stands for s' = (i − 14)/20.
-- The namespaces inside the files are older than the file names and differ from them.
+4. A folder shows at most twelve names. There are five exceptions in the lower bound: `Lower` itself, `Lower/ForestTable`, `Lower/MaskedJoins`, `Lower/RoundedParents` and `Lower/TreeCoefficients`.
+5. No module with declarations has a name that is a prefix of another module's name, except the files in the set `HEADS` of `scripts/check_files.py`. Such a file stands beside the folder of the same name in `Forest` or `Lower`, imports what is in it, and has the last results.
+6. `import Growth1324` loads every module of the library, and the default targets of the lakefile build every module and `Verify`.
+7. A file that begins with `module` uses the module system, and its imports are `public import` unless they only serve its proofs. A file with this keyword cannot import one without it. The module list names the form of each file, and `allowNonModules` in the lakefile lets the others import Mathlib without a warning.
+8. Only three files of the library and tests may read another file: the two readers of the tables, and `Verify.lean`, which reads the list of modules.
 
 ## The list of modules
 
@@ -44,16 +61,17 @@ Tables are grouped by what reads them. The fine and the coarse tier have paralle
 | Column | Meaning |
 | --- | --- |
 | module | full name |
-| kind | `statement`, `overview`, `proof`, `codec` for reading stored bytes, `table` for stored numbers, `facts` for theorems about them |
+| kind | `statement`, `overview`, `proof`, `codec` for reading a stored table, `table` for definitions of stored numbers, `facts` for theorems that the kernel proves about them by calculation |
 | imports | `module` if the file uses the module system, otherwise `plain` |
 | condition | `supplementary`, or empty |
 
-`supplementary` means that `GrowthRate`, the file with the main theorem, does not need the module. It is built and checked like all others.
+`supplementary` means that `GrowthRate` does not need the module. It is built and checked like all others. The only one is `Lower.ForestTable.Exchange`. Swapping entries 0 and 1 of the coordinate list makes the claims fail to be closed.
 
 ## Libraries in the lakefile
 
-Lake builds each module with the options of one library. `Growth1324` takes the modules that no other library names. The others hold the modules that need another option or that read byte files, and most modules are in one of them, `Serial`. Their lists are in [`lakefile.toml`](../lakefile.toml).
+Lake builds each module with the options of one library. `Growth1324` takes the modules that no other library names.
 
-- `-DElab.async=false` elaborates the proofs of a file one after the other. That needs less memory. `Verify.lean` sets this option itself, so that its checks run in order.
-- `-M 6000` stops Lean above 6000 MB. Only `LargeFacts` and `LargeTests` have this limit, with one module each. The other libraries have no memory limit of their own. Lean counts the compiled files that it has mapped, so a module can come to such a limit although it needs much less memory itself. It is a weak argument, so changing it builds nothing again.
-- `--plugin` loads the compiled commands of `Shared/TableCommands.lean` or `Shared/RawNat.lean`, which read byte files.
+- `UpperTable` and `LowerTable` have the modules that read a stored table. Each needs its table as an input, so Lake builds the module again if the table changes.
+- `LowerTable` and `LowerChecks` set `-DElab.async=false`. Then the proofs of a file are elaborated one after the other, which needs less memory. `Verify.lean` sets this option itself, so that its checks run in order.
+- `Challenge` and `Solution` have the files `Challenge.lean` and `Solution.lean`, which no other module imports. The default targets leave them out.
+- `Tests` has the tests, except two files that Lean has to refuse. See [`Tests/README.md`](../Tests/README.md).

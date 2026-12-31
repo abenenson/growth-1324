@@ -1,8 +1,8 @@
-# The growth rate of 1324-avoiding permutations lies between 11 and 12
+# The growth rate of 1324-avoiding permutations lies between 11.359 and 11.97
 
 [![Lean CI](https://github.com/abenenson/growth-1324/actions/workflows/lean.yml/badge.svg)](https://github.com/abenenson/growth-1324/actions/workflows/lean.yml) [![Release](https://img.shields.io/github/v/release/abenenson/growth-1324)](https://github.com/abenenson/growth-1324/releases/latest)
 
-**The growth rate of the permutations that avoid 1324 exists, and it is greater than 11 and less than 12.**
+**The growth rate of the permutations that avoid 1324 exists, and it is greater than 11.359 and less than 11.97.**
 
 Adam Benenson · [Paper (PDF)](paper/growth-1324.pdf) · [TeX source](paper/growth-1324.tex) · [Paper on Zenodo](https://doi.org/10.5281/zenodo.25663351) · [How the library is checked](docs/verification.md) · [Citation](CITATION.cff) · [Apache 2.0](LICENSE)
 
@@ -16,71 +16,87 @@ Let $a_n$ be the number of permutations of length $n$ that avoid this pattern. F
 
 **Main theorem.** The limit $L=\lim_{n\to\infty}a_n^{1/n}$ exists, and
 
-$$11 \lt L \lt 12.$$
+$$\frac{100000000}{8803089} \lt L \lt \frac{1197}{100}.$$
 
-The series $\sum_{n\ge 0} a_n t^n$ converges for $0\lt t\lt 1/L$ and diverges for $t\gt 1/L$.
+The lower end is $11.3596\ldots$ The series $\sum_{n\ge 0} a_n t^n$ converges for $0\lt t\lt 1/L$ and diverges for $t\gt 1/L$.
 
 ## Earlier bounds
 
 | | Lower bound | Upper bound |
 | --- | --- | --- |
 | Strongest journal bounds known to us, by Bevan, Brignall, Elvey Price and Pantone | 10.271012 | 13.5 |
-| Magnus, public report of December 2026, with a proof in Lean | 10.758 | 12.489962 |
-| **This paper** | **11.000001** | **11.999** |
+| Magnus and magnusButler, public reports of December 2026, with a proof in Lean | 10.758 | 12.477359 |
+| Version 3 of this paper | 11.000001 | 11.999 |
+| **This version** | **11.359** | **11.97** |
 
-The report of Magnus builds on work of Gu, Du and Tiruviluamala, among others. Bevan, Brignall, Elvey Price and Pantone showed how to cut a permutation that avoids 1324 into a staircase of pieces, and Gu described the pieces by plane forests. The paper has the references and a detailed comparison.
+The reports of Magnus and magnusButler build on work of Gu, Du and Tiruviluamala, among others. Bevan, Brignall, Elvey Price and Pantone showed how to cut a permutation that avoids 1324 into a staircase of pieces, and Gu described the pieces by plane forests. The paper has the references and a detailed comparison.
 
 ## Read the statement in Lean
 
-[`Statement.lean`](Growth1324/Statement.lean) has every definition that the theorem uses, and it imports only Mathlib. It also proves that its definition of avoiding 1324 is the usual one and that the first six numbers are those above.
+[`Statement.lean`](Growth1324/Statement.lean) defines the numbers $a_n$ and imports only Mathlib. It also proves that its definition of avoiding 1324 is the usual one and that the first six numbers are those above. [`Bounds.lean`](Growth1324/Bounds.lean) states the main theorem as `StrongGrowthRate1324`, and [`GrowthRate.lean`](Growth1324/GrowthRate.lean) proves it.
 
 ```lean
 import Growth1324
 
-example : Growth1324.GrowthRate1324 := Growth1324.growth_rate_1324
-#print axioms Growth1324.growth_rate_1324
+example : Growth1324.StrongGrowthRate1324 := Growth1324.strong_growth_rate_1324
 ```
 
-`GrowthRate1324` is the proposition, and the theorem `growth_rate_1324` takes no arguments. [`Verify.lean`](Verify.lean) writes the statement out in full and allows only the three standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+[`Verify.lean`](Verify.lean) writes out both statements, with the limit down to the permutations and the two clauses on the series with the numbers $a_n$ of `Statement.lean`. It allows only the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. [`Challenge.lean`](Challenge.lean) has the whole statement over Mathlib alone.
+
+## Use it in your own project
+
+Use Lean 4.36.0 and add this to your `lakefile.toml`:
+
+```toml
+[[require]]
+name = "Growth1324"
+git = "https://github.com/abenenson/growth-1324"
+rev = "v2.0.0"
+```
+
+Then copy the folder `data` of this repository to the root of your project. Lean reads the two tables by paths relative to that root, so the build fails without them. After `lake update` and `lake exe cache get`, `import Growth1324` gives you the theorem.
 
 ## Follow the proof
 
-The upper bound cuts a permutation into pieces that are described by plane forests, and the lower bound builds permutations from such pieces. How two neighbouring pieces interleave decides whether they form a 1324.
+A permutation that avoids 1324 can be cut into pieces that are described by plane forests. How two neighbouring pieces interleave decides whether they form a 1324. Both bounds look at long chains of such forests.
 
 1. [`Shared.lean`](Growth1324/Shared.lean) lists what both bounds use. [`Shared/Radius.lean`](Growth1324/Shared/Radius.lean) proves that the limit exists, and both statements about the series.
-2. [`Upper.lean`](Growth1324/Upper.lean) explains the upper bound. A random reader writes brackets in the gaps of one forest. Every allowed interleaving with the next forest that ends in the first gives a surviving history. Two estimates of the survival probability give one inequality at every forest. [`Upper/Bound.lean`](Growth1324/Upper/Bound.lean) proves L < 12.
-3. [`Lower.lean`](Growth1324/Lower.lean) explains the lower bound. Each allowed interleaving of two forests gets a weight. If L were less than 11.000001, the total at any two given sizes, not both zero, would be at most four. A generating function shows that for some sizes it exceeds four. [`Lower/Bound.lean`](Growth1324/Lower/Bound.lean) proves L ≥ 11.000001.
-4. [`GrowthRate.lean`](Growth1324/GrowthRate.lean) puts both bounds together.
+2. [`Forest/StationaryLower.lean`](Growth1324/Forest/StationaryLower.lean) has the part of the [entropy formula](https://doi.org/10.5281/zenodo.25804284) for $L$ that the upper bound uses. It describes two neighbouring forests in an endless random chain.
+3. [`Upper.lean`](Growth1324/Upper.lean) explains the upper bound. A random reader goes along one forest and writes the other. The probability that it never breaks the rule is at most a constant times a product of prices, and the prices cancel because both forests have the same law. [`Upper/Bound.lean`](Growth1324/Upper/Bound.lean) proves the bound.
+4. [`Lower.lean`](Growth1324/Lower.lean) explains the lower bound. Unmatched brackets are inserted into a chain, at the places where nothing is pending, and a count of the resulting words bounds a weighted sum over all chains with a given number of forests. If $L$ were too small, a system of 411 polynomial inequalities in 411 unknowns would have a solution that is not too close to zero. A certificate in integers shows that it has none. [`Lower/ForestTable/Bound.lean`](Growth1324/Lower/ForestTable/Bound.lean) proves the bound.
+5. [`GrowthRate.lean`](Growth1324/GrowthRate.lean) puts both bounds together.
 
-The [paper map](docs/paper-map.md) leads from the results of the paper to their Lean names.
+[`docs/paper-map.md`](docs/paper-map.md) leads from the steps of the proof to the names in Lean.
 
-Every numbered theorem, proposition and lemma of the paper, and every numbered formula that makes a claim, is proved in Lean in the form in which it is printed. The table in [`Tests/README.md`](Tests/README.md#statements-from-the-paper) leads from each of these numbers to its theorem. Steps of the written proofs that have no number are not listed there, and some of them go another way in Lean.
-
-For readers of the source there are the [rules for files and names](docs/organization.md) and the [description of the tables](docs/data-format.md).
+Every numbered theorem, proposition, lemma and corollary of the paper, and every numbered formula that makes a claim, is proved in Lean in the form in which it is printed. The table in [`Tests/README.md`](Tests/README.md#statements-from-the-paper) leads from each of these numbers to its theorem.
 
 ## Check it
 
-To check the statement and its examples, you need Lean 4.36.0 with Lake and no script or table.
+The [toolchain](lean-toolchain) pins Lean 4.36.0. With Git, Bash, Python 3.12 or later and elan installed, run these commands on Linux from the root of a fresh clone.
 
 ```sh
-lake exe cache get                          # the compiled files of Mathlib
-lake build --wfail Growth1324.Statement
-```
-
-To check the whole theorem, you also need Linux on a little-endian machine and Python 3.12 or later. Python first writes about 2 GB of table files. Begin with an empty `.lake/build`.
-
-```sh
-export LAKE_ARTIFACT_CACHE=false
-python3 -I -B scripts/generate              # write the table files
 lake exe cache get
-lake build --wfail Growth1324 Verify
+lake build
+bash scripts/check.sh
 ```
 
-This is a large computation. In our own run the build took a little more than 3 hours, with up to ten modules at a time. Each module had a memory limit of 4 GiB, and one had 8 GiB. Lake alone decides how many modules it builds at a time, so a small machine can run out of memory. A line with the words `PANIC at` is a failure, even if the exit status is 0.
+The build covers every module of the library. In our run it took 6.4 minutes with two threads and needed at most 7.8 GB of memory. The compiled files take about 0.9 GB. The proofs do not depend on the scripts.
 
-You do not have to trust the scripts. The numbers in the tables were found by a search that is not part of the proof, and Lean checks every inequality that the proof needs. A wrong number can make the build fail, but it cannot make Lean accept a false theorem. Lean's own kernel is the only checker that has checked this proof.
+The bounds rest on two small tables in this repository, [`data/upper-table.json`](data/upper-table.json) (15 KB) for the upper bound and [`data/lower-table.txt`](data/lower-table.txt) (2.4 MB) for the lower bound. While Lean compiles the library, short programs written in Lean work out further numbers from them, and the kernel checks every inequality that the proof needs. The numbers in the tables were found by a search that is not part of the proof. Neither the tables nor the programs have to be trusted. A wrong number can make the build fail, but it cannot make Lean accept a false theorem.
 
-[How the library is checked](docs/verification.md) has the full check with all tests, a second pass of the kernel over every library module with declarations, and what they need in time, memory and disk.
+[`Challenge.lean`](Challenge.lean) imports only Mathlib and states the main theorem, with `sorry` in place of the proof. [`Solution.lean`](Solution.lean) proves the same statement with the library. Compare the two on Linux with bubblewrap and user namespaces enabled.
+
+```sh
+lake comparator --paranoid
+```
+
+We also exported the full library and ran the six checkers that come with Lean 4.37.1. They read only the finished proof and do not run the programs that prepared it. All six accepted the 2.57 GiB export. Peak memory for the largest successful job, including the hash check, was about 10.95 GiB.
+
+[Full verification commands and results](docs/verification.md)
+
+## Earlier versions
+
+[Version 1.1.0](https://github.com/abenenson/growth-1324/tree/v1.1.0) has the first proof of $11 \lt L \lt 12$, with its tables. Version 2 replaces the proofs of both bounds.
 
 ## Citation and licence
 
