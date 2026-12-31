@@ -89,3 +89,15 @@ Growth1324.Shared.Radius	proof	module
 Growth1324.Shared.SkewSum	proof	module	
 Growth1324.Shared.Traversal	proof	module	
 Growth1324.Statement	statement	module	
+Growth1324.Upper.Entropy	proof	plain	
+Growth1324.Upper.Order.Forests	proof	module	
+Growth1324.Upper.Order.LastVertex	proof	module	
+Growth1324.Upper.Order.PartialSums	proof	module	
+Growth1324.Upper.Reader	proof	module	
+Growth1324.Upper.Survival.Drop	proof	module	
+Growth1324.Upper.Survival.Gap	proof	module	
+Growth1324.Upper.Survival.Read	proof	module	
+Growth1324.Upper.Survival.Stack	proof	module	
+Growth1324.Upper.Survival.Step	proof	module	
+Growth1324.Upper.Survival.Values	proof	module	
+Growth1324.Upper.Survival.Words	proof	module	
