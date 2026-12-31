@@ -31,3 +31,20 @@ text = true
 name = "UpperTable"
 globs = ["Growth1324.Upper.Table.Given"]
 needs = ["upperTable"]
+
+[[input_file]]
+name = "lowerTable"
+path = "data/lower-table.txt"
+text = true
+
+[[lean_lib]]
+name = "LowerTable"
+globs = ["Growth1324.Lower.ForestTable.Data"]
+needs = ["lowerTable"]
+moreLeanArgs = ["-DElab.async=false"]
+
+# These modules elaborate their proofs one after the other, which needs less memory.
+[[lean_lib]]
+name = "LowerChecks"
+globs = ["Growth1324.Lower.ForestTable.Checks.+"]
+moreLeanArgs = ["-DElab.async=false"]
