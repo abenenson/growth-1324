@@ -1,5 +1,9 @@
-import Growth1324.Upper.Equations.Descents
-import Tests.Paper.Upper.OneGap
+module
+
+public import Growth1324.Upper.Equations.Descents
+public import Tests.Paper.Upper.OneGap
+
+@[expose] public section
 
 /-! # First descents
 

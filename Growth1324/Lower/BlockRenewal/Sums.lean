@@ -1,6 +1,10 @@
-import Growth1324.Lower.DecoratedStacks
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+module
+
+public import Growth1324.Lower.DecoratedStacks
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+
+@[expose] public section
 
 /-! Positive sums over realizations. A fiber includes all preimages, even when
 the map forgets order data or the positions of cuts. -/

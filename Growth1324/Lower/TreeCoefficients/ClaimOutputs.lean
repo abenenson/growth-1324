@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeCoefficients.ClaimValues
+module
+
+public import Growth1324.Lower.TreeCoefficients.ClaimValues
+
+@[expose] public section
 
 /-!
 # The outputs of the sheet are at most the step map

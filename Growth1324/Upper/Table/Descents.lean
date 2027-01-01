@@ -1,4 +1,8 @@
-import Growth1324.Upper.Table.Masks
+module
+
+public import Growth1324.Upper.Table.Masks
+
+@[expose] public section
 
 /-! # First descents
 

@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Synthesis
+module
+
+public import Growth1324.Lower.MaskedJoins.Synthesis
+
+@[expose] public section
 
 /-! # The first-cut equations
 

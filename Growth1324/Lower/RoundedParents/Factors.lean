@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Choices
+module
+
+public import Growth1324.Lower.RoundedParents.Choices
+
+@[expose] public section
 
 /-! Multiplicities factor on aligned trees. A singleton statistic forces
 one run, so the proof of uniqueness uses only the composition of the order. -/

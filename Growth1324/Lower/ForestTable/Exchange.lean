@@ -1,4 +1,8 @@
-import Growth1324.Lower.ForestTable.Bound
+module
+
+public import Growth1324.Lower.ForestTable.Bound
+
+@[expose] public section
 
 /-!
 # A wrong list fails

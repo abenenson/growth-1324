@@ -1,4 +1,8 @@
-import Growth1324.Lower.ForestTable.Codes
+module
+
+public import Growth1324.Lower.ForestTable.Codes
+
+@[expose] public section
 
 /-!
 # The other tests

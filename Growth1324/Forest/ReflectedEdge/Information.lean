@@ -1,4 +1,8 @@
-import Growth1324.Forest.Entropy
+module
+
+public import Growth1324.Forest.Entropy
+
+@[expose] public section
 
 /-! Entropy of finite observations. The target need not be a finite type.
 The logarithm always sees the total mass of an observation's fiber. -/

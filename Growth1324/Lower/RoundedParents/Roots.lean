@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Boundary
+module
+
+public import Growth1324.Lower.RoundedParents.Boundary
+
+@[expose] public section
 
 /-! Root-preserving selections on both readings of the same list of trees. -/
 namespace Growth1324.Lower.RoundedParents

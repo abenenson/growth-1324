@@ -1,6 +1,10 @@
-import Growth1324.Lower.PositiveCircuit.Replay
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Algebra.MvPolynomial.Eval
+module
+
+public import Growth1324.Lower.PositiveCircuit.Replay
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Algebra.MvPolynomial.Eval
+
+@[expose] public section
 
 namespace Growth1324.Lower.PositiveCircuit
 

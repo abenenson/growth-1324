@@ -1,5 +1,9 @@
-import Growth1324.Forest.Trace.Realization
-import Growth1324.Forest.Trace.Reflection
+module
+
+public import Growth1324.Forest.Trace.Realization
+public import Growth1324.Forest.Trace.Reflection
+
+@[expose] public section
 
 /-!
 # Finite traces and partial matching

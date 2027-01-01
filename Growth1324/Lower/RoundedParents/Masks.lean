@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Realize
+module
+
+public import Growth1324.Lower.RoundedParents.Realize
+
+@[expose] public section
 
 /-! A second mask is addressed in the order of the retained letters. -/
 namespace Growth1324.Lower.RoundedParents

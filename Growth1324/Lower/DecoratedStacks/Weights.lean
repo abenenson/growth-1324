@@ -1,5 +1,9 @@
-import Growth1324.Lower.DecoratedStacks.Series
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Growth1324.Lower.DecoratedStacks.Series
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! The unique initial join pays for one copy of the top tree count.
 After normalization each exterior join contributes a factor of one. -/

@@ -1,4 +1,8 @@
-import Growth1324.Upper.Equations.Meaning.PartialSums
+module
+
+public import Growth1324.Upper.Equations.Meaning.PartialSums
+
+@[expose] public section
 
 /-! # What the masks for the prices do
 

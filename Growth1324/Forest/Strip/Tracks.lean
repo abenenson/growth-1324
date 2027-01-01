@@ -1,5 +1,9 @@
-import Growth1324.Forest.Plot
-import Growth1324.Forest.Bundle
+module
+
+public import Growth1324.Forest.Plot
+public import Growth1324.Forest.Bundle
+
+@[expose] public section
 
 /-! Partial traces on a strip. The enumeration is only used for finiteness.
 The membership theorem has no realization or balance premise. -/

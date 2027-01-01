@@ -1,4 +1,8 @@
-import Growth1324.Forest.Cuts.Classes
+module
+
+public import Growth1324.Forest.Cuts.Classes
+
+@[expose] public section
 
 /-! The input cells are numbered from one. A path stores exactly one pair
 (Pᵢ,Wᵢ) per edge. Its terminal vertex is empty by definition. -/

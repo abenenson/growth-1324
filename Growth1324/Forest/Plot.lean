@@ -1,6 +1,10 @@
-import Growth1324.Statement
-import Growth1324.Forest.Trace
-import Growth1324.Forest.Plot.Edges
+module
+
+public import Growth1324.Statement
+public import Growth1324.Forest.Trace
+public import Growth1324.Forest.Plot.Edges
+
+@[expose] public section
 
 /-!
 # Finite traces and ordinary avoiding permutations

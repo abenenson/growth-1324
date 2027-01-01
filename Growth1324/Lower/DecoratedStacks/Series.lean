@@ -1,7 +1,11 @@
-import Growth1324.Lower.DecoratedStacks.Tracks
-import Growth1324.Forest.EdgeBound
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
+module
+
+public import Growth1324.Lower.DecoratedStacks.Tracks
+public import Growth1324.Forest.EdgeBound
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+
+@[expose] public section
 
 /-! Sum over runs at fixed stack, and over tracks at fixed mass. -/
 namespace Growth1324.Lower.DecoratedStacks

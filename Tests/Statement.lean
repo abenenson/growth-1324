@@ -1,5 +1,9 @@
-import Growth1324.GrowthRate
-import Tests.Support.Refuses
+module
+
+public import Growth1324.GrowthRate
+public import Tests.Support.Refuses
+
+@[expose] public section
 
 /-! # Uses of the final theorems
 

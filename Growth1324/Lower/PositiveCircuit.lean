@@ -1,4 +1,8 @@
-import Growth1324.Lower.PositiveCircuit.Source
+module
+
+public import Growth1324.Lower.PositiveCircuit.Source
+
+@[expose] public section
 
 /-!
 # Positive circuits

@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeGaps
+module
+
+public import Growth1324.Lower.TreeGaps
+
+@[expose] public section
 
 /-! Children and promotion on the original primitive contours. -/
 namespace Growth1324.Lower.MaskedJoins

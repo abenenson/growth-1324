@@ -1,4 +1,8 @@
-import Tests.Paper.WordSums
+module
+
+public import Tests.Paper.WordSums
+
+@[expose] public section
 
 /-! # The lower bound, the proposition on the first root of the Y -/
 

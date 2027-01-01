@@ -1,4 +1,8 @@
-import Growth1324.Upper.Table.Survival
+module
+
+public import Growth1324.Upper.Table.Survival
+
+@[expose] public section
 
 /-! # The seven gaps
 

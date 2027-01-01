@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Order
+module
+
+public import Growth1324.Lower.RoundedParents.Order
+
+@[expose] public section
 
 /-! Characterization and uniqueness of finite preorder parent arrays. -/
 namespace Growth1324.Lower.RoundedParents

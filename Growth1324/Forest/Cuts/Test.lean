@@ -1,4 +1,8 @@
-import Growth1324.Forest.Cuts.Ranks
+module
+
+public import Growth1324.Forest.Cuts.Ranks
+
+@[expose] public section
 
 /-! At an X before a Y, test the two spans against the numbers of X and Y
 strictly between the endpoints. A free endpoint always reaches across. -/

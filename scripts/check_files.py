@@ -183,6 +183,8 @@ def settings():
     if (ROOT / "lean-toolchain").read_text().strip() != TOOLCHAIN:
         bad.append(f"lean-toolchain is not {TOOLCHAIN}")
     config = tomllib.loads((ROOT / "lakefile.toml").read_text())
+    if "allowNonModules" in config:
+        bad.append("lakefile.toml must omit allowNonModules")
     needed = config.get("require", [])
     if [(r.get("name"), r.get("rev")) for r in needed] != [("mathlib", MATHLIB)]:
         bad.append(f"lakefile.toml does not require Mathlib {MATHLIB} and nothing else")
@@ -380,6 +382,13 @@ def modules():
     own = {m: [i for i, _ in s.imports if i.split(".")[0] == "Growth1324"] for m, s in source.items()}
     outside = {**lean_files("Tests"), "Verify": ROOT / "Verify.lean"}
     bad += headers({**source, **{m: Source(p) for m, p in outside.items()}})
+    paths = set(files.values()) | set(outside.values())
+    for folder, dirs, names in ROOT.walk(on_error=lambda error: bad.append(str(error))):
+        dirs[:] = [d for d in dirs if d not in {".git", ".lake"}]
+        paths.update(folder / name for name in names if name.endswith(".lean"))
+    for p in sorted(paths):
+        if not p.read_bytes().startswith(b"module\n"):
+            bad.append(f"{p.relative_to(ROOT)} must start with a module header")
 
     def reach(roots):
         found, todo = set(), list(roots)
@@ -427,8 +436,8 @@ def modules():
         where = str(folder.relative_to(ROOT))
         if (len(names) > 12) != (where in WIDE) and folder != ROOT:
             bad.append(f"{where} shows {len(names)} names" + (", so it needs no entry in WIDE" if where in WIDE else ""))
-    plain = sum(not s.keyword for s in source.values())
-    return bad, f"{len(files)} modules, all listed and all imported by Growth1324. {plain} do not use the module system. docs/paper-map.md has {results} rows"
+    return bad, (f"{len(files)} modules, all listed and all imported by Growth1324. "
+                 f"Checked {len(paths)} module headers. docs/paper-map.md has {results} rows")
 
 
 def numbers(words):

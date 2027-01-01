@@ -1,5 +1,9 @@
-import Growth1324.Lower.ForestTable.Data
-import Growth1324.Lower.ForestTable.Ranges
+module
+
+public import Growth1324.Lower.ForestTable.Data
+public import Growth1324.Lower.ForestTable.Ranges
+
+@[expose] public section
 
 /-!
 # Rows with a load, parts 3 to 5

@@ -1,4 +1,8 @@
-import Growth1324.Forest.Cuts.Test
+module
+
+public import Growth1324.Forest.Cuts.Test
+
+@[expose] public section
 
 /-! # Bars on a marked shuffle
 

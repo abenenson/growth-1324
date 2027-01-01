@@ -1,4 +1,8 @@
-import Growth1324.Lower.DecoratedStacks.Weights
+module
+
+public import Growth1324.Lower.DecoratedStacks.Weights
+
+@[expose] public section
 
 /-! Disintegrate the sum over complete stacks, first by the top row
 and then by the outgoing shuffle together with its destination. -/

@@ -1,6 +1,10 @@
-import Growth1324.Bounds
-import Growth1324.Lower.ForestTable.Bound
-import Growth1324.Upper.Bound
+module
+
+public import Growth1324.Bounds
+public import Growth1324.Lower.ForestTable.Bound
+public import Growth1324.Upper.Bound
+
+@[expose] public section
 
 /-! # The growth rate of the permutations avoiding 1324
 

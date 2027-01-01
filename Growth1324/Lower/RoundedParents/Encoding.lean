@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Intervals
+module
+
+public import Growth1324.Lower.RoundedParents.Intervals
+
+@[expose] public section
 
 namespace Growth1324.Lower.RoundedParents
 open Growth1324.Forest.Trace TreeGaps BlockRenewal

@@ -1,4 +1,8 @@
-import Growth1324.Upper.Table.Given
+module
+
+public import Growth1324.Upper.Table.Given
+
+@[expose] public section
 
 /-! # The masks
 

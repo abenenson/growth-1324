@@ -1,4 +1,8 @@
-import Growth1324.Forest.Cuts.Rows
+module
+
+public import Growth1324.Forest.Cuts.Rows
+
+@[expose] public section
 
 /-! # Recovering a row from its forest
 

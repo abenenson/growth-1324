@@ -1,4 +1,8 @@
-import Growth1324.Lower.VectorSupport.Words
+module
+
+public import Growth1324.Lower.VectorSupport.Words
+
+@[expose] public section
 
 /-! Transfer the three projected words into the exact endpoint update.
 The shape data describe individual trees and the actual entries used by
@@ -182,8 +186,8 @@ private theorem contribution {v : S.Coord → ℝ} (hv : S.Interior v) (i : S.Co
   refine (mul_le_mul_of_nonneg_left
     (le.trans (le_mul_of_one_le_right (hn I).1 hg)) (W.nonneg (W.B.coord i) I)).trans ?_
   unfold Stage.pull applyKernel
-  exact Summable.of_finite.le_tsum I fun J _ =>
-    mul_nonneg (W.nonneg _ _) (mul_nonneg (hn J).1 (zero_le_one.trans hg))
+  exact (Summable.of_finite (L := .unconditional _)).le_tsum I fun J _ =>
+    mul_nonneg (W.nonneg (W.B.coord i) J) (mul_nonneg (hn J).1 (zero_le_one.trans hg))
 
 private theorem one_block (hp : p < 1) {v : S.Coord → ℝ} (hv : S.Interior v)
     (i b : S.Coord) (j : Fin W.B.D.m) {l : ℕ} (hl : 0 < l)

@@ -1,5 +1,9 @@
-import Growth1324.Lower.TreeCoefficients.Branch
-import Mathlib.Data.Rat.Floor
+module
+
+public import Growth1324.Lower.TreeCoefficients.Branch
+public import Mathlib.Data.Rat.Floor
+
+@[expose] public section
 
 /-! Executable scalar tests. Numerators and denominators are rational so the
 same checks apply before and after clearing a common denominator. -/

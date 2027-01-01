@@ -1,4 +1,8 @@
-import Growth1324.Lower.EndpointTransfer
+module
+
+public import Growth1324.Lower.EndpointTransfer
+
+@[expose] public section
 
 /-! A single projected Y block against a flat X row. At each nonroot
 close insert a positive number of singleton X trees. The price counts
@@ -19,7 +23,7 @@ theorem length_bound (D : Library) (J : List D.shape) : J.length ≤ vertices D 
     have := D.pos d
     omega
 
-private def burst (l : ℕ) : ℕ → Bits
+def burst (l : ℕ) : ℕ → Bits
   | 0 => []
   | n+1 => (burst l n ++ [false]) ++ List.replicate l true
 

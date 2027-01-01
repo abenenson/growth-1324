@@ -1,5 +1,9 @@
-import Growth1324.Lower.MaskedJoins.Model
-import Growth1324.Lower.VectorSupport
+module
+
+public import Growth1324.Lower.MaskedJoins.Model
+public import Growth1324.Lower.VectorSupport
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins.Data
 open TreeGaps BlockRenewal AlignedTransfer EndpointTransfer VectorSupport Filter Topology

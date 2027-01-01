@@ -1,4 +1,8 @@
-import Growth1324.Forest.EdgeBound.Entropy
+module
+
+public import Growth1324.Forest.EdgeBound.Entropy
+
+@[expose] public section
 
 /-!
 # Strip counts and the score of a reflected law

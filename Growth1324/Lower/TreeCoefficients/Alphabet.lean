@@ -1,5 +1,9 @@
-import Growth1324.Lower.TreeCoefficients.Column
-import Mathlib.Analysis.Normed.Group.Tannery
+module
+
+public import Growth1324.Lower.TreeCoefficients.Column
+public import Mathlib.Analysis.Normed.Group.Tannery
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients
 open TreeGaps RoundedParents Finset Filter Topology

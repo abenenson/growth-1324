@@ -1,4 +1,8 @@
-import Tests.Paper.TreeLimit
+module
+
+public import Tests.Paper.TreeLimit
+
+@[expose] public section
 
 /-! # The lower bound, the projections of a forest without its first tree
 

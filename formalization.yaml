@@ -1,0 +1,100 @@
+version: v0.4
+project:
+  name: The growth rate of 1324-avoiding permutations lies between 11.359 and 11.97
+  description: >-
+    Let a(n) count permutations of length n with no four entries in relative
+    order 1, 3, 2, 4 at increasing positions. The limit L of the nth root
+    of a(n) exists and satisfies 100000000/8803089 < L < 1197/100.
+    The series with terms a(n)t^n converges for 0 < t < 1/L and diverges
+    for t > 1/L. The proof uses chains of plane forests. An upper bound
+    comes from inequalities for a random process on neighbouring forests.
+    For the lower bound, a smaller growth rate would give a solution of
+    a system of polynomial inequalities that an integer certificate rules out.
+  authors: [Adam Benenson]
+  responsible_maintainers: [Adam Benenson]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05A05, 05A16]
+sources:
+  - title: The growth rate of 1324-avoiding permutations lies between 11.359 and 11.97
+    authors: [Adam Benenson]
+    type: paper
+    id: https://doi.org/10.5281/zenodo.25663351
+    location: Version 4, main theorem (paper/growth-1324.pdf)
+    relationship: formalizes
+    author_endorsement: participated
+  - title: An entropy formula for the growth rate of 1324-avoiding permutations
+    authors: [Adam Benenson]
+    type: paper
+    id: https://doi.org/10.5281/zenodo.25804285
+    relationship: formalizes
+    note: The proof includes the part of the entropy formula used for the upper bound and the strip count of Proposition 14.
+  - title: The growth rate of 1324-avoiding permutations is between 32/3 and 12.994
+    authors: [Q. (Alex) Gu]
+    type: paper
+    id: https://doi.org/10.5281/zenodo.25225813
+    relationship: adapts
+    note: Plane forests and the crossing rule for neighbouring cells.
+  - title: A structural characterisation of Av(1324) and new bounds on its growth rate
+    authors: [D. Bevan, R. Brignall, A. Elvey Price, J. Pantone]
+    type: paper
+    id: https://doi.org/10.1016/j.ejc.2020.103115
+    relationship: background
+    note: Staircase decomposition and earlier bounds.
+related_formalizations:
+  - id: https://github.com/abenenson/growth-1324/tree/v2.0.0
+    relationship: builds-on
+    note: The same bounds and proof, now using Lean modules and package-relative table paths.
+  - id: https://github.com/abenenson/growth-1324/tree/v1.1.0
+    relationship: supersedes
+    note: The earlier library proved 11 < L < 12. Both bounds have new proofs.
+  - id: https://github.com/TMagnusN/1324
+    relationship: other
+    note: The paper compares the bounds of Magnus and magnusButler with those proved here.
+  - id: https://github.com/math-optimization-problems/c30a-stanley-wilf-constant
+    relationship: other
+    note: The paper compares earlier formal bounds by G. Du.
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6.3 Astra]
+      framework: Codex
+      tool_setup: Mathematical arguments, computations, Lean proof and review.
+    - method: agent
+      models: [Claude Opus 5.6]
+      framework: Claude Code
+      tool_setup: Mathematical arguments, computations, Lean proof, writing and review.
+    - method: agent
+      models: [Gemini Neon]
+      framework: Antigravity
+      tool_setup: Review.
+  notes: >-
+    The author chose the problem, set the goals and the standard of proof,
+    led the research strategy, and built and directed the multi-agent
+    pipeline in which AI systems worked out most of the arguments,
+    searched for the numbers in the tables and wrote the Lean proof.
+    The proof depends only on the tests that these numbers pass, and Lean
+    checks them.
+status:
+  scope: >-
+    The main theorem includes existence, both strict bounds and both claims
+    about the series. It leaves the value of L and convergence at t = 1/L open.
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Growth1324Comparison.growth_rate_1324
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+fidelity:
+  divergences: >-
+    No known gap in the main theorem. Challenge.lean states it over Mathlib
+    with a deliberate placeholder. Solution.lean supplies the proof from
+    Growth1324.strong_growth_rate_1324 without additional hypotheses.
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate AI systems reviewed the statements, the proof and the paper.
+    No outside human expert has reviewed them.

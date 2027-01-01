@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeGaps
+module
+
+public import Growth1324.Lower.TreeGaps
+
+@[expose] public section
 
 /-! Preorder intervals and the parent action of a primitive contour. -/
 namespace Growth1324.Lower.RoundedParents

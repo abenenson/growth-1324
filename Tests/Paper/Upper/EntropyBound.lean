@@ -1,4 +1,8 @@
-import Tests.Paper.Upper.EntropyFormula
+module
+
+public import Tests.Paper.Upper.EntropyFormula
+
+@[expose] public section
 
 /-! # From the reader to L
 

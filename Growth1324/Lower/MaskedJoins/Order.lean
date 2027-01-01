@@ -1,5 +1,9 @@
-import Growth1324.Lower.MaskedJoins.Branches
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import Growth1324.Lower.MaskedJoins.Branches
+public import Mathlib.Data.Fin.Tuple.Basic
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open BlockRenewal

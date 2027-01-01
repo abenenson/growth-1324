@@ -1,5 +1,9 @@
-import Mathlib.Data.List.Basic
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Mathlib.Data.List.Basic
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 /-!
 ## Encoding

@@ -1,7 +1,11 @@
-import Growth1324.Upper.Table.Ranges
-import Growth1324.Upper.Equations.Rounded
-import Growth1324.Upper.LongNumbers.Operations
-import Mathlib.Tactic.IntervalCases
+module
+
+public import Growth1324.Upper.Table.Ranges
+public import Growth1324.Upper.Equations.Rounded
+public import Growth1324.Upper.LongNumbers.Operations
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! # The stored numbers, forest by forest
 
@@ -222,11 +226,11 @@ theorem Y_nil {i : Mask} (h : Site i) : columns.Y 0 .nil i = 2 ^ 60 := by
 
 /-! ## The numbers of the table -/
 
-private theorem state_ok (i : Mask) : Table.stateOK Table.givenS Table.givenU Table.givenT Table.givenQ.get
+theorem state_ok (i : Mask) : Table.stateOK Table.givenS Table.givenU Table.givenT Table.givenQ.get
     Table.givenH.get Table.givenR.get i = true :=
   allBelow_iff.1 (Bool.and_eq_true_iff.1 Table.states_ok).2 i i.isLt
 
-private theorem state_spec {s u t : ℕ} {q h r : ℕ → ℕ} {i : ℕ} (e : Table.stateOK s u t q h r i = true) :
+theorem state_spec {s u t : ℕ} {q h r : ℕ → ℕ} {i : ℕ} (e : Table.stateOK s u t q h r i = true) :
     ((0 < q i ∧ 100 * q i ≤ 52 * 2 ^ 26) ∧ (0 < r i ∧ r i ≤ 2 ^ 26) ∧ 0 < h i) ∧
       u * r i * h (Table.opened i) ≤ 2 ^ 26 * q i * h i ∧ t * h (Table.closed i) ≤ (2 ^ 26 - q i) * h i := by
   simp only [Table.stateOK, Bool.and_eq_true, Nat.blt_eq, Nat.ble_eq] at e
@@ -241,7 +245,7 @@ private theorem numbers_spec {s α u t a b : ℕ} (hα : α = Nat.sub Table.unit
   have le : s ≤ 2 ^ 26 := e.1
   exact ⟨by omega, e.2.1, e.2.2⟩
 
-private theorem numbers : Table.givenS + Table.givenAlpha = 2 ^ 26 ∧
+theorem numbers : Table.givenS + Table.givenAlpha = 2 ^ 26 ∧
     (39 * 2 ^ 26 ≤ 100 * Table.givenAlpha ∧ 100 * Table.givenAlpha ≤ 40 * 2 ^ 26) ∧ Table.givenBelow * (2 ^ 26) ^ 4 <
       Table.givenAbove * Table.givenAlpha * Table.givenS * Table.givenU * Table.givenT :=
   numbers_spec rfl Table.numbers_ok

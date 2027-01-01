@@ -1,4 +1,8 @@
-import Growth1324.Lower.IntegerSplit.Replay
+module
+
+public import Growth1324.Lower.IntegerSplit.Replay
+
+@[expose] public section
 
 namespace Growth1324.Lower.IntegerSplit
 open PositiveCircuit

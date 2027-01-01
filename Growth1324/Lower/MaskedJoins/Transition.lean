@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.PathSum
+module
+
+public import Growth1324.Lower.MaskedJoins.PathSum
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open BlockRenewal TreeGaps

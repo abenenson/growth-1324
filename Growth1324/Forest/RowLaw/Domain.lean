@@ -1,4 +1,8 @@
-import Growth1324.Forest.RowLaw.Stream
+module
+
+public import Growth1324.Forest.RowLaw.Stream
+
+@[expose] public section
 
 /-! # Closed constraints and origin-conditioned row laws -/
 

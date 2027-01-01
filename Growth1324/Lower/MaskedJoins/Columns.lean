@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Matrix
+module
+
+public import Growth1324.Lower.MaskedJoins.Matrix
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins.ReadingMap
 open BlockRenewal TreeGaps

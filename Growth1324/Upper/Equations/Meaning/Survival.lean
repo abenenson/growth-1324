@@ -1,5 +1,9 @@
-import Growth1324.Upper.Equations.Meaning.Prices
-import Growth1324.Upper.Equations.Meaning.FirstDescents
+module
+
+public import Growth1324.Upper.Equations.Meaning.Prices
+public import Growth1324.Upper.Equations.Meaning.FirstDescents
+
+@[expose] public section
 
 /-! # What the tests of survival say
 

@@ -1,4 +1,8 @@
-import Growth1324.Forest.Trace
+module
+
+public import Growth1324.Forest.Trace
+
+@[expose] public section
 
 /-! The two contours and their join. Positions count letters strictly to the left. -/
 

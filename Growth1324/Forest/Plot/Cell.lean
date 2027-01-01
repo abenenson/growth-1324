@@ -1,4 +1,8 @@
-import Growth1324.Forest.Plot.Ranks
+module
+
+public import Growth1324.Forest.Plot.Ranks
+
+@[expose] public section
 
 /-! A matched pair is a point with coordinates (preorder, postorder).
 The cutoff at a close is one past the rightmost point closed so far. -/

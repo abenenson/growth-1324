@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Segment
+module
+
+public import Growth1324.Lower.MaskedJoins.Segment
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open TreeGaps Growth1324.Forest.Trace BlockRenewal

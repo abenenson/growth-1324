@@ -1,6 +1,10 @@
-import Growth1324.Lower.ProductRows.Local
-import Growth1324.Lower.ProductRows.Packed
-import Growth1324.Lower.IntegerSplit.Replay
+module
+
+public import Growth1324.Lower.ProductRows.Local
+public import Growth1324.Lower.ProductRows.Packed
+public import Growth1324.Lower.IntegerSplit.Replay
+
+@[expose] public section
 
 /-!
 # Sheets of rows

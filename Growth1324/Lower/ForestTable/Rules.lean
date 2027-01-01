@@ -1,6 +1,10 @@
-import Growth1324.Lower.ForestTable.Forests
-import Growth1324.Lower.ForestTable.Marks
-import Growth1324.Lower.TreeCoefficients.Certificate
+module
+
+public import Growth1324.Lower.ForestTable.Forests
+public import Growth1324.Lower.ForestTable.Marks
+public import Growth1324.Lower.TreeCoefficients.Certificate
+
+@[expose] public section
 
 /-!
 # The rules of the grid, by number

@@ -1,4 +1,8 @@
-import Growth1324.Forest.Strip.Fold
+module
+
+public import Growth1324.Forest.Strip.Fold
+
+@[expose] public section
 
 /-! # Uniqueness of decoding for greedy staircase words -/
 

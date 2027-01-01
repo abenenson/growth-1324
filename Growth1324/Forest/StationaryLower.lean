@@ -1,7 +1,11 @@
-import Growth1324.Forest.EdgeBound
-import Growth1324.Forest.ProjectedEntropy
-import Growth1324.Forest.StationaryLower.Approximation
-import Growth1324.Forest.StationaryLower.Lift
+module
+
+public import Growth1324.Forest.EdgeBound
+public import Growth1324.Forest.ProjectedEntropy
+public import Growth1324.Forest.StationaryLower.Approximation
+public import Growth1324.Forest.StationaryLower.Lift
+
+@[expose] public section
 
 /-!
 # A matching law attaining at least the logarithmic growth rate

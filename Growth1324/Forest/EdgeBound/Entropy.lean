@@ -1,4 +1,8 @@
-import Growth1324.Forest.EdgeBound.Paths
+module
+
+public import Growth1324.Forest.EdgeBound.Paths
+
+@[expose] public section
 
 /-!
 # Entropy from finite continuations

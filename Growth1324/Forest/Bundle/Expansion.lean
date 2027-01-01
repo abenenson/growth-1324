@@ -1,4 +1,8 @@
-import Growth1324.Forest.Bundle.Recovery
+module
+
+public import Growth1324.Forest.Bundle.Recovery
+
+@[expose] public section
 
 /-! Each shuffle letter contributes one block. The run lengths are witnesses
 in a proposition. Only the two rows and the shuffle are stored. -/

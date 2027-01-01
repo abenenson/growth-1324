@@ -1,5 +1,9 @@
-import Growth1324.Lower.MaskedJoins.Analytic
-import Growth1324.Lower.EndpointTransfer
+module
+
+public import Growth1324.Lower.MaskedJoins.Analytic
+public import Growth1324.Lower.EndpointTransfer
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open TreeGaps BlockRenewal AlignedTransfer EndpointTransfer Filter Topology

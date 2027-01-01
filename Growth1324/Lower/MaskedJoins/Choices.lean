@@ -1,6 +1,10 @@
-import Growth1324.Lower.MaskedJoins.Mask
-import Mathlib.Data.Fintype.Vector
-import Mathlib.Data.Fintype.Sigma
+module
+
+public import Growth1324.Lower.MaskedJoins.Mask
+public import Mathlib.Data.Fintype.Vector
+public import Mathlib.Data.Fintype.Sigma
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open Growth1324.Forest.Trace TreeGaps

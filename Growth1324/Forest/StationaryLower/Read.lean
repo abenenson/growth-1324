@@ -1,6 +1,10 @@
-import Growth1324.Forest.StationaryLower.Phase
-import Growth1324.Forest.Bundle
-import Growth1324.Forest.RowLaw
+module
+
+public import Growth1324.Forest.StationaryLower.Phase
+public import Growth1324.Forest.Bundle
+public import Growth1324.Forest.RowLaw
+
+@[expose] public section
 
 /-! # Reading the two rows in the stream alphabet
 

@@ -1,4 +1,8 @@
-import Growth1324.Lower.AlignedTransfer.Product
+module
+
+public import Growth1324.Lower.AlignedTransfer.Product
+
+@[expose] public section
 
 /-! Distribute the update inside the Y moment, keeping the true block fixed.
 The sum over potentially infinitely many supported indices has finite support. -/

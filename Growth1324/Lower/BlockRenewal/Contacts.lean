@@ -1,4 +1,8 @@
-import Growth1324.Lower.BlockRenewal.Primitive
+module
+
+public import Growth1324.Lower.BlockRenewal.Primitive
+
+@[expose] public section
 
 /-! At a cut u | v the next X rank is the number of X's in u,
 and the preceding Y rank is the number of Y's in u minus one.

@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeCoefficients.Comparison
+module
+
+public import Growth1324.Lower.TreeCoefficients.Comparison
+
+@[expose] public section
 
 /-! The finite hypotheses for one candidate, in the order used by the proof.
 Independent listings may enumerate the same domain in different orders.

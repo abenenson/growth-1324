@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Witness
+module
+
+public import Growth1324.Lower.MaskedJoins.Witness
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open PositiveCircuit BlockRenewal

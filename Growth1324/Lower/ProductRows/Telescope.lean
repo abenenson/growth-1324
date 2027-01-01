@@ -1,4 +1,8 @@
-import Growth1324.Lower.ProductRows.Support
+module
+
+public import Growth1324.Lower.ProductRows.Support
+
+@[expose] public section
 
 /-!
 # The balance of all rows
@@ -72,7 +76,7 @@ private theorem weigh_flatMap_le (P : ℕ → ℝ) (E : ℕ → List (ℕ × ℕ
 namespace Sheet
 variable {n : ℕ} (T : Sheet n)
 
-private def sides (l : List Line) : List (ℕ × ℕ) := l.flatMap fun q => [(q.left, q.pay), (q.right, q.pay)]
+def sides (l : List Line) : List (ℕ × ℕ) := l.flatMap fun q => [(q.left, q.pay), (q.right, q.pay)]
 
 private theorem weigh_sides (P : ℕ → ℝ) (l : List Line) :
     weigh P (sides l) = (l.map fun q => (q.pay : ℝ) * (P q.left + P q.right)).sum := by

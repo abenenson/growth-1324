@@ -1,6 +1,10 @@
-import Growth1324.Upper.Bound
-import Tests.Paper.Upper.EntropyBound
-import Tests.Paper.Upper.SurvivalOfRows
+module
+
+public import Growth1324.Upper.Bound
+public import Tests.Paper.Upper.EntropyBound
+public import Tests.Paper.Upper.SurvivalOfRows
+
+@[expose] public section
 
 /-! # The finite check
 

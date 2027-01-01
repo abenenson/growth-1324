@@ -1,6 +1,10 @@
-import Growth1324.Upper.Equations.Stored
-import Growth1324.Upper.LongNumbers.Networks
-import Growth1324.Upper.Equations.Meaning.Rows
+module
+
+public import Growth1324.Upper.Equations.Stored
+public import Growth1324.Upper.LongNumbers.Networks
+public import Growth1324.Upper.Equations.Meaning.Rows
+
+@[expose] public section
 
 /-! # Programs that move fields
 

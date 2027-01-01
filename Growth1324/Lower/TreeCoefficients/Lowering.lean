@@ -1,6 +1,10 @@
-import Growth1324.Lower.TreeCoefficients.Elimination
-import Growth1324.Lower.TreeCoefficients.Rounding
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Growth1324.Lower.TreeCoefficients.Elimination
+public import Growth1324.Lower.TreeCoefficients.Rounding
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-! Lowering the residual sums and each scalar division. The exact equations
 for positive degree are the two conclusions of `eliminate`. -/

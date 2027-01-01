@@ -1,5 +1,9 @@
-import Growth1324.Forest.StationaryLower.Read
-import Growth1324.Forest.ReflectedEdge
+module
+
+public import Growth1324.Forest.StationaryLower.Read
+public import Growth1324.Forest.ReflectedEdge
+
+@[expose] public section
 
 /-! # Complete expansions as fixed-length blocks -/
 

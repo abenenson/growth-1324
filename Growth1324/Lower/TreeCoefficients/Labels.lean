@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeCoefficients.Sound
+module
+
+public import Growth1324.Lower.TreeCoefficients.Sound
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients
 open BlockRenewal MaskedJoins

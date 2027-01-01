@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-! # The packed program
 
 A *long number* holds one value for each forest, in fields of 128 bits. The forests stand in the

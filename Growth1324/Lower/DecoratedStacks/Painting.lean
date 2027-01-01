@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeGaps
+module
+
+public import Growth1324.Lower.TreeGaps
+
+@[expose] public section
 
 /-! Local operations on a free cut. The open marks determine which letters to
 erase from the shuffle. Close marks still carry the original pair interiors. -/

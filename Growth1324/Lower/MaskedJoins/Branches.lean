@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Columns
+module
+
+public import Growth1324.Lower.MaskedJoins.Columns
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open TreeGaps BlockRenewal

@@ -1,5 +1,9 @@
-import Growth1324.Lower.TreeCoefficients.ClaimOutputs
-import Growth1324.Lower.ProductRows.Exclusion
+module
+
+public import Growth1324.Lower.TreeCoefficients.ClaimOutputs
+public import Growth1324.Lower.ProductRows.Exclusion
+
+@[expose] public section
 
 /-!
 # From a packet to the bound

@@ -1,5 +1,9 @@
-import Growth1324.Forest.ReflectedEdge.Append
-import Mathlib.Data.Nat.Find
+module
+
+public import Growth1324.Forest.ReflectedEdge.Append
+public import Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 /-! Primitive contours and the positions of matched pairs in their concatenation. -/
 namespace Growth1324.Lower.TreeGaps

@@ -1,4 +1,8 @@
-import Growth1324.Forest.Plot.Cell
+module
+
+public import Growth1324.Forest.Plot.Cell
+
+@[expose] public section
 
 /-! A top slice and the transposed remainder, interleaved in position order. -/
 

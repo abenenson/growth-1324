@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeCoefficients.Recurrence
+module
+
+public import Growth1324.Lower.TreeCoefficients.Recurrence
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients
 open TreeGaps RoundedParents BlockRenewal

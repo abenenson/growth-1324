@@ -1,5 +1,9 @@
-import Growth1324.Lower.TreeCoefficients.Draw
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+module
+
+public import Growth1324.Lower.TreeCoefficients.Draw
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients.Draw
 open TreeGaps RoundedParents Finset

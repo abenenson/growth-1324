@@ -1,5 +1,9 @@
-import Growth1324.Lower.IntegerSplit.Local
-import Mathlib.Data.List.FinRange
+module
+
+public import Growth1324.Lower.IntegerSplit.Local
+public import Mathlib.Data.List.FinRange
+
+@[expose] public section
 
 namespace Growth1324.Lower.IntegerSplit
 open PositiveCircuit

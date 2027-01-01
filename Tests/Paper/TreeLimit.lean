@@ -1,5 +1,9 @@
-import Tests.Paper.ShapeSums
-import Growth1324.Lower.TreeCoefficients.Endpoint
+module
+
+public import Tests.Paper.ShapeSums
+public import Growth1324.Lower.TreeCoefficients.Endpoint
+
+@[expose] public section
 
 /-! # The lower bound, the coefficients τ_p for all trees
 

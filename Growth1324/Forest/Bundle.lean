@@ -1,5 +1,9 @@
-import Growth1324.Forest.Bundle.Crossing
-import Growth1324.Forest.Bundle.Expansion
+module
+
+public import Growth1324.Forest.Bundle.Crossing
+public import Growth1324.Forest.Bundle.Expansion
+
+@[expose] public section
 
 /-!
 # Complete joins and finite factors

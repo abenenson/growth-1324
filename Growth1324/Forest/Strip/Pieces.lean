@@ -1,4 +1,8 @@
-import Growth1324.Forest.Strip.Order
+module
+
+public import Growth1324.Forest.Strip.Order
+
+@[expose] public section
 
 /-! Cut a simultaneous order at multiples of the piece length. The right
 suffix is fixed by the length, so equality of codes cancels that suffix

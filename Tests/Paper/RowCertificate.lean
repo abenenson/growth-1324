@@ -1,5 +1,9 @@
-import Growth1324.Lower.ProductRows.Acceptance
-import Growth1324.Lower.ProductRows.Exclusion
+module
+
+public import Growth1324.Lower.ProductRows.Acceptance
+public import Growth1324.Lower.ProductRows.Exclusion
+
+@[expose] public section
 
 /-! # The lower bound, a certificate in integers
 

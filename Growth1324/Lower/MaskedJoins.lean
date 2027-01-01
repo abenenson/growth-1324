@@ -1,11 +1,15 @@
-import Growth1324.Lower.TreeGaps
-import Growth1324.Lower.BlockRenewal
-import Growth1324.Lower.AlignedTransfer
-import Growth1324.Lower.EndpointTransfer
-import Growth1324.Lower.VectorSupport
-import Growth1324.Lower.PositiveCircuit
-import Growth1324.Lower.MaskedJoins.Finite
-import Growth1324.Lower.MaskedJoins.Bound
+module
+
+public import Growth1324.Lower.TreeGaps
+public import Growth1324.Lower.BlockRenewal
+public import Growth1324.Lower.AlignedTransfer
+public import Growth1324.Lower.EndpointTransfer
+public import Growth1324.Lower.VectorSupport
+public import Growth1324.Lower.PositiveCircuit
+public import Growth1324.Lower.MaskedJoins.Finite
+public import Growth1324.Lower.MaskedJoins.Bound
+
+@[expose] public section
 
 /-! First-close partition for projected tree lists. Use `first_cut` with
 quota zero at ordinary entry and quota `A.length` while finishing A.

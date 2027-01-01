@@ -1,5 +1,9 @@
-import Growth1324.Forest.ReflectedEdge.Shape
-import Growth1324.Forest.ReflectedEdge.Information
+module
+
+public import Growth1324.Forest.ReflectedEdge.Shape
+public import Growth1324.Forest.ReflectedEdge.Information
+
+@[expose] public section
 
 /-! Draw edges independently in descending order. At step i the first row
 has the law of the second row followed by an independent draw of vertex i.

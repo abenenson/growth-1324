@@ -1,4 +1,8 @@
-import Growth1324.Forest.Cuts.Forest
+module
+
+public import Growth1324.Forest.Cuts.Forest
+
+@[expose] public section
 
 /-! # Occurrence ranks and gaps
 

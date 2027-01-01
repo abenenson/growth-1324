@@ -1,4 +1,8 @@
-import Tests.Paper.Upper.LegalWords
+module
+
+public import Tests.Paper.Upper.LegalWords
+
+@[expose] public section
 
 /-! # The total weight of texts
 

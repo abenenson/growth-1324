@@ -1,4 +1,8 @@
-import Growth1324.Lower.AlignedTransfer.Evaluation
+module
+
+public import Growth1324.Lower.AlignedTransfer.Evaluation
+
+@[expose] public section
 
 /-! The price stays fixed during the iteration. Only the true tree base
 uses the smaller radius. No bound on a trajectory is part of the input. -/

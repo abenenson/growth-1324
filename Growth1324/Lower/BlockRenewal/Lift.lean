@@ -1,4 +1,8 @@
-import Growth1324.Lower.BlockRenewal.Library
+module
+
+public import Growth1324.Lower.BlockRenewal.Library
+
+@[expose] public section
 
 /-! Physical and projected joins. Tree boundaries measure the normalized
 weight. The finer data of a fixed split of the lower row determines which

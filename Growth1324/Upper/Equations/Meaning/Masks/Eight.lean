@@ -1,4 +1,8 @@
-import Growth1324.Upper.Equations.Meaning.Slots
+module
+
+public import Growth1324.Upper.Equations.Meaning.Slots
+
+@[expose] public section
 
 /-! # The masks for at most eight vertices
 

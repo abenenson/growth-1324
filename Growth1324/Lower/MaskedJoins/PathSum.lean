@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Paths
+module
+
+public import Growth1324.Lower.MaskedJoins.Paths
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins.Automaton
 open BlockRenewal

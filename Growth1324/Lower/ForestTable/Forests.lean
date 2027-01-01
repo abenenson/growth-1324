@@ -1,6 +1,10 @@
-import Growth1324.Lower.ForestTable.Ranges
-import Growth1324.Lower.ProductRows.Entries
-import Growth1324.Lower.MaskedJoins.Forest
+module
+
+public import Growth1324.Lower.ForestTable.Ranges
+public import Growth1324.Lower.ProductRows.Entries
+public import Growth1324.Lower.MaskedJoins.Forest
+
+@[expose] public section
 
 /-!
 # Forests by number

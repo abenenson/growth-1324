@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Gates
+module
+
+public import Growth1324.Lower.MaskedJoins.Gates
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open BlockRenewal AlignedTransfer
@@ -80,8 +84,8 @@ theorem singleton (nt : 0 ≤ t) (hv : Inside v) :
   rw [div_eq_mul_inv]
   refine (mul_le_mul_of_nonneg_left (L.lone_bound hp hv) (nt (ss B))).trans ?_
   rw [← d]
-  exact Summable.of_finite.le_tsum (single B) (fun i _ =>
-    mul_nonneg (pos.product _ _).1 ((L.admissible hp v hv.1 hv.2).1 i))
+  exact (Summable.of_finite (L := .unconditional _)).le_tsum (single B) (fun i _ =>
+    mul_nonneg (pos.product (single B).val i.val).1 ((L.admissible hp v hv.1 hv.2).1 i))
 
 end ReadingMap
 end

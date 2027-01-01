@@ -1,19 +1,23 @@
-import Growth1324.Lower.ForestTable.Closed
-import Growth1324.Lower.ForestTable.Grid
-import Growth1324.Lower.ForestTable.Checks.Catalog
-import Growth1324.Lower.ForestTable.Checks.Marks
-import Growth1324.Lower.ForestTable.Checks.Matches
-import Growth1324.Lower.ForestTable.Checks.Prices
-import Growth1324.Lower.ForestTable.Checks.Claims0
-import Growth1324.Lower.ForestTable.Checks.Claims1
-import Growth1324.Lower.ForestTable.Checks.Claims2
-import Growth1324.Lower.ForestTable.Checks.Claims3
-import Growth1324.Lower.ForestTable.Checks.Claims4
-import Growth1324.Lower.ForestTable.Checks.Rows0
-import Growth1324.Lower.ForestTable.Checks.Rows1
-import Growth1324.Lower.ForestTable.Checks.Rows2
-import Growth1324.Lower.ProductRows.Acceptance
-import Growth1324.Lower.TreeCoefficients.SparsePacket
+module
+
+public import Growth1324.Lower.ForestTable.Closed
+public import Growth1324.Lower.ForestTable.Grid
+public import Growth1324.Lower.ForestTable.Checks.Catalog
+public import Growth1324.Lower.ForestTable.Checks.Marks
+public import Growth1324.Lower.ForestTable.Checks.Matches
+public import Growth1324.Lower.ForestTable.Checks.Prices
+public import Growth1324.Lower.ForestTable.Checks.Claims0
+public import Growth1324.Lower.ForestTable.Checks.Claims1
+public import Growth1324.Lower.ForestTable.Checks.Claims2
+public import Growth1324.Lower.ForestTable.Checks.Claims3
+public import Growth1324.Lower.ForestTable.Checks.Claims4
+public import Growth1324.Lower.ForestTable.Checks.Rows0
+public import Growth1324.Lower.ForestTable.Checks.Rows1
+public import Growth1324.Lower.ForestTable.Checks.Rows2
+public import Growth1324.Lower.ProductRows.Acceptance
+public import Growth1324.Lower.TreeCoefficients.SparsePacket
+
+@[expose] public section
 
 /-!
 # The table as a packet

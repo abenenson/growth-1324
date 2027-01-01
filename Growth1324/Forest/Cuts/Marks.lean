@@ -1,4 +1,8 @@
-import Growth1324.Forest.Bundle
+module
+
+public import Growth1324.Forest.Bundle
+
+@[expose] public section
 
 /-! Each projection lists one entry per occurrence of its sign, in rank order.
 A matched endpoint carries the actual word inside the pair. -/

@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeCoefficients.Certificate
+module
+
+public import Growth1324.Lower.TreeCoefficients.Certificate
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients.Grid
 open TreeGaps RoundedParents

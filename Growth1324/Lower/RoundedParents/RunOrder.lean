@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Children
+module
+
+public import Growth1324.Lower.RoundedParents.Children
+
+@[expose] public section
 
 /-! Positions in an expanded shuffle and their original run indices. -/
 namespace Growth1324.Lower.RoundedParents

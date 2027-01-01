@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeCoefficients.Implication
+module
+
+public import Growth1324.Lower.TreeCoefficients.Implication
+
+@[expose] public section
 
 /-!
 # Lower values of the recursion

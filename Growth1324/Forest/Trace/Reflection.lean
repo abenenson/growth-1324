@@ -1,4 +1,8 @@
-import Growth1324.Forest.Trace.Stack
+module
+
+public import Growth1324.Forest.Trace.Stack
+
+@[expose] public section
 
 /-! Reversal interchanges opens and closes. A cut k becomes length − k,
 while the letter at position i moves to length − (i+1). -/

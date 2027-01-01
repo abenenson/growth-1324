@@ -1,4 +1,8 @@
-import Tests.Paper.Upper.OneGap
+module
+
+public import Tests.Paper.Upper.OneGap
+
+@[expose] public section
 
 /-! # The survival of a forest
 

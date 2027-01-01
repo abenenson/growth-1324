@@ -1,5 +1,9 @@
-import Growth1324.Lower.ProductRows.Entries
-import Growth1324.Lower.ProductRows.Sheet
+module
+
+public import Growth1324.Lower.ProductRows.Entries
+public import Growth1324.Lower.ProductRows.Sheet
+
+@[expose] public section
 
 /-!
 # The tests imply acceptance

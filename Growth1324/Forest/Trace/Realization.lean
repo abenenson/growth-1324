@@ -1,5 +1,9 @@
-import Growth1324.Forest.Trace.Path
-import Mathlib.Data.List.Perm.Basic
+module
+
+public import Growth1324.Forest.Trace.Path
+public import Mathlib.Data.List.Perm.Basic
+
+@[expose] public section
 
 /-! Count agreement suffices, including on a path with empty tracks. -/
 

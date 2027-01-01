@@ -1,4 +1,8 @@
-import Growth1324.Forest.Bundle.Projection
+module
+
+public import Growth1324.Forest.Bundle.Projection
+
+@[expose] public section
 
 /-! The scan uses differences of prefix heights. The cut after the initial
 `a` has differences (1,0). Only cuts strictly before the first return count. -/

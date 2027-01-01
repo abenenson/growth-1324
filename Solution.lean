@@ -1,4 +1,8 @@
-import Growth1324.GrowthRate
+module
+
+public import Growth1324.GrowthRate
+
+public section
 
 /-! The comparison uses the same statement as Challenge.lean. The library theorem applies
 by unfolding the counting function and the definition of avoidance. -/

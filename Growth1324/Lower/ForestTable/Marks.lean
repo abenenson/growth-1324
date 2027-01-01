@@ -1,7 +1,11 @@
-import Growth1324.Lower.ForestTable.Forests
-import Growth1324.Lower.RoundedParents.Intervals
-import Growth1324.Lower.ProductRows.Packed
-import Mathlib.Combinatorics.Enumerative.DoubleCounting
+module
+
+public import Growth1324.Lower.ForestTable.Forests
+public import Growth1324.Lower.RoundedParents.Intervals
+public import Growth1324.Lower.ProductRows.Packed
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+
+@[expose] public section
 
 /-!
 # Marked vertices by number

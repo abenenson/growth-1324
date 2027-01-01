@@ -1,4 +1,8 @@
-import Growth1324.Upper.Table.Descents
+module
+
+public import Growth1324.Upper.Table.Descents
+
+@[expose] public section
 
 /-! # Survival
 

@@ -1,6 +1,10 @@
-import Growth1324.Lower.TreeCoefficients.Branch
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Growth1324.Lower.TreeCoefficients.Branch
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 /-! Scalar elimination after the split by root flags. The prefix index is inclusive. -/
 

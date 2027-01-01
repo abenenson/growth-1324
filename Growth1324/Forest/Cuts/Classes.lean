@@ -1,4 +1,8 @@
-import Growth1324.Forest.Cuts.Finite
+module
+
+public import Growth1324.Forest.Cuts.Finite
+
+@[expose] public section
 
 /-! # Counting traces by profile
 

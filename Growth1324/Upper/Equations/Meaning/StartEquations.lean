@@ -1,8 +1,12 @@
-import Growth1324.Upper.Equations.Meaning.Masks.Eight
-import Growth1324.Upper.Equations.Meaning.Masks.Nine
-import Growth1324.Upper.Equations.Meaning.Masks.Sizes
-import Growth1324.Upper.Equations.Meaning.Masks.Survival
-import Growth1324.Upper.Equations.Meaning.Survival
+module
+
+public import Growth1324.Upper.Equations.Meaning.Masks.Eight
+public import Growth1324.Upper.Equations.Meaning.Masks.Nine
+public import Growth1324.Upper.Equations.Meaning.Masks.Sizes
+public import Growth1324.Upper.Equations.Meaning.Masks.Survival
+public import Growth1324.Upper.Equations.Meaning.Survival
+
+@[expose] public section
 
 /-! # The equations of first descents and survival
 

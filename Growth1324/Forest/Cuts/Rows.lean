@@ -1,4 +1,8 @@
-import Growth1324.Forest.Cuts.Marks
+module
+
+public import Growth1324.Forest.Cuts.Marks
+
+@[expose] public section
 
 /-! Decompose an arbitrary row at the first letter or its first return.
 The restriction on the open constructor resolves even adjacent free letters. -/

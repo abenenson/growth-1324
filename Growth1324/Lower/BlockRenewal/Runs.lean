@@ -1,4 +1,8 @@
-import Growth1324.Lower.BlockRenewal.Sums
+module
+
+public import Growth1324.Lower.BlockRenewal.Sums
+
+@[expose] public section
 
 /-! A rank choice in a tree is a composition of its size. Each entry
 stores the number of omitted ranks. The retained rank is first in an X

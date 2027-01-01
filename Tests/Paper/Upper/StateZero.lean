@@ -1,6 +1,10 @@
-import Growth1324.Upper.Equations.Gaps.Errors
-import Growth1324.Upper.Survival.Drop
-import Tests.Paper.Upper.LegalWords
+module
+
+public import Growth1324.Upper.Equations.Gaps.Errors
+public import Growth1324.Upper.Survival.Drop
+public import Tests.Paper.Upper.LegalWords
+
+@[expose] public section
 
 /-! # The state 0
 

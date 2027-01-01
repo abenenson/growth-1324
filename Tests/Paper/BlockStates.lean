@@ -1,5 +1,9 @@
-import Tests.Paper.ShapeSums
-import Tests.Paper.OneLimit
+module
+
+public import Tests.Paper.ShapeSums
+public import Tests.Paper.OneLimit
+
+@[expose] public section
 
 /-! # The lower bound, the renewal proposition -/
 

@@ -1,4 +1,8 @@
-import Growth1324.Lower.ForestTable.Closing
+module
+
+public import Growth1324.Lower.ForestTable.Closing
+
+@[expose] public section
 
 /-!
 # All conditions of the claims

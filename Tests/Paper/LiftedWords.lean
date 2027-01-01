@@ -1,4 +1,8 @@
-import Tests.Paper.ShapeSums
+module
+
+public import Tests.Paper.ShapeSums
+
+@[expose] public section
 
 /-! # The lower bound, the lifting lemma -/
 

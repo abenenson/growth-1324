@@ -1,5 +1,9 @@
-import Growth1324.Upper.Equations.Meaning.Slots
-import Growth1324.Upper.Equations.Meaning.Climb
+module
+
+public import Growth1324.Upper.Equations.Meaning.Slots
+public import Growth1324.Upper.Equations.Meaning.Climb
+
+@[expose] public section
 
 /-! # What the program for the partial sums computes
 

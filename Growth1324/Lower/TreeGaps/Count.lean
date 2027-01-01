@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeGaps.Cut
+module
+
+public import Growth1324.Lower.TreeGaps.Cut
+
+@[expose] public section
 
 /-! Count cuts after steps. A boundary at zero never contributes to a count. -/
 namespace Growth1324.Lower.TreeGaps

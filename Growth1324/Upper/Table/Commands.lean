@@ -1,6 +1,11 @@
-import Growth1324.Upper.Table.Solve
-import Lean.Elab.Command
-import Lean.Data.Json.Parser
+module
+
+public import Growth1324.Upper.Table.Solve
+public meta import Growth1324.Upper.Table.Solve
+public meta import Lean.Elab.Command
+public meta import Lean.Data.Json.Parser
+
+public meta section
 
 /-! # Commands that define the numbers
 
@@ -40,7 +45,7 @@ private def list (a : Expr) (xs : List Expr) : Expr :=
 private def define (name : Name) (type value : Expr) (hints : ReducibilityHints := .abbrev) :
     CommandElabM Unit := do
   let name := (← getCurrNamespace) ++ name
-  liftCoreM <| addDecl <| .defnDecl
+  liftCoreM <| addDecl (forceExpose := true) <| .defnDecl
     { name, levelParams := [], type, value, hints, safety := .safe }
 
 /-! ## Long numbers -/
@@ -234,7 +239,8 @@ private def ofExcept {α : Type} (x : Except String α) : CommandElabM α :=
 with 512 entries each. The values of `s`, `u`, `t`, `q`, `h` and `r` are in units of `2^(-26)`.
 The bound is given by its numerator and denominator. -/
 elab "given_table " file:str : command => do
-  let json ← ofExcept (Json.parse (← IO.FS.readFile file.getString))
+  let dir := (System.FilePath.mk (← getFileName)).parent.getD "."
+  let json ← ofExcept (Json.parse (← IO.FS.readFile (dir / "../../.." / file.getString)))
   let get := fun (key : String) => ofExcept (json.getObjValAs? Nat key)
   let column := fun (key : String) => do
     let xs ← ofExcept (json.getObjValAs? (Array Nat) key)

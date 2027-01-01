@@ -1,6 +1,10 @@
-import Growth1324.Lower.ForestTable.Rules
-import Growth1324.Lower.TreeCoefficients.Sound
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Growth1324.Lower.ForestTable.Rules
+public import Growth1324.Lower.TreeCoefficients.Sound
+public import Mathlib.Algebra.BigOperators.Field
+
+@[expose] public section
 
 /-!
 # The grid

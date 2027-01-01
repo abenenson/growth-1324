@@ -1,5 +1,9 @@
-import Growth1324.Upper.Table.Program
-import Std.Data.HashMap
+module
+
+public import Growth1324.Upper.Table.Program
+public import Std.Data.HashMap
+
+@[expose] public section
 
 /-! # The masks and shifts of the packed program
 

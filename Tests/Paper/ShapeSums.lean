@@ -1,5 +1,9 @@
-import Growth1324.Lower.RoundedParents
-import Growth1324.Lower.AlignedTransfer
+module
+
+public import Growth1324.Lower.RoundedParents
+public import Growth1324.Lower.AlignedTransfer
+
+@[expose] public section
 
 /-! # The lower bound, the printed objects of the renewal step
 

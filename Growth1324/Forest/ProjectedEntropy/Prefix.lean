@@ -1,5 +1,9 @@
-import Growth1324.Forest.Entropy
-import Growth1324.Forest.RowLaw
+module
+
+public import Growth1324.Forest.Entropy
+public import Growth1324.Forest.RowLaw
+
+@[expose] public section
 
 /-! Prefix laws and their deterministic images. -/
 

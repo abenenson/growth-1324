@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Masks
+module
+
+public import Growth1324.Lower.RoundedParents.Masks
+
+@[expose] public section
 
 /-! Projection of an auxiliary forest. Roots may be deleted. -/
 namespace Growth1324.Lower.RoundedParents

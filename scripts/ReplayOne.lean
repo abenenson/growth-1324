@@ -1,4 +1,8 @@
-import Lean
+module
+
+public import Lean
+
+public section
 
 /-! The kernel checks the declarations of one compiled module again.
 

@@ -1,6 +1,10 @@
-import Growth1324.Forest.Entropy.Maps
-import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
-import Mathlib.Data.Fin.Tuple.Finset
+module
+
+public import Growth1324.Forest.Entropy.Maps
+public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+public import Mathlib.Data.Fin.Tuple.Finset
+
+@[expose] public section
 
 /-! Finite entropy and the stationary block rate.
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 /-! Finite Shannon entropy in nats. The first index of a conditional array
 is the conditioning value. Rows can have zero mass. -/

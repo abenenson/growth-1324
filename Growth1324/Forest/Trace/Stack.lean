@@ -1,4 +1,8 @@
-import Growth1324.Forest.Trace.Matching
+module
+
+public import Growth1324.Forest.Trace.Matching
+
+@[expose] public section
 
 /-!
 # The stack at a cut

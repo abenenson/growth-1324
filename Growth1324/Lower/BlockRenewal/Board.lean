@@ -1,4 +1,8 @@
-import Growth1324.Lower.BlockRenewal.Lift
+module
+
+public import Growth1324.Lower.BlockRenewal.Lift
+
+@[expose] public section
 
 /-! A board remembers a physical shuffle and the fixed split of the
 destination, with no source cuts recorded. -/

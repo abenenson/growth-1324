@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Library
+module
+
+public import Growth1324.Lower.RoundedParents.Library
+
+@[expose] public section
 
 /-! Exact fibers over the original and projected forests. No cap is imposed
 on an internal list of marks or on an auxiliary forest. -/

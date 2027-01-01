@@ -1,5 +1,9 @@
-import Growth1324.Lower.ForestTable.Data
-import Growth1324.Lower.ForestTable.Ranges
+module
+
+public import Growth1324.Lower.ForestTable.Data
+public import Growth1324.Lower.ForestTable.Ranges
+
+@[expose] public section
 
 /-!
 # Claims for the pairs (0, h) with h below 65

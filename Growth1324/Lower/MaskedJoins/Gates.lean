@@ -1,5 +1,9 @@
-import Growth1324.Lower.MaskedJoins.Numerator
-import Growth1324.Lower.PositiveCircuit
+module
+
+public import Growth1324.Lower.MaskedJoins.Numerator
+public import Growth1324.Lower.PositiveCircuit
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open BlockRenewal AlignedTransfer

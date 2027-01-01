@@ -1,4 +1,8 @@
-import Growth1324.Lower.ProductRows.Sheet
+module
+
+public import Growth1324.Lower.ProductRows.Sheet
+
+@[expose] public section
 
 /-!
 # Positive values

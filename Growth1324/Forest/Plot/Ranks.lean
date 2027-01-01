@@ -1,5 +1,9 @@
-import Growth1324.Statement
-import Growth1324.Forest.Trace
+module
+
+public import Growth1324.Statement
+public import Growth1324.Forest.Trace
+
+@[expose] public section
 
 /-! Coordinates are zero based. The vertical coordinate increases down the page. -/
 

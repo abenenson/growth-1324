@@ -1,5 +1,9 @@
-import Growth1324.Upper.Equations.Gaps.BackwardSteps
-import Tests.Paper.Upper.LegalWords
+module
+
+public import Growth1324.Upper.Equations.Gaps.BackwardSteps
+public import Tests.Paper.Upper.LegalWords
+
+@[expose] public section
 
 /-! # Partial sums, and two formulas on errors
 

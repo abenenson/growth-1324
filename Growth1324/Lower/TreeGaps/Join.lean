@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeGaps.Forest
+module
+
+public import Growth1324.Lower.TreeGaps.Forest
+
+@[expose] public section
 
 /-! Joins in the original preorder and postorder, with both contours complete. -/
 namespace Growth1324.Lower.TreeGaps

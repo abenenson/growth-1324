@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeCoefficients.Alphabet
+module
+
+public import Growth1324.Lower.TreeCoefficients.Alphabet
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients
 open TreeGaps RoundedParents Filter Topology

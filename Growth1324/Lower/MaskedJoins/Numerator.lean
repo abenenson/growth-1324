@@ -1,5 +1,9 @@
-import Growth1324.Lower.MaskedJoins.Exact
-import Growth1324.Lower.AlignedTransfer
+module
+
+public import Growth1324.Lower.MaskedJoins.Exact
+public import Growth1324.Lower.AlignedTransfer
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open BlockRenewal AlignedTransfer VectorSupport TreeGaps

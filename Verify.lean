@@ -1,6 +1,10 @@
-import Growth1324
-import Lean.Elab.Command
-import Lean.Meta.LetToHave
+module
+
+public import Growth1324
+public meta import Lean.Elab.Command
+public meta import Lean.Meta.LetToHave
+
+public section
 
 /-! # What the two final theorems say and what they depend on
 
@@ -101,6 +105,8 @@ list does not name. -/
 
 open Lean Elab Command
 
+public meta section
+
 namespace Verify
 
 /-- The module names in `data/modules.tsv`. -/
@@ -126,7 +132,7 @@ run_cmd do
 
 `#print axioms` looks up a stored list for each imported declaration. The checks below do not use these lists. They
 start from declarations of the listed modules and read every type, value and proof that these use, also those in
-Mathlib and in Lean. This file does not use the module system, so Lean loads all proofs for it.
+Mathlib and in Lean. For the two walks we load the library again with its private declarations and proofs.
 
 **Unsafe and partial declarations.** Lean's kernel refuses a safe declaration that uses one, so no theorem can depend
 on them. The checks do not rely on that: a walk that meets one reports it. -/
@@ -279,8 +285,13 @@ def wrongMain (env : Environment) (statement : Name) (proof : ConstantInfo) : Li
 /-- An opaque constant for a control. -/
 opaque unseen : Nat
 
-run_cmd do
-  let env ← getEnv
+/-- The controls use the same full imports as the real checks. Add the local opaque
+constant to a separate copy for the controls alone. -/
+def checkMainControls (library : Environment) : CommandElabM Unit := do
+  let some (.opaqueInfo localDecl) := (← getEnv).find? ``unseen
+    | throwError "missing opaque control"
+  let .ok env := library.addDeclCore 0 0 (.opaqueDecl localDecl) none
+    | throwError "the kernel rejected the opaque control"
   let wanted := ``Growth1324.StrongGrowthRate1324
   let statement := mkConst wanted
   let reader := `Growth1324.Lower.ForestTable.Reader.number
@@ -302,6 +313,10 @@ run_cmd do
     let (wrong, _) := wrongMain env wanted proof
     unless wrong == expected do
       throwError "the check of the final theorems is wrong about {what}: {wrong}"
+
+/-- Walk the actual proof bodies in the full library. -/
+def checkMain (env : Environment) : CommandElabM Unit := do
+  let wanted := ``Growth1324.StrongGrowthRate1324
   for (name, type) in [(``Growth1324.strong_growth_rate_1324, wanted), (``Growth1324.growth_rate_1324, ``Growth1324.GrowthRate1324)] do
     let some main := env.find? name | throwError "there is no theorem {name}"
     let (wrong, foreign) := wrongMain env type main
@@ -492,7 +507,9 @@ def declarations (env : Environment) : Array (Name × ConstantInfo) := Id.run do
   return all
 
 run_cmd do
-  let env ← getEnv
+  let env ← importModules #[{ module := `Growth1324 }] {} (level := .private)
+  checkMainControls env
+  checkMain env
   let all := declarations env
   unless all.any fun (place, info) ↦ place == privateModule && isTermEq info.name do
     throwError "the private theorem term_eq of {privateModule} is not there. So Lean has not loaded the private parts \
@@ -524,7 +541,7 @@ has three parts if the module uses the module system. A declaration that is not 
 
 /-- The four overviews, and whether each uses the module system. -/
 def overviews : List (Name × Bool) :=
-  [(`Growth1324, false), (`Growth1324.Shared, true), (`Growth1324.Upper, false), (`Growth1324.Lower, false)]
+  [(`Growth1324, true), (`Growth1324.Shared, true), (`Growth1324.Upper, true), (`Growth1324.Lower, true)]
 
 /-- All parts of the compiled file of a module. If one is not there, this is an error. -/
 def readParts (name : Name) (system : Bool) : IO (Array ModuleData) := do

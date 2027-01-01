@@ -1,4 +1,8 @@
-import Growth1324.Shared.Radius
+module
+
+public import Growth1324.Shared.Radius
+
+@[expose] public section
 
 /-! # The limit and the radius of convergence in one statement -/
 

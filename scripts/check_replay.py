@@ -41,18 +41,13 @@ def main():
         print(f"FAIL replay: data/modules.tsv has no module {unknown[0]} that declares something")
         return 1
     names = sys.argv[1:] or names
-    path = subprocess.run(["lake", "env", "printenv", "LEAN_PATH"], cwd=ROOT, capture_output=True, text=True)
-    if path.returncode or not path.stdout.strip():
-        print(f"FAIL replay: lake env ended with status {path.returncode} and gave no path")
-        return 1
-    settings = {**os.environ, "LEAN_PATH": path.stdout.strip(), "LEAN_NUM_THREADS": "1"}
     lock, failed, passed, begin = threading.Lock(), [], [], time.monotonic()
 
     def replay(name):
         if failed:
             return
         start = time.monotonic()
-        done = subprocess.run(["lean", "--run", "scripts/ReplayOne.lean", name], cwd=ROOT, env=settings,
+        done = subprocess.run(["lean", "--run", "scripts/ReplayOne.lean", name], cwd=ROOT,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
         with lock:
             if done.returncode == 0 and done.stdout == f"accepted {name}\n":
@@ -76,4 +71,10 @@ def main():
 
 
 if __name__ == "__main__":
+    # Let Lake set up all module search paths once for the replay processes.
+    if sys.argv[1:2] != ["--in-lake"]:
+        os.chdir(ROOT)
+        os.execvp("lake", ["lake", "env", "env", "LEAN_NUM_THREADS=1", sys.executable,
+                           "-I", "-B", str(Path(__file__).resolve()), "--in-lake", *sys.argv[1:]])
+    del sys.argv[1]
     sys.exit(main())

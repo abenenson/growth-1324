@@ -1,7 +1,11 @@
-import Growth1324.Lower.ForestTable.Bound
-import Mathlib.Algebra.Order.Floor.Semifield
-import Tests.Paper.MapBelow
-import Tests.Paper.RowCertificate
+module
+
+public import Growth1324.Lower.ForestTable.Bound
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Tests.Paper.MapBelow
+public import Tests.Paper.RowCertificate
+
+@[expose] public section
 
 /-! # The lower bound, the stored table passes its tests
 

@@ -1,5 +1,9 @@
-import Growth1324.Upper.Equations.Residuals
-import Tests.Paper.Upper.WordSums
+module
+
+public import Growth1324.Upper.Equations.Residuals
+public import Tests.Paper.Upper.WordSums
+
+@[expose] public section
 
 /-! # One gap
 

@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeCoefficients.Outputs
+module
+
+public import Growth1324.Lower.TreeCoefficients.Outputs
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients
 open BlockRenewal MaskedJoins PositiveCircuit

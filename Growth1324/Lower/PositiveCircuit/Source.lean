@@ -1,4 +1,8 @@
-import Growth1324.Lower.PositiveCircuit.Geometric
+module
+
+public import Growth1324.Lower.PositiveCircuit.Geometric
+
+@[expose] public section
 
 namespace Growth1324.Lower.PositiveCircuit
 

@@ -1,5 +1,9 @@
-import Tests.Paper.Upper.ForestSurvival
-import Tests.Paper.Upper.States
+module
+
+public import Tests.Paper.Upper.ForestSurvival
+public import Tests.Paper.Upper.States
+
+@[expose] public section
 
 /-! # Survival of rows
 

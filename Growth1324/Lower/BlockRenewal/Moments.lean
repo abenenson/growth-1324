@@ -1,4 +1,8 @@
-import Growth1324.Lower.BlockRenewal.Renewal
+module
+
+public import Growth1324.Lower.BlockRenewal.Renewal
+
+@[expose] public section
 
 /-! Real coordinates and the integer multiplicities of the rank choices.
 Only sums without an a priori finite bound require extended values. -/

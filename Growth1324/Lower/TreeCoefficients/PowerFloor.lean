@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Order.Field.Power
-import Mathlib.Data.Nat.Cast.Order.Field
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Data.Nat.Cast.Order.Field
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Powers rounded down

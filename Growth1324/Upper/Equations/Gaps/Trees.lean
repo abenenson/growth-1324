@@ -1,7 +1,11 @@
-import Growth1324.Upper.Table.Gaps
-import Growth1324.Upper.Table.Shapes
-import Growth1324.Upper.LongNumbers.Operations
-import Growth1324.Upper.Equations.DescentErrors
+module
+
+public import Growth1324.Upper.Table.Gaps
+public import Growth1324.Upper.Table.Shapes
+public import Growth1324.Upper.LongNumbers.Operations
+public import Growth1324.Upper.Equations.DescentErrors
+
+@[expose] public section
 
 /-! # The trees in the programs of the gaps
 

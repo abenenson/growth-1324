@@ -1,4 +1,8 @@
-import Growth1324.Forest.Bundle.Projection
+module
+
+public import Growth1324.Forest.Bundle.Projection
+
+@[expose] public section
 
 /-! Local restrictions and recovery from the three rows alone. -/
 

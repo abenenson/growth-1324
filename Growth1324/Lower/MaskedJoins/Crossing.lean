@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Forest
+module
+
+public import Growth1324.Lower.MaskedJoins.Forest
+
+@[expose] public section
 
 /-! At a Y close, each X ancestor of the next open must have opened
 before any close in this Y subtree. All vertex indices here start at zero. -/

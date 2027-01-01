@@ -1,5 +1,9 @@
-import Growth1324.Lower.ForestTable.Reader
-import Growth1324.Lower.ForestTable.Tests
+module
+
+public import Growth1324.Lower.ForestTable.Reader
+public import Growth1324.Lower.ForestTable.Tests
+
+@[expose] public section
 
 /-!
 # The numbers of the table

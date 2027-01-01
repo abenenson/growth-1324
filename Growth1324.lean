@@ -1,9 +1,11 @@
-import Growth1324.Statement
-import Growth1324.Bounds
-import Growth1324.GrowthRate
-import Growth1324.Shared
-import Growth1324.Upper
-import Growth1324.Lower
+module
+
+public import Growth1324.Statement
+public import Growth1324.Bounds
+public import Growth1324.GrowthRate
+public import Growth1324.Shared
+public import Growth1324.Upper
+public import Growth1324.Lower
 
 /-! # The growth rate of the permutations avoiding 1324
 

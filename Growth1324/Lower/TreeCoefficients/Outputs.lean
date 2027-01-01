@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeCoefficients.Numerator
+module
+
+public import Growth1324.Lower.TreeCoefficients.Numerator
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients.Label
 open BlockRenewal MaskedJoins AlignedTransfer

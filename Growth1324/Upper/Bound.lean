@@ -1,8 +1,12 @@
-import Growth1324.Upper.Entropy
-import Growth1324.Upper.Equations.Gaps.BackwardSteps
-import Growth1324.Upper.Equations.Gaps.Checks
-import Growth1324.Upper.Equations.Meaning.StartEquations
-import Growth1324.Upper.Survival.Step
+module
+
+public import Growth1324.Upper.Entropy
+public import Growth1324.Upper.Equations.Gaps.BackwardSteps
+public import Growth1324.Upper.Equations.Gaps.Checks
+public import Growth1324.Upper.Equations.Meaning.StartEquations
+public import Growth1324.Upper.Survival.Step
+
+@[expose] public section
 
 /-! # The upper bound
 

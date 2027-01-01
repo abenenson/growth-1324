@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Recurrence
+module
+
+public import Growth1324.Lower.MaskedJoins.Recurrence
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open BlockRenewal PositiveCircuit VectorSupport

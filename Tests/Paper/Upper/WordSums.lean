@@ -1,5 +1,9 @@
-import Growth1324.Upper.Survival.Step
-import Tests.Paper.Upper.TotalWeight
+module
+
+public import Growth1324.Upper.Survival.Step
+public import Tests.Paper.Upper.TotalWeight
+
+@[expose] public section
 
 /-! # Sums over words and the values of the library
 

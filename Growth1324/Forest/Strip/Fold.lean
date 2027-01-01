@@ -1,4 +1,8 @@
-import Growth1324.Forest.Strip.Pieces
+module
+
+public import Growth1324.Forest.Strip.Pieces
+
+@[expose] public section
 
 /-! Zero-based cyclic packing. Index D-1 on the join side is the single
 saved stream. At an internal boundary the last real cell contributes its

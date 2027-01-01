@@ -1,5 +1,9 @@
-import Growth1324.Lower.DecoratedStacks
-import Tests.Paper.OneLimit
+module
+
+public import Growth1324.Lower.DecoratedStacks
+public import Tests.Paper.OneLimit
+
+@[expose] public section
 
 /-! # The lower bound, the proposition on weighted chains
 

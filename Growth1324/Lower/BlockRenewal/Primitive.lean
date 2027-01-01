@@ -1,4 +1,8 @@
-import Growth1324.Lower.BlockRenewal.Board
+module
+
+public import Growth1324.Lower.BlockRenewal.Board
+
+@[expose] public section
 
 /-! A restricted test can use all projected tree data. Its application
 obligation concerns only the forbidden nesting in the physical contour. -/

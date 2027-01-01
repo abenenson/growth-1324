@@ -1,5 +1,9 @@
-import Growth1324.Forest.EdgeBound
-import Tests.Paper.OneLimit
+module
+
+public import Growth1324.Forest.EdgeBound
+public import Tests.Paper.OneLimit
+
+@[expose] public section
 
 /-! # The lower bound, the number of partial traces
 

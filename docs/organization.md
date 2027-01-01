@@ -3,6 +3,7 @@
 ```text
 README.md            what is proved, how to read it, how to check it
 CITATION.cff         how to cite the library
+formalization.yaml   project metadata for Palomar
 LICENSE              Apache 2.0
 Growth1324.lean      the one import, without declarations
 Growth1324/          the library
@@ -14,8 +15,8 @@ data/                the list of modules and the two stored tables
 scripts/             check.sh and its parts
 docs/                paper-map.md, organization.md and verification.md
 paper/               the paper, growth-1324.pdf, and its source, growth-1324.tex
-timestamps/          signed evidence of when the release files existed
-.github/             the workflow that runs scripts/check.sh on GitHub
+timestamps/          signed evidence for the files of v2.0.0
+.github/             the Lean checks and a manual Palomar preflight
 ```
 
 ## The library
@@ -51,7 +52,7 @@ The table of the lower bound has 411 coordinates. One injective list names them,
 4. A folder shows at most twelve names. There are five exceptions in the lower bound: `Lower` itself, `Lower/ForestTable`, `Lower/MaskedJoins`, `Lower/RoundedParents` and `Lower/TreeCoefficients`.
 5. No module with declarations has a name that is a prefix of another module's name, except the files in the set `HEADS` of `scripts/check_files.py`. Such a file stands beside the folder of the same name in `Forest` or `Lower`, imports what is in it, and has the last results.
 6. `import Growth1324` loads every module of the library, and the default targets of the lakefile build every module and `Verify`.
-7. A file that begins with `module` uses the module system, and its imports are `public import` unless they only serve its proofs. A file with this keyword cannot import one without it. The module list names the form of each file, and `allowNonModules` in the lakefile lets the others import Mathlib without a warning.
+7. Every tracked Lean file starts with `module`. Public imports make declarations available downstream. The table commands use meta imports for code they run during elaboration. The bodies of the generated numbers are exposed so later modules can compute with them.
 8. Only three files of the library and tests may read another file: the two readers of the tables, and `Verify.lean`, which reads the list of modules.
 
 ## The list of modules
@@ -62,7 +63,7 @@ The table of the lower bound has 411 coordinates. One injective list names them,
 | --- | --- |
 | module | full name |
 | kind | `statement`, `overview`, `proof`, `codec` for reading a stored table, `table` for definitions of stored numbers, `facts` for theorems that the kernel proves about them by calculation |
-| imports | `module` if the file uses the module system, otherwise `plain` |
+| imports | `module` for every file |
 | condition | `supplementary`, or empty |
 
 `supplementary` means that `GrowthRate` does not need the module. It is built and checked like all others. The only one is `Lower.ForestTable.Exchange`. Swapping entries 0 and 1 of the coordinate list makes the claims fail to be closed.
@@ -71,7 +72,7 @@ The table of the lower bound has 411 coordinates. One injective list names them,
 
 Lake builds each module with the options of one library. `Growth1324` takes the modules that no other library names.
 
-- `UpperTable` and `LowerTable` have the modules that read a stored table. Each needs its table as an input, so Lake builds the module again if the table changes.
+- `UpperTable` and `LowerTable` have the modules that read a stored table. Each needs its table as an input, so Lake builds the module again if the table changes. The commands locate the package root from the source file that calls them, `Given.lean` or `Data.lean`. A project that imports the library needs no tables of its own.
 - `LowerTable` and `LowerChecks` set `-DElab.async=false`. Then the proofs of a file are elaborated one after the other, which needs less memory. `Verify.lean` sets this option itself, so that its checks run in order.
 - `Challenge` and `Solution` have the files `Challenge.lean` and `Solution.lean`, which no other module imports. The default targets leave them out.
 - `Tests` has the tests, except two files that Lean has to refuse. See [`Tests/README.md`](../Tests/README.md).

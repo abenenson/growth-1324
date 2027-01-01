@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Encoding
+module
+
+public import Growth1324.Lower.RoundedParents.Encoding
+
+@[expose] public section
 
 /-! Recover the compressed event and the two cuts around its homogeneous run. -/
 namespace Growth1324.Lower.RoundedParents

@@ -1,4 +1,8 @@
-import Growth1324.Forest.Cuts.Bars
+module
+
+public import Growth1324.Forest.Cuts.Bars
+
+@[expose] public section
 
 /-! # Encoding one edge of the path
 

@@ -1,5 +1,9 @@
-import Growth1324.Lower.PositiveCircuit.Evaluation
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import Growth1324.Lower.PositiveCircuit.Evaluation
+public import Mathlib.Algebra.Ring.GeomSum
+
+@[expose] public section
 
 namespace Growth1324.Lower.PositiveCircuit
 

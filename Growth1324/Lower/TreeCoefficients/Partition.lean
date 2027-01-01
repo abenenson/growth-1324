@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeCoefficients.Rule
+module
+
+public import Growth1324.Lower.TreeCoefficients.Rule
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients
 open TreeGaps RoundedParents Finset

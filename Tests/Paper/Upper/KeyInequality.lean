@@ -1,5 +1,9 @@
-import Growth1324.Upper.Bound
-import Tests.Paper.Upper.LegalWords
+module
+
+public import Growth1324.Upper.Bound
+public import Tests.Paper.Upper.LegalWords
+
+@[expose] public section
 
 /-! # The key inequality
 

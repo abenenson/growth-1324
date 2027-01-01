@@ -1,4 +1,8 @@
-import Growth1324.Forest.RowLaw.Starts
+module
+
+public import Growth1324.Forest.RowLaw.Starts
+
+@[expose] public section
 
 /-! # Occurrences in the finite row
 

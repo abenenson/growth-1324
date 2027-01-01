@@ -1,4 +1,8 @@
-import Growth1324.Lower.BlockRenewal.Assembly
+module
+
+public import Growth1324.Lower.BlockRenewal.Assembly
+
+@[expose] public section
 
 /-! Renewal uses the fiber of concatenation. In the stack recursion one
 first fixes the physical destination and shuffle, then sums over the

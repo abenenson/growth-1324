@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeGaps
+module
+
+public import Growth1324.Lower.TreeGaps
+
+@[expose] public section
 
 /-! # The lower bound, the lemma on free cuts and gaps
 

@@ -1,6 +1,10 @@
-import Growth1324.Forest.StationaryLower.Condition
-import Growth1324.Forest.StationaryLower.Rate
-import Growth1324.Forest.ProjectedEntropy
+module
+
+public import Growth1324.Forest.StationaryLower.Condition
+public import Growth1324.Forest.StationaryLower.Rate
+public import Growth1324.Forest.ProjectedEntropy
+
+@[expose] public section
 
 /-! # A matching stationary law from complete blocks -/
 

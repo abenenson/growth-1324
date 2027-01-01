@@ -1,4 +1,8 @@
-import Growth1324.Forest.Strip.Rate
+module
+
+public import Growth1324.Forest.Strip.Rate
+
+@[expose] public section
 
 /-!
 # Greedy strip count and ordinary growth

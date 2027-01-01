@@ -1,5 +1,9 @@
-import Tests.Paper.ShapeSums
-import Growth1324.Lower.MaskedJoins.Recurrence
+module
+
+public import Tests.Paper.ShapeSums
+public import Growth1324.Lower.MaskedJoins.Recurrence
+
+@[expose] public section
 
 /-! # The lower bound, the columns of the sum over primitive words
 

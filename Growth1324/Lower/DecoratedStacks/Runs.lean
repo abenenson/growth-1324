@@ -1,4 +1,8 @@
-import Growth1324.Lower.DecoratedStacks.Painting
+module
+
+public import Growth1324.Lower.DecoratedStacks.Painting
+
+@[expose] public section
 
 /-! Factor at the first positive simultaneous boundary and repeat. -/
 namespace Growth1324.Lower.DecoratedStacks

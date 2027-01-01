@@ -1,4 +1,8 @@
-import Growth1324.Forest.Plot.Split
+module
+
+public import Growth1324.Forest.Plot.Split
+
+@[expose] public section
 
 /-! Each comparison is strict matched containment. The two Y ranks name
 closes, inner first. The two X ranks name opens, outer first. -/

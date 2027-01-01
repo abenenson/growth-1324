@@ -1,5 +1,9 @@
-import Growth1324.Lower.ProductRows.Telescope
-import Growth1324.Lower.IntegerSplit
+module
+
+public import Growth1324.Lower.ProductRows.Telescope
+public import Growth1324.Lower.IntegerSplit
+
+@[expose] public section
 
 /-!
 # No supersolution satisfying the coordinate lower bound

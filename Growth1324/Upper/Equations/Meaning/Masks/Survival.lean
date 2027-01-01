@@ -1,4 +1,8 @@
-import Growth1324.Upper.Equations.Meaning.Prices
+module
+
+public import Growth1324.Upper.Equations.Meaning.Prices
+
+@[expose] public section
 
 /-! # The masks for survival and for the prices
 

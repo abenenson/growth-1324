@@ -1,4 +1,8 @@
-import Growth1324.Lower.BlockRenewal
+module
+
+public import Growth1324.Lower.BlockRenewal
+
+@[expose] public section
 
 /-! Joint readings on one forest. Internal suffixes need no support condition.
 Only the outer two lists will be required to be actual library indices. -/

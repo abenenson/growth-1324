@@ -1,4 +1,8 @@
-import Growth1324.Lower.AlignedTransfer.Cut
+module
+
+public import Growth1324.Lower.AlignedTransfer.Cut
+
+@[expose] public section
 
 /-! Finite recursion on raw suffixes, with the support check at the outer boundary. -/
 namespace Growth1324.Lower.AlignedTransfer

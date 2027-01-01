@@ -1,4 +1,8 @@
-import Growth1324.Lower.IntegerSplit.Balance
+module
+
+public import Growth1324.Lower.IntegerSplit.Balance
+
+@[expose] public section
 
 /-!
 # Integer splitting certificates

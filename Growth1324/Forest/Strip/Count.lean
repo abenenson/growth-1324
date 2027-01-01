@@ -1,5 +1,9 @@
-import Growth1324.Forest.Strip.Decode
-import Mathlib.Algebra.Order.Floor.Div
+module
+
+public import Growth1324.Forest.Strip.Decode
+public import Mathlib.Algebra.Order.Floor.Div
+
+@[expose] public section
 
 /-! The finite code uses one start, one positive first size, one bounded
 string, and the prescribed number of pieces. Padding the string on the

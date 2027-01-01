@@ -1,5 +1,9 @@
-import Growth1324.Upper.Entropy
-import Growth1324.Upper.Survival.Words
+module
+
+public import Growth1324.Upper.Entropy
+public import Growth1324.Upper.Survival.Words
+
+@[expose] public section
 
 /-! # Legal words as the paper defines them
 

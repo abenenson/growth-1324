@@ -1,4 +1,8 @@
-import Growth1324.Upper.Equations.Meaning.Moves
+module
+
+public import Growth1324.Upper.Equations.Meaning.Moves
+
+@[expose] public section
 
 /-! # Moves under a new first root
 

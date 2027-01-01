@@ -1,4 +1,8 @@
-import Growth1324.Upper.Equations.Gaps.Programs
+module
+
+public import Growth1324.Upper.Equations.Gaps.Programs
+
+@[expose] public section
 
 /-! # The equations of the seven gaps
 

@@ -1,4 +1,8 @@
-import Growth1324.Forest.ProjectedEntropy.Limit
+module
+
+public import Growth1324.Forest.ProjectedEntropy.Limit
+
+@[expose] public section
 
 /-! Recovering projected blocks from their lengths. Conditional
 subadditivity is proved by testing against the product of the individual

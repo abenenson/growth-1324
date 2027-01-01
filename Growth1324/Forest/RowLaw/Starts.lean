@@ -1,4 +1,8 @@
-import Growth1324.Forest.RowLaw.Domain
+module
+
+public import Growth1324.Forest.RowLaw.Domain
+
+@[expose] public section
 
 /-! # Starts with continuation
 

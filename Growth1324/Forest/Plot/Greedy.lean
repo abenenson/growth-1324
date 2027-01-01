@@ -1,4 +1,8 @@
-import Growth1324.Forest.Plot.Profile
+module
+
+public import Growth1324.Forest.Plot.Profile
+
+@[expose] public section
 
 /-! The first excluded downward rank completes a 213. After transposing
 the remainder the same certificate controls the end of the join. -/

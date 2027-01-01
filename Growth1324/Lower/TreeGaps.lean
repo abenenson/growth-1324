@@ -1,5 +1,9 @@
-import Growth1324.Lower.TreeGaps.Count
-import Mathlib.Basic.Real.Basic
+module
+
+public import Growth1324.Lower.TreeGaps.Count
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 /-! Products of normalized weights for complete forest joins. -/
 namespace Growth1324.Lower.TreeGaps

@@ -1,7 +1,11 @@
-import Growth1324.Lower.ProductRows.Check
-import Growth1324.Lower.ProductRows.Packed
-import Mathlib.Algebra.Order.Ring.Nat
-import Mathlib.Tactic.Linarith
+module
+
+public import Growth1324.Lower.ProductRows.Check
+public import Growth1324.Lower.ProductRows.Packed
+public import Mathlib.Algebra.Order.Ring.Nat
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # What the tests compute

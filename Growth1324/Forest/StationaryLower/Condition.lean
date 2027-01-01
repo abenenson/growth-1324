@@ -1,4 +1,8 @@
-import Growth1324.Forest.StationaryLower.Support
+module
+
+public import Growth1324.Forest.StationaryLower.Support
+
+@[expose] public section
 
 /-! # Conditioning on a retained origin
 

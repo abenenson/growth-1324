@@ -1,5 +1,9 @@
-import Growth1324.Forest.StationaryLower.Prefix
-import Growth1324.Forest.ProjectedEntropy.Pool
+module
+
+public import Growth1324.Forest.StationaryLower.Prefix
+public import Growth1324.Forest.ProjectedEntropy.Pool
+
+@[expose] public section
 
 /-! # Entropy rate at a uniform phase -/
 

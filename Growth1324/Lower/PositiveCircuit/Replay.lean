@@ -1,5 +1,9 @@
-import Growth1324.Lower.PositiveCircuit.Layout
-import Mathlib.Data.Rat.Defs
+module
+
+public import Growth1324.Lower.PositiveCircuit.Layout
+public import Mathlib.Data.Rat.Defs
+
+@[expose] public section
 
 namespace Growth1324.Lower.PositiveCircuit
 

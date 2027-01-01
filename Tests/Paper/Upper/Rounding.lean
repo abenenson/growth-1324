@@ -1,4 +1,8 @@
-import Growth1324.Upper.Equations.Gaps.BackwardSteps
+module
+
+public import Growth1324.Upper.Equations.Gaps.BackwardSteps
+
+@[expose] public section
 
 /-! # Rounded values
 

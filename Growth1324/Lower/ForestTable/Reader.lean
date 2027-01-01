@@ -1,6 +1,10 @@
-import Growth1324.Lower.ForestTable.Codes
-import Lean.Elab.Term
-import Std.Data.HashMap
+module
+
+public import Growth1324.Lower.ForestTable.Codes
+public meta import Lean.Elab.Term
+public meta import Std.Data.HashMap
+
+public meta section
 
 /-!
 # Reading the table at compile time
@@ -444,9 +448,9 @@ def build (r : Raw) : HashMap String Expr := Id.run do
 initialize cache : IO.Ref (Option (HashMap String Expr)) ← IO.mkRef none
 
 /-- The terms of the table. The file is read once for each module. -/
-def terms : IO (HashMap String Expr) := do
+def terms (root : System.FilePath := ".") : IO (HashMap String Expr) := do
   if let some x ← cache.get then return x
-  let table ← IO.ofExcept (integers (← IO.FS.readBinFile path))
+  let table ← IO.ofExcept (integers (← IO.FS.readBinFile (root / path)))
   let (r, _) ← IO.ofExcept ((raw.run 0).run table)
   let x := build r
   cache.set (some x)
@@ -454,7 +458,8 @@ def terms : IO (HashMap String Expr) := do
 
 /-- The number or the tree with this name, computed from the file. -/
 elab "table% " name:str : term => do
-  let some x := (← terms)[name.getString]? | throwError "the table has no part {name.getString}"
+  let dir := (System.FilePath.mk (← getFileName)).parent.getD "."
+  let some x := (← terms (dir / "../../.."))[name.getString]? | throwError "the table has no part {name.getString}"
   return x
 
 end Growth1324.Lower.ForestTable.Reader

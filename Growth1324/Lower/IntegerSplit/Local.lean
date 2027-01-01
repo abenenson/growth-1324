@@ -1,8 +1,12 @@
-import Growth1324.Lower.PositiveCircuit
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Growth1324.Lower.PositiveCircuit
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! Local inequalities for the reverse pass. -/
 namespace Growth1324.Lower.IntegerSplit

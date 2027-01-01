@@ -1,4 +1,8 @@
-import Tests.Paper.BlockStates
+module
+
+public import Tests.Paper.BlockStates
+
+@[expose] public section
 
 /-! # The lower bound, the step on vectors and its iterates -/
 

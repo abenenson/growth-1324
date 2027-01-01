@@ -1,4 +1,8 @@
-import Growth1324.Forest.ReflectedEdge.Sampling
+module
+
+public import Growth1324.Forest.ReflectedEdge.Sampling
+
+@[expose] public section
 
 /-!
 # Two rows with a common marginal law

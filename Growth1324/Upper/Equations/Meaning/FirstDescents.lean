@@ -1,5 +1,9 @@
-import Growth1324.Upper.Equations.Meaning.Climb
-import Growth1324.Upper.Equations.Meaning.Slots
+module
+
+public import Growth1324.Upper.Equations.Meaning.Climb
+public import Growth1324.Upper.Equations.Meaning.Slots
+
+@[expose] public section
 
 /-! # What the tests of the first descents say
 

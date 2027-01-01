@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Reflect
+module
+
+public import Growth1324.Lower.RoundedParents.Reflect
+
+@[expose] public section
 
 /-! Postorder masks are supplied in original close order. -/
 namespace Growth1324.Lower.RoundedParents

@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Project
+module
+
+public import Growth1324.Lower.RoundedParents.Project
+
+@[expose] public section
 
 /-! Reflection acts on the whole contour, reversing each sibling list. -/
 namespace Growth1324.Lower.RoundedParents

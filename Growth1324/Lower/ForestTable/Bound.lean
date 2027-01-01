@@ -1,7 +1,11 @@
-import Growth1324.Bounds
-import Growth1324.Lower.ForestTable.Packet
-import Growth1324.Lower.PositiveCircuit.Geometric
-import Growth1324.Lower.TreeCoefficients.PowerFloor
+module
+
+public import Growth1324.Bounds
+public import Growth1324.Lower.ForestTable.Packet
+public import Growth1324.Lower.PositiveCircuit.Geometric
+public import Growth1324.Lower.TreeCoefficients.PowerFloor
+
+@[expose] public section
 
 /-!
 # The lower bound from the table

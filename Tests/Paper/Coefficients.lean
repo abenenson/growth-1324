@@ -1,5 +1,9 @@
-import Tests.Paper.SplitProjections
-import Growth1324.Lower.TreeCoefficients.Recurrence
+module
+
+public import Tests.Paper.SplitProjections
+public import Growth1324.Lower.TreeCoefficients.Recurrence
+
+@[expose] public section
 
 /-! # The lower bound, the recursion for the coefficients
 

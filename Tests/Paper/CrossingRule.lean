@@ -1,4 +1,8 @@
-import Growth1324.Statement
+module
+
+public import Growth1324.Statement
+
+@[expose] public section
 
 /-! # Cells and columns, the crossing rule
 

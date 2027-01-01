@@ -1,5 +1,7 @@
-import Growth1324.Lower.ForestTable.Bound
-import Growth1324.Lower.ForestTable.Exchange
+module
+
+public import Growth1324.Lower.ForestTable.Bound
+public import Growth1324.Lower.ForestTable.Exchange
 
 /-! # The lower bound
 

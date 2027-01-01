@@ -1,5 +1,9 @@
-import Growth1324.Lower.DecoratedStacks.Top
-import Growth1324.Lower.DecoratedStacks.Matches
+module
+
+public import Growth1324.Lower.DecoratedStacks.Top
+public import Growth1324.Lower.DecoratedStacks.Matches
+
+@[expose] public section
 
 /-!
 # Decorated stacks at fixed height

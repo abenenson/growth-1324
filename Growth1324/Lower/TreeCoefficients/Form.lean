@@ -1,5 +1,9 @@
-import Growth1324.Lower.ProductRows.Sheet
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Growth1324.Lower.ProductRows.Sheet
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 /-!
 # Sums of monomials

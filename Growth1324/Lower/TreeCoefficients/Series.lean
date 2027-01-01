@@ -1,5 +1,9 @@
-import Growth1324.Lower.TreeCoefficients.Mass
-import Growth1324.Lower.TreeCoefficients.Lowering
+module
+
+public import Growth1324.Lower.TreeCoefficients.Mass
+public import Growth1324.Lower.TreeCoefficients.Lowering
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients
 open TreeGaps RoundedParents Finset

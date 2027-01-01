@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Expansion
+module
+
+public import Growth1324.Lower.RoundedParents.Expansion
+
+@[expose] public section
 
 /-! A selection records the original tree and the whole composition.
 Projection is computed before grouping by the resulting shape. -/

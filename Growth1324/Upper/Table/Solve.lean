@@ -1,4 +1,8 @@
-import Growth1324.Upper.Table.Layout
+module
+
+public import Growth1324.Upper.Table.Layout
+
+@[expose] public section
 
 /-! # The numbers that the checks receive
 

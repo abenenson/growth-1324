@@ -1,6 +1,10 @@
-import Growth1324.Forest.Strip
-import Growth1324.Shared.Radius
-import Growth1324.Statement
+module
+
+public import Growth1324.Forest.Strip
+public import Growth1324.Shared.Radius
+public import Growth1324.Statement
+
+@[expose] public section
 
 /-! # The growth rate from a lower and an upper bound
 

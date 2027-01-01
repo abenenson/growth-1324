@@ -1,5 +1,9 @@
-import Mathlib.Data.List.Basic
-import Mathlib.Data.List.Lex
+module
+
+public import Mathlib.Data.List.Basic
+public import Mathlib.Data.List.Lex
+
+@[expose] public section
 
 /-!
 # Finite path traces

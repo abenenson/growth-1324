@@ -1,7 +1,11 @@
-import Growth1324.Forest.Strip.Skew
-import Mathlib.Analysis.Subadditive
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.LiminfLimsup
+module
+
+public import Growth1324.Forest.Strip.Skew
+public import Mathlib.Analysis.Subadditive
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Order.LiminfLimsup
+
+@[expose] public section
 
 /-! After taking logs, the header and both rounding errors contribute
 at most a constant plus log n. This also bounds the normalized logarithms

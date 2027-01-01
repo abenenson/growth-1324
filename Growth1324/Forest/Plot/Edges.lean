@@ -1,4 +1,8 @@
-import Growth1324.Forest.Plot.Greedy
+module
+
+public import Growth1324.Forest.Plot.Greedy
+
+@[expose] public section
 
 /-! Pointwise tests on the actual finite edges. -/
 

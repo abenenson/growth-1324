@@ -1,5 +1,9 @@
-import Growth1324.Forest.ReflectedEdge
-import Growth1324.Forest.Strip
+module
+
+public import Growth1324.Forest.ReflectedEdge
+public import Growth1324.Forest.Strip
+
+@[expose] public section
 
 /-!
 # Finite continuations with a prescribed first word

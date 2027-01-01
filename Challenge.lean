@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Fintype.Perm
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.SetTheory.Cardinal.Finite
+
+public section
 
 /-! The comparator uses this statement alone. The proof in Solution.lean is checked separately. -/
 

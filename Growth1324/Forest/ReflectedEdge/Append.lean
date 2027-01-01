@@ -1,4 +1,8 @@
-import Growth1324.Forest.Cuts
+module
+
+public import Growth1324.Forest.Cuts
+
+@[expose] public section
 
 /-! Localizing witnesses in concatenations of partial contours. -/
 namespace Growth1324.Forest.ReflectedEdge

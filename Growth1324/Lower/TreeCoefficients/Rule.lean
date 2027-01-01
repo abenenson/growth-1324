@@ -1,5 +1,9 @@
-import Growth1324.Lower.TreeCoefficients.Series
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
+module
+
+public import Growth1324.Lower.TreeCoefficients.Series
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients
 open TreeGaps RoundedParents

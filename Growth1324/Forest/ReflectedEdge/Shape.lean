@@ -1,5 +1,9 @@
-import Growth1324.Forest.ReflectedEdge.Reflection
-import Growth1324.Forest.Entropy
+module
+
+public import Growth1324.Forest.ReflectedEdge.Reflection
+public import Growth1324.Forest.Entropy
+
+@[expose] public section
 
 /-! A suffix of independently chosen edges. The first row includes the cell
 at the lower endpoint, while the second still lacks that cell. -/

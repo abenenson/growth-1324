@@ -1,5 +1,9 @@
-import Growth1324.Lower.TreeCoefficients.LowerRecipe
-import Growth1324.Lower.TreeCoefficients.Form
+module
+
+public import Growth1324.Lower.TreeCoefficients.LowerRecipe
+public import Growth1324.Lower.TreeCoefficients.Form
+
+@[expose] public section
 
 /-!
 # Claims: which address stands for which task

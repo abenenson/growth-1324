@@ -1,5 +1,9 @@
-import Mathlib.Data.Nat.Notation
-import Mathlib.Data.Int.Notation
+module
+
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Data.Int.Notation
+
+@[expose] public section
 
 /-!
 # The tests of a stored certificate

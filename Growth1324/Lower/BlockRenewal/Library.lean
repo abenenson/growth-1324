@@ -1,5 +1,9 @@
-import Growth1324.Lower.BlockRenewal.Cuts
-import Mathlib.Data.Set.Finite.Lattice
+module
+
+public import Growth1324.Lower.BlockRenewal.Cuts
+public import Mathlib.Data.Set.Finite.Lattice
+
+@[expose] public section
 
 /-! A statistic is evaluated on a true tree and a composition of its order.
 It need not be injective. The same true alphabet is used on both sides. -/

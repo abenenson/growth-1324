@@ -1,4 +1,8 @@
-import Growth1324.Forest.Strip.Tracks
+module
+
+public import Growth1324.Forest.Strip.Tracks
+
+@[expose] public section
 
 /-! A simultaneous order for prescribed two-row words. Insert a new row
 into gaps of the last row. Earlier two-row orders are preserved verbatim. -/

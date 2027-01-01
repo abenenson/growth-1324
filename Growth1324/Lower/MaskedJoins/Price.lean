@@ -1,5 +1,9 @@
-import Growth1324.Lower.MaskedJoins.Gaps
-import Growth1324.Lower.VectorSupport
+module
+
+public import Growth1324.Lower.MaskedJoins.Gaps
+public import Growth1324.Lower.VectorSupport
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open Growth1324.Forest.Trace TreeGaps BlockRenewal VectorSupport

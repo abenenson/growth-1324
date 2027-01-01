@@ -1,4 +1,8 @@
-import Growth1324.Lower.AlignedTransfer
+module
+
+public import Growth1324.Lower.AlignedTransfer
+
+@[expose] public section
 
 /-!
 # Finite steps at the endpoint

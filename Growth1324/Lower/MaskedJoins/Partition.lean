@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Choices
+module
+
+public import Growth1324.Lower.MaskedJoins.Choices
+
+@[expose] public section
 
 /-! Local partition at the first root close. The quota refers only to
 active trees. A preceding close can pay for the first required open. -/

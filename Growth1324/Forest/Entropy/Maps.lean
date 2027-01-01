@@ -1,4 +1,8 @@
-import Growth1324.Forest.Entropy.Finite
+module
+
+public import Growth1324.Forest.Entropy.Finite
+
+@[expose] public section
 
 /-! Conditioning, finite mixtures and deterministic images. -/
 

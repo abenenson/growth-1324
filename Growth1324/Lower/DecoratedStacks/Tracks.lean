@@ -1,5 +1,9 @@
-import Growth1324.Lower.DecoratedStacks.Runs
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Growth1324.Lower.DecoratedStacks.Runs
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! A chain of h edges starts at F and ends at the empty row. Thus a
 complete height H stack is a chain of H+1 edges starting at the empty row. -/

@@ -1,4 +1,8 @@
-import Growth1324.Forest.Cuts.Path
+module
+
+public import Growth1324.Forest.Cuts.Path
+
+@[expose] public section
 
 /-!
 # From partial traces to paths of prefix words

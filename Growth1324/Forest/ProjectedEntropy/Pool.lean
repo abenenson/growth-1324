@@ -1,4 +1,8 @@
-import Growth1324.Forest.ProjectedEntropy.Windows
+module
+
+public import Growth1324.Forest.ProjectedEntropy.Windows
+
+@[expose] public section
 
 /-! Pool the internal windows of many consecutive projected blocks.
 Test the count vector against a fixed loss, with no sample normalization. -/

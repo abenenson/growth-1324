@@ -1,4 +1,8 @@
-import Growth1324.Upper.Equations.Meaning.Climb
+module
+
+public import Growth1324.Upper.Equations.Meaning.Climb
+
+@[expose] public section
 
 /-! # The masks for one size of forests
 

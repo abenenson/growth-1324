@@ -1,4 +1,8 @@
-import Growth1324.Forest.Plot.Crossing
+module
+
+public import Growth1324.Forest.Plot.Crossing
+
+@[expose] public section
 
 /-! Profiles use the exact finite path projections, including at width zero.
 The empty word outside the path and the final all-X shuffle are computed,

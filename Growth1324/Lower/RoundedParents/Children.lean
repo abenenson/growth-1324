@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Factors
+module
+
+public import Growth1324.Lower.RoundedParents.Factors
+
+@[expose] public section
 
 /-! Removing the compulsory root bit leaves a completely arbitrary mask
 on the ordered child forest, including the possibility of deleting all roots. -/

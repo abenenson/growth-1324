@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeCoefficients.Prefix
+module
+
+public import Growth1324.Lower.TreeCoefficients.Prefix
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients
 open TreeGaps RoundedParents Growth1324.Forest.Trace

@@ -5,8 +5,6 @@ keywords = ["combinatorics", "permutation patterns"]
 defaultTargets = ["Growth1324", "Verify"]
 # Also on the command line, where a build log shows it.
 moreLeanArgs = ["-DautoImplicit=false"]
-# Some files of the library have no `module` keyword. With this setting they import Mathlib without a warning.
-allowNonModules = true
 
 [leanOptions]
 autoImplicit = false

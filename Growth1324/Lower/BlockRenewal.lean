@@ -1,5 +1,9 @@
-import Growth1324.Lower.BlockRenewal.Moments
-import Growth1324.Lower.BlockRenewal.Contacts
+module
+
+public import Growth1324.Lower.BlockRenewal.Moments
+public import Growth1324.Lower.BlockRenewal.Contacts
+
+@[expose] public section
 
 /-!
 # Positive block renewal

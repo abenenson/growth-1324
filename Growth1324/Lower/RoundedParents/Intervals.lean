@@ -1,5 +1,9 @@
-import Growth1324.Lower.RoundedParents.Roots
-import Growth1324.Lower.MaskedJoins
+module
+
+public import Growth1324.Lower.RoundedParents.Roots
+public import Growth1324.Lower.MaskedJoins
+
+@[expose] public section
 
 /-! The open interval cannot end while its intermediate parents still lie inside. -/
 namespace Growth1324.Lower.RoundedParents

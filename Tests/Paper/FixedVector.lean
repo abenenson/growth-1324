@@ -1,5 +1,9 @@
-import Tests.Paper.ShapeTransfer
-import Tests.Paper.TreeLimit
+module
+
+public import Tests.Paper.ShapeTransfer
+public import Tests.Paper.TreeLimit
+
+@[expose] public section
 
 /-! # The lower bound, a fixed vector of Φ for the coefficients τ_p
 

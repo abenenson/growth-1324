@@ -1,4 +1,8 @@
-import Growth1324.Upper.Table.Commands
+module
+
+public import Growth1324.Upper.Table.Commands
+
+@[expose] public section
 
 /-! # The table
 

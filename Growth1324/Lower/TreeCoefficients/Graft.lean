@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents
+module
+
+public import Growth1324.Lower.RoundedParents
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients
 open TreeGaps RoundedParents

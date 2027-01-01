@@ -1,9 +1,13 @@
-import Growth1324.Forest.Cuts.Edge
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Finset.Max
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.List.OfFn
+module
+
+public import Growth1324.Forest.Cuts.Edge
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.List.OfFn
+
+@[expose] public section
 
 /-! The finite set lives on the original numbered tracks. No balance,
 extension or occurrence assumption enters membership. -/

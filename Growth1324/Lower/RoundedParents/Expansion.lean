@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Events
+module
+
+public import Growth1324.Lower.RoundedParents.Events
+
+@[expose] public section
 
 /-! A violation of the true guard yields a violation of the compressed guard.
 The two strict interval witnesses are transported independently. -/

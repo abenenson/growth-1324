@@ -1,4 +1,8 @@
-import Tests.Paper.Coefficients
+module
+
+public import Tests.Paper.Coefficients
+
+@[expose] public section
 
 /-! # The lower bound, rational lower values for the coefficients
 

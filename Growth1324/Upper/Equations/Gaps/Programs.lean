@@ -1,6 +1,11 @@
-import Growth1324.Upper.Equations.Gaps.Errors
-import Growth1324.Upper.Equations.Gaps.Trees
-import Growth1324.Upper.Equations.Stored
+module
+
+public import Growth1324.Upper.Equations.Gaps.Errors
+public import Growth1324.Upper.Equations.Gaps.Trees
+public import Growth1324.Upper.Equations.Stored
+import Mathlib.Data.Nat.Bitwise
+
+@[expose] public section
 
 /-! # The programs of the gaps, field by field
 

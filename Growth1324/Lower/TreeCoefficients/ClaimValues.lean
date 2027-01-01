@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeCoefficients.Claims
+module
+
+public import Growth1324.Lower.TreeCoefficients.Claims
+
+@[expose] public section
 
 /-!
 # The claimed forms have lower values

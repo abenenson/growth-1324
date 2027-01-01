@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Closes
+module
+
+public import Growth1324.Lower.RoundedParents.Closes
+
+@[expose] public section
 
 /-! A retained root separates adjacent projections. -/
 namespace Growth1324.Lower.RoundedParents

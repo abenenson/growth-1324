@@ -1,4 +1,8 @@
-import Growth1324.Lower.DecoratedStacks.Painting
+module
+
+public import Growth1324.Lower.DecoratedStacks.Painting
+
+@[expose] public section
 
 /-! Transport of individual matched endpoints. The map on natural numbers
 is used only on letter positions, with an increasing extension past the end. -/

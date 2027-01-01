@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeCoefficients.Labels
+module
+
+public import Growth1324.Lower.TreeCoefficients.Labels
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients
 open BlockRenewal MaskedJoins MaskedJoins.ReadingMap TreeGaps

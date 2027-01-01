@@ -1,5 +1,9 @@
-import Growth1324.Lower.MaskedJoins.Cut
-import Mathlib.Data.List.Induction
+module
+
+public import Growth1324.Lower.MaskedJoins.Cut
+public import Mathlib.Data.List.Induction
+
+@[expose] public section
 
 /-! Contacts in an interval before a terminal Y. The entering flag of the
 X scan says whether the preceding letter was Y. -/

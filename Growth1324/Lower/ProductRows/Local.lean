@@ -1,4 +1,8 @@
-import Growth1324.Lower.IntegerSplit.Local
+module
+
+public import Growth1324.Lower.IntegerSplit.Local
+
+@[expose] public section
 
 /-!
 # The inequality of one row

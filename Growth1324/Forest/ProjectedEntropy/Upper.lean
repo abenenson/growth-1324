@@ -1,4 +1,8 @@
-import Growth1324.Forest.ProjectedEntropy.Prefix
+module
+
+public import Growth1324.Forest.ProjectedEntropy.Prefix
+
+@[expose] public section
 
 /-! A backward code. Each full window pays for its first letter given
 the remaining letters. The last short suffix is given literally. -/

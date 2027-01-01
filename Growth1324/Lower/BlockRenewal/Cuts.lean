@@ -1,4 +1,8 @@
-import Growth1324.Lower.BlockRenewal.Runs
+module
+
+public import Growth1324.Lower.BlockRenewal.Runs
+
+@[expose] public section
 
 /-! Use tree ends on both sides for the weight, but Y block ends for
 renewal. Both tests pull back through the very same expansion. -/

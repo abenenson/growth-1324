@@ -1,5 +1,9 @@
-import Growth1324.Forest.ReflectedEdge.Information
-import Growth1324.Forest.RowLaw.Base
+module
+
+public import Growth1324.Forest.ReflectedEdge.Information
+public import Growth1324.Forest.RowLaw.Base
+
+@[expose] public section
 
 /-! # Independent blocks as a fixed point on prefix laws -/
 

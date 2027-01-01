@@ -1,5 +1,9 @@
-import Growth1324.Forest.Trace.Path
-import Mathlib.Data.List.TakeDrop
+module
+
+public import Growth1324.Forest.Trace.Path
+public import Mathlib.Data.List.TakeDrop
+
+@[expose] public section
 
 /-!
 # Matching in a partial contour

@@ -1,5 +1,9 @@
-import Growth1324.Forest.Strip
-import Growth1324.Shared.Radius
+module
+
+public import Growth1324.Forest.Strip
+public import Growth1324.Shared.Radius
+
+@[expose] public section
 
 /-! # The lower and the upper bound are about the same number L -/
 

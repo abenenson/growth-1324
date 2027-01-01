@@ -1,5 +1,9 @@
-import Growth1324.Lower.TreeCoefficients.Program
-import Growth1324.Lower.IntegerSplit
+module
+
+public import Growth1324.Lower.TreeCoefficients.Program
+public import Growth1324.Lower.IntegerSplit
+
+@[expose] public section
 
 namespace Growth1324.Lower.TreeCoefficients
 open BlockRenewal MaskedJoins PositiveCircuit TreeGaps RoundedParents

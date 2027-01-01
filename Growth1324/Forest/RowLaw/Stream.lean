@@ -1,4 +1,8 @@
-import Growth1324.Forest.RowLaw.Base
+module
+
+public import Growth1324.Forest.RowLaw.Base
+
+@[expose] public section
 
 /-! # Deleting the other row
 

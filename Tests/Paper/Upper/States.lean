@@ -1,6 +1,10 @@
-import Growth1324.Upper.Equations.Descents
-import Growth1324.Upper.Survival.Values
-import Tests.Paper.Upper.LegalWords
+module
+
+public import Growth1324.Upper.Equations.Descents
+public import Growth1324.Upper.Survival.Values
+public import Tests.Paper.Upper.LegalWords
+
+@[expose] public section
 
 /-! # The states of the reader
 

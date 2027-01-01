@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Skip
+module
+
+public import Growth1324.Lower.MaskedJoins.Skip
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins.ReadingMap
 open Growth1324.Forest.Trace TreeGaps BlockRenewal

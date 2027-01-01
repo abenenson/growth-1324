@@ -1,5 +1,9 @@
-import Growth1324.Forest.StationaryLower
-import Growth1324.Upper.Reader
+module
+
+public import Growth1324.Forest.StationaryLower
+public import Growth1324.Upper.Reader
+
+@[expose] public section
 
 /-! # The entropy step
 

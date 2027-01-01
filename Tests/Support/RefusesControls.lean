@@ -1,5 +1,9 @@
-import Lean.Elab.Tactic.BuiltinTactic
-import Tests.Support.Refuses
+module
+
+public import Lean.Elab.Tactic.BuiltinTactic
+public import Tests.Support.Refuses
+
+@[expose] public section
 
 /-! # Controls for `refuses`
 

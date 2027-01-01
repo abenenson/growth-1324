@@ -1,5 +1,9 @@
-import Growth1324.Lower.MaskedJoins.Entry
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Growth1324.Lower.MaskedJoins.Entry
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 /-! Finite sums over distinct child shuffles and first-close branches.
 Weights can later be instantiated separately for each transition entry. -/

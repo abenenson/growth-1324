@@ -1,5 +1,9 @@
-import Growth1324.Forest.EdgeBound
-import Growth1324.Forest.ProjectedEntropy
+module
+
+public import Growth1324.Forest.EdgeBound
+public import Growth1324.Forest.ProjectedEntropy
+
+@[expose] public section
 
 /-! # Complete pairs approaching the growth rate -/
 

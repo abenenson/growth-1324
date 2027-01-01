@@ -1,4 +1,8 @@
-import Growth1324.Lower.RoundedParents.Selections
+module
+
+public import Growth1324.Lower.RoundedParents.Selections
+
+@[expose] public section
 
 /-! Only the true alphabet varies. All nonempty projected forests within
 the order cap are supported, independently of the finite sample. -/

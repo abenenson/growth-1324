@@ -1,4 +1,8 @@
-import Growth1324.Upper.Equations.Meaning.Moves
+module
+
+public import Growth1324.Upper.Equations.Meaning.Moves
+
+@[expose] public section
 
 /-! # Where the products of the cuts stand
 

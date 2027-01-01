@@ -1,4 +1,8 @@
-import Growth1324.Upper.Table.Ranges
+module
+
+public import Growth1324.Upper.Table.Ranges
+
+@[expose] public section
 
 /-! # The shapes of the trees and the masks of one part
 

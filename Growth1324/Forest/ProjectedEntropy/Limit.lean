@@ -1,4 +1,8 @@
-import Growth1324.Forest.ProjectedEntropy.Pool
+module
+
+public import Growth1324.Forest.ProjectedEntropy.Pool
+
+@[expose] public section
 
 /-! Finite window inequalities and the entropy rate of the delete map. -/
 

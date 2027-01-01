@@ -1,5 +1,9 @@
-import Growth1324.Lower.BlockRenewal
-import Growth1324.Lower.AlignedTransfer.Iteration
+module
+
+public import Growth1324.Lower.BlockRenewal
+public import Growth1324.Lower.AlignedTransfer.Iteration
+
+@[expose] public section
 
 /-!
 # Aligned transfer at a fixed price

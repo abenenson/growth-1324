@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Partition
+module
+
+public import Growth1324.Lower.MaskedJoins.Partition
+
+@[expose] public section
 
 /-! Entering a child forest by X at a Y boundary. The enclosing root
 cannot witness a crossing, since no close precedes it in this interval. -/

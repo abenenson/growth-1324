@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Discount
+module
+
+public import Growth1324.Lower.MaskedJoins.Discount
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open BlockRenewal

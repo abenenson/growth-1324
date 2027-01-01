@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Returns
+module
+
+public import Growth1324.Lower.MaskedJoins.Returns
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins.ReadingMap
 open TreeGaps BlockRenewal

@@ -1,4 +1,8 @@
-import Growth1324.Forest.StationaryLower.Join
+module
+
+public import Growth1324.Forest.StationaryLower.Join
+
+@[expose] public section
 
 /-! # From the literal finite table to the stationary score -/
 

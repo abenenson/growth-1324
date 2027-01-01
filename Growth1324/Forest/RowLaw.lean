@@ -1,4 +1,8 @@
-import Growth1324.Forest.RowLaw.Occurrence
+module
+
+public import Growth1324.Forest.RowLaw.Occurrence
+
+@[expose] public section
 
 /-! # Stationary laws under row projection
 

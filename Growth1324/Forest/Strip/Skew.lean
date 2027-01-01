@@ -1,4 +1,8 @@
-import Growth1324.Forest.Strip.Count
+module
+
+public import Growth1324.Forest.Strip.Count
+
+@[expose] public section
 
 /-! The first and last entries of a 1324 pattern increase, so a copy
 in a skew sum must lie entirely on one side of its cut. -/

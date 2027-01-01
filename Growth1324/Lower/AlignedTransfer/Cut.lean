@@ -1,4 +1,8 @@
-import Growth1324.Lower.AlignedTransfer.Moment
+module
+
+public import Growth1324.Lower.AlignedTransfer.Moment
+
+@[expose] public section
 
 /-! Entrywise lowerings and the budget for pairs of aligned words. -/
 namespace Growth1324.Lower.AlignedTransfer

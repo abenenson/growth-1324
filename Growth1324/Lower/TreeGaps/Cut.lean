@@ -1,4 +1,8 @@
-import Growth1324.Lower.TreeGaps.Join
+module
+
+public import Growth1324.Lower.TreeGaps.Join
+
+@[expose] public section
 
 /-! A free cut records simultaneous whole-tree boundaries, including both ends. -/
 namespace Growth1324.Lower.TreeGaps

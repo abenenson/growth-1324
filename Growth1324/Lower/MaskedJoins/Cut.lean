@@ -1,4 +1,8 @@
-import Growth1324.Lower.MaskedJoins.Crossing
+module
+
+public import Growth1324.Lower.MaskedJoins.Crossing
+
+@[expose] public section
 
 namespace Growth1324.Lower.MaskedJoins
 open Growth1324.Forest.Trace TreeGaps

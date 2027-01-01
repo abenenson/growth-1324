@@ -1,4 +1,8 @@
-import Growth1324.Lower.ProductRows.Check
+module
+
+public import Growth1324.Lower.ProductRows.Check
+
+@[expose] public section
 
 /-!
 # The tests of the claims, on numbers

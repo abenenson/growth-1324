@@ -1,4 +1,8 @@
-import Growth1324.Forest.ProjectedEntropy.Upper
+module
+
+public import Growth1324.Forest.ProjectedEntropy.Upper
+
+@[expose] public section
 
 /-! Coding a retained window by the offset and the nonempty blocks it
 meets. Once the window is full the decoder stops, so even the block

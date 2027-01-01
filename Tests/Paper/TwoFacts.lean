@@ -1,4 +1,8 @@
-import Tests.Paper.StoredTable
+module
+
+public import Tests.Paper.StoredTable
+
+@[expose] public section
 
 /-! # The lower bound, the two facts
 

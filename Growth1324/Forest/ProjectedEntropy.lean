@@ -1,5 +1,9 @@
-import Growth1324.Forest.ProjectedEntropy.Lengths
-import Mathlib.Topology.Semicontinuity.Basic
+module
+
+public import Growth1324.Forest.ProjectedEntropy.Lengths
+public import Mathlib.Topology.Semicontinuity.Basic
+
+@[expose] public section
 
 /-! # Projection entropy and attainment
 

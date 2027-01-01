@@ -1,7 +1,11 @@
-import Growth1324.Lower.TreeCoefficients.SparsePacket
-import Tests.Paper.FixedVector
-import Tests.Paper.LowValues
-import Tests.Paper.WordSums
+module
+
+public import Growth1324.Lower.TreeCoefficients.SparsePacket
+public import Tests.Paper.FixedVector
+public import Tests.Paper.LowValues
+public import Tests.Paper.WordSums
+
+@[expose] public section
 
 /-! # The lower bound, a map G below Φ
 

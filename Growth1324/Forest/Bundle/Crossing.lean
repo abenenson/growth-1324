@@ -1,5 +1,9 @@
-import Growth1324.Forest.Bundle.Scan
-import Growth1324.Forest.Bundle.Recovery
+module
+
+public import Growth1324.Forest.Bundle.Scan
+public import Growth1324.Forest.Bundle.Recovery
+
+@[expose] public section
 
 /-! Crossings and the partial test refer only to ranks and pairs in the triple.
 The middle X and Y are at shuffle positions s and t, with row positions i and j. -/

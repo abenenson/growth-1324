@@ -1,4 +1,8 @@
-import Growth1324.Forest.ReflectedEdge.Append
+module
+
+public import Growth1324.Forest.ReflectedEdge.Append
+
+@[expose] public section
 
 /-! Reflection and the obstruction to a crossing through the middle cut. -/
 namespace Growth1324.Forest.ReflectedEdge

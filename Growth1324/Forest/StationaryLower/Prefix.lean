@@ -1,5 +1,9 @@
-import Growth1324.Forest.StationaryLower.Phase
-import Growth1324.Forest.ProjectedEntropy.Prefix
+module
+
+public import Growth1324.Forest.StationaryLower.Phase
+public import Growth1324.Forest.ProjectedEntropy.Prefix
+
+@[expose] public section
 
 /-! # Entropy of aligned prefixes -/
 

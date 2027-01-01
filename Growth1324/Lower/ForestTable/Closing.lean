@@ -1,5 +1,9 @@
-import Growth1324.Lower.ForestTable.Offers
-import Growth1324.Lower.RoundedParents.Library
+module
+
+public import Growth1324.Lower.ForestTable.Offers
+public import Growth1324.Lower.RoundedParents.Library
+
+@[expose] public section
 
 /-!
 # The claims are closed

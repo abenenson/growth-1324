@@ -1,5 +1,9 @@
-import Growth1324.Lower.EndpointTransfer
-import Growth1324.Lower.VectorSupport.Contribution
+module
+
+public import Growth1324.Lower.EndpointTransfer
+public import Growth1324.Lower.VectorSupport.Contribution
+
+@[expose] public section
 
 /-!
 # Positive support and the interior limit

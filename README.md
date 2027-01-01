@@ -45,16 +45,20 @@ example : Growth1324.StrongGrowthRate1324 := Growth1324.strong_growth_rate_1324
 
 ## Use it in your own project
 
-Use Lean 4.36.0 and add this to your `lakefile.toml`:
+v2.1.0 proves the same theorem from the same tables as v2.0.0, the version described in the paper. The library now uses Lean’s module system and reads both tables from its own package, so you need no copy of `data/`.
+
+Use Lean 4.36.0 and add the following to your `lakefile.toml`.
 
 ```toml
 [[require]]
 name = "Growth1324"
 git = "https://github.com/abenenson/growth-1324"
-rev = "v2.0.0"
+rev = "v2.1.0"
 ```
 
-Then copy the folder `data` of this repository to the root of your project. Lean reads the two tables by paths relative to that root, so the build fails without them. After `lake update` and `lake exe cache get`, `import Growth1324` gives you the theorem.
+After `lake update` and `lake exe cache get`, `import Growth1324` gives you the theorem.
+
+Some compiler-generated proof names have changed, and the metaprogram `Growth1324.Lower.ForestTable.Reader.terms` now takes an optional package root.
 
 ## Follow the proof
 
@@ -80,21 +84,23 @@ lake build
 bash scripts/check.sh
 ```
 
-The build covers every module of the library. In our run it took 6.4 minutes with two threads and needed at most 7.8 GB of memory. The compiled files take about 0.9 GB. The proofs do not depend on the scripts.
+The build covers every module of the library. In our run it took 6 minutes with two threads and needed at most 6.4 GiB of memory. The compiled files take about 0.8 GB. The full check then took 7.6 minutes and needed at most 9.8 GiB. The proofs do not depend on the scripts.
 
 The bounds rest on two small tables in this repository, [`data/upper-table.json`](data/upper-table.json) (15 KB) for the upper bound and [`data/lower-table.txt`](data/lower-table.txt) (2.4 MB) for the lower bound. While Lean compiles the library, short programs written in Lean work out further numbers from them, and the kernel checks every inequality that the proof needs. The numbers in the tables were found by a search that is not part of the proof. Neither the tables nor the programs have to be trusted. A wrong number can make the build fail, but it cannot make Lean accept a false theorem.
 
 [`Challenge.lean`](Challenge.lean) imports only Mathlib and states the main theorem, with `sorry` in place of the proof. [`Solution.lean`](Solution.lean) proves the same statement with the library. Compare the two on Linux with bubblewrap and user namespaces enabled.
 
 ```sh
-lake comparator --paranoid
+lake comparator
 ```
 
-We also exported the full library and ran the six checkers that come with Lean 4.37.1. They read only the finished proof and do not run the programs that prepared it. All six accepted the 2.57 GiB export. Peak memory for the largest successful job, including the hash check, was about 10.95 GiB.
+This uses Lean's own kernel. To run the comparison with all six checkers, follow the [verification guide](docs/verification.md#compare-challenge-and-solution).
+
+All six checkers that come with Lean 4.37.1 accepted the full library export (2.57 GiB). They read only the finished proofs and do not run the programs that prepared them. We ran the checkers one at a time. The largest job, including the hash check, peaked at 11,109 MiB.
 
 [Full verification commands and results](docs/verification.md)
 
-DigiCert and FreeTSA timestamped a list of SHA-256 digests of the release files on 31 December 2026. The list, the signatures and the commands that check them are in [timestamps](timestamps/README.md).
+DigiCert and FreeTSA timestamped a list of SHA-256 digests for [v2.0.0](https://github.com/abenenson/growth-1324/tree/v2.0.0) on 31 December 2026. Run the [timestamp checks](timestamps/README.md) in a checkout of that version.
 
 ## Earlier versions
 

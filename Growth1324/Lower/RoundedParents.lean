@@ -1,5 +1,9 @@
-import Growth1324.Lower.MaskedJoins
-import Growth1324.Lower.RoundedParents.RunOrder
+module
+
+public import Growth1324.Lower.MaskedJoins
+public import Growth1324.Lower.RoundedParents.RunOrder
+
+@[expose] public section
 
 /-!
 # Ordered parent projections for the masked join model

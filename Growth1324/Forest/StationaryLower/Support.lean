@@ -1,4 +1,8 @@
-import Growth1324.Forest.StationaryLower.Tile
+module
+
+public import Growth1324.Forest.StationaryLower.Tile
+
+@[expose] public section
 
 /-! # Almost sure support on concatenations of complete expansions -/
 

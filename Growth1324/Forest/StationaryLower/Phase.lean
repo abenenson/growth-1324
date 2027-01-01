@@ -1,4 +1,8 @@
-import Growth1324.Forest.StationaryLower.Blocks
+module
+
+public import Growth1324.Forest.StationaryLower.Blocks
+
+@[expose] public section
 
 /-! # Uniform starting positions -/
 

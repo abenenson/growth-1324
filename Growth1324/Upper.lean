@@ -1,4 +1,6 @@
-import Growth1324.Upper.Bound
+module
+
+public import Growth1324.Upper.Bound
 
 /-! # The upper bound
 

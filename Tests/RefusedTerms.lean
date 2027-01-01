@@ -1,4 +1,8 @@
-import Growth1324.GrowthRate
+module
+
+public import Growth1324.GrowthRate
+
+@[expose] public section
 
 /-! Terms that must be refused. Each item must produce one error containing `mismatch`. -/
 

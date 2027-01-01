@@ -1,4 +1,8 @@
-import Growth1324.Lower.BlockRenewal.Primitive
+module
+
+public import Growth1324.Lower.BlockRenewal.Primitive
+
+@[expose] public section
 
 /-! Assemble a list without a leading untouched block. Each primitive
 owns exactly the consecutive untouched blocks that follow it. -/
